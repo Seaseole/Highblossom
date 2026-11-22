@@ -4,6 +4,9 @@
 set -e
 cd /var/www/html
 export RUN_WEB="${RUN_WEB:-true}" RUN_QUEUE="${RUN_QUEUE:-true}" RUN_SCHEDULER="${RUN_SCHEDULER:-true}" RUN_REVERB="${RUN_REVERB:-true}"
+# Reverb must bind all interfaces inside the container so the published port
+# (and any reverse proxy) can reach it. supervisord needs these set explicitly.
+export REVERB_SERVER_HOST="${REVERB_SERVER_HOST:-0.0.0.0}" REVERB_SERVER_PORT="${REVERB_SERVER_PORT:-8081}"
 if [ "${DB_CONNECTION:-mysql}" = "sqlite" ]; then
   touch database/database.sqlite
 fi

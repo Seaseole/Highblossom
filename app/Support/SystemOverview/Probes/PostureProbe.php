@@ -6,6 +6,7 @@ namespace App\Support\SystemOverview\Probes;
 
 use App\Models\CompanySetting;
 use App\Models\User;
+use App\Support\Authorization\Access;
 use App\Support\SystemOverview\ProbeCost;
 use App\Support\SystemOverview\ProbeItem;
 use App\Support\SystemOverview\ProbeStatus;
@@ -28,7 +29,7 @@ final class PostureProbe implements SystemProbe
     /**
      * @var list<string> Roles whose accounts are expected to hold a second factor.
      */
-    private const PRIVILEGED_ROLES = ['Super Admin', 'Admin'];
+    private const PRIVILEGED_ROLES = [Access::ROLE_SUPER_ADMIN, 'Admin'];
 
     /**
      * @var list<string> Catch-all proxy patterns, any of which trusts every client.

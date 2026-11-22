@@ -15,6 +15,8 @@ enum VideoSourceType: string
     case DAILYMOTION = 'dailymotion';
     case FACEBOOK = 'facebook';
     case DIRECT_URL = 'direct_url';
+    case HLS = 'hls';
+    case DASH = 'dash';
     case UNKNOWN = 'unknown';
 
     /**
@@ -40,6 +42,8 @@ enum VideoSourceType: string
             self::DAILYMOTION => 'Dailymotion Video',
             self::FACEBOOK => 'Facebook Video',
             self::DIRECT_URL => 'External Video',
+            self::HLS => 'HLS Stream',
+            self::DASH => 'DASH Stream',
             self::UNKNOWN => 'Unknown Source',
         };
     }

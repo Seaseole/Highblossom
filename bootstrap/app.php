@@ -24,11 +24,16 @@ return Application::configure(basePath: dirname(__DIR__))
         web: __DIR__.'/../routes/web.php',
         api: __DIR__.'/../routes/api.php',
         commands: __DIR__.'/../routes/console.php',
+        channels: __DIR__.'/../routes/channels.php',
         health: '/up',
         then: function () {
             Route::middleware('web')
                 ->group(base_path('routes/admin.php'));
         },
+    )
+    ->withBroadcasting(
+        __DIR__.'/../routes/channels.php',
+        ['middleware' => ['web', 'throttle:30,1']],
     )
     ->withMiddleware(function (Middleware $middleware): void {
         // Added by EnvKit so shared (public) URLs keep the https scheme and

@@ -1,6 +1,9 @@
 // Alpine configuration moved to site-alpine.js and admin.js
 
 
+// Shared Reverb client (also imported by admin.js for the admin panel).
+import './echo';
+
 import './passkey-signin';
 import './submit-pending';
 import './password-rules';

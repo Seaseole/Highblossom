@@ -5,6 +5,8 @@ services:
     build: .
     ports:
       - "${APP_PORT:-8080}:8080"
+      # Reverb WebSocket server. Keep this in sync with REVERB_SERVER_PORT in .env.
+      - "${REVERB_SERVER_PORT:-8081}:${REVERB_SERVER_PORT:-8081}"
     environment:
       APP_ENV: production
       APP_DEBUG: "false"
@@ -16,6 +18,17 @@ services:
       DB_DATABASE: app
       DB_USERNAME: app
       DB_PASSWORD: secret
+      BROADCAST_CONNECTION: reverb
+      REVERB_APP_ID: ${REVERB_APP_ID:?set REVERB_APP_ID in .env}
+      REVERB_APP_KEY: ${REVERB_APP_KEY:?set REVERB_APP_KEY in .env}
+      REVERB_APP_SECRET: ${REVERB_APP_SECRET:?set REVERB_APP_SECRET in .env}
+      REVERB_HOST: ${REVERB_HOST:-localhost}
+      REVERB_PORT: ${REVERB_PORT:-8081}
+      REVERB_SCHEME: ${REVERB_SCHEME:-http}
+      # Bind all interfaces inside the container; the entrypoint defaults these too.
+      REVERB_SERVER_HOST: 0.0.0.0
+      REVERB_SERVER_PORT: ${REVERB_SERVER_PORT:-8081}
+      RUN_REVERB: "true"
     depends_on:
       - db
   db:

@@ -369,7 +369,7 @@ final class BlockBuilder extends Component
         if ($sourceType === VideoSourceType::UNKNOWN) {
             return [
                 'valid' => false,
-                'error' => 'Unrecognized video URL. Supported: YouTube, Vimeo, Dailymotion, Facebook, or direct video files.',
+                'error' => 'Unrecognized video URL. Supported: YouTube, Vimeo, Dailymotion, Facebook, direct video files, or HLS/DASH streams.',
             ];
         }
 

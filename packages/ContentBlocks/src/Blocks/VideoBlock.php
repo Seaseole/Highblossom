@@ -26,13 +26,40 @@ class VideoBlock extends AbstractBlock
     public function getValidationRules(): array
     {
         return [
-            'src' => 'nullable|string',
+            'src' => ['nullable', 'string', 'max:2048', $this->safeMediaUrlRule()],
             'type' => 'nullable|string',
-            'poster' => 'nullable|string',
+            'poster' => ['nullable', 'string', 'max:2048', $this->safeMediaUrlRule()],
             'autoplay' => 'nullable|boolean',
             'controls' => 'nullable|boolean',
             'class' => 'nullable|string',
         ];
+    }
+
+    /**
+     * Build a rule allowing only http(s), temp-upload, and relative media URLs.
+     *
+     * Rejects javascript:/data: and other schemes (including control-character
+     * smuggling like "java\nscript:") before they can reach the page as a
+     * playable source or poster URL.
+     */
+    protected function safeMediaUrlRule(): \Closure
+    {
+        return function (string $attribute, mixed $value, \Closure $fail): void {
+            if (! is_string($value) || $value === '') {
+                return;
+            }
+
+            if (preg_match('/[\x00-\x1F\x7F]/', $value) === 1) {
+                $fail('The :attribute contains invalid characters.');
+
+                return;
+            }
+
+            if (preg_match('/^([a-z][a-z0-9+.-]*):/i', $value, $matches) === 1
+                && ! in_array(strtolower($matches[1]), ['http', 'https', 'temp'], true)) {
+                $fail('The :attribute must be an http(s) URL or a relative path.');
+            }
+        };
     }
 
     /**
@@ -75,16 +102,18 @@ class VideoBlock extends AbstractBlock
     {
         $src = MediaUrl::asset($attributes['src'] ?? '') ?? '';
         $poster = MediaUrl::asset($attributes['poster'] ?? '') ?? '';
+        $sourceType = $this->detectSourceType($src);
 
         return array_merge($attributes, [
             'src' => $src,
             'poster' => $poster,
-            'source_type' => $this->detectSourceType($src),
+            'source_type' => $sourceType,
             'video_id' => $this->extractVideoId($src),
             'embed_url' => $this->getEmbedUrl($src),
             'full_url' => $this->getFullUrl($src),
             'thumbnail_url' => $this->getThumbnailUrl($src),
             'watch_url' => $this->getWatchUrl($src),
+            'player_kind' => $this->getPlayerKind($sourceType, $attributes['type'] ?? ''),
         ]);
     }
 
@@ -95,6 +124,16 @@ class VideoBlock extends AbstractBlock
     {
         if (empty($src)) {
             return 'unknown';
+        }
+
+        // Adaptive streaming manifests first: a manifest on our own storage
+        // must not be mistaken for a progressive local file.
+        if ($this->isHlsUrl($src)) {
+            return 'hls';
+        }
+
+        if ($this->isDashUrl($src)) {
+            return 'dash';
         }
 
         if ($this->isLocalFilePath($src)) {
@@ -355,6 +394,47 @@ class VideoBlock extends AbstractBlock
         }
 
         return false;
+    }
+
+    /**
+     * Map the detected source to the player runtime's media kind.
+     *
+     * An explicit MIME hint wins over the extension so extensionless manifest
+     * URLs still pick the right engine.
+     */
+    protected function getPlayerKind(string $sourceType, string $mime): string
+    {
+        $mime = strtolower(trim($mime));
+
+        if (in_array($mime, ['application/vnd.apple.mpegurl', 'application/x-mpegurl'], true)) {
+            return 'hls';
+        }
+
+        if ($mime === 'application/dash+xml') {
+            return 'dash';
+        }
+
+        return match ($sourceType) {
+            'hls' => 'hls',
+            'dash' => 'dash',
+            default => 'file',
+        };
+    }
+
+    /**
+     * Check if src is an HLS manifest URL.
+     */
+    protected function isHlsUrl(string $src): bool
+    {
+        return preg_match('/\.m3u8(\?.*)?$/i', $src) === 1;
+    }
+
+    /**
+     * Check if src is a DASH manifest URL.
+     */
+    protected function isDashUrl(string $src): bool
+    {
+        return preg_match('/\.mpd(\?.*)?$/i', $src) === 1;
     }
 
     /**

@@ -17,7 +17,7 @@
      already in the layout the server chose: the script exists to put the *browser's* facts
      (theme, rail width, which keyboard glyph) on the same element before paint, and the head is
      not the place to decide a preference that came back from the database with the page. --}}
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @class(['admin-nav-top' => $navTop])>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ \App\Support\Locale::direction() }}" @class(['admin-nav-top' => $navTop])>
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

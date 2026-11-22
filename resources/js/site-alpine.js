@@ -1,4 +1,5 @@
 import collapse from '@alpinejs/collapse';
+import './video-player';
 
 // Livewire 4 ships and boots the one Alpine instance the public site runs on. Importing
 // alpinejs here as well started a second copy, and components registered on either one

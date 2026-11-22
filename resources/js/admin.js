@@ -1,7 +1,10 @@
 import collapse from '@alpinejs/collapse';
 import { Passkeys } from '@laravel/passkeys';
+import './echo';
+import { bootReverbAdmin } from './reverb-admin';
 import './password-rules';
 import './admin-sheet';
+import './video-player';
 
 console.log('Admin JS: Script loaded');
 
@@ -1250,7 +1253,13 @@ document.addEventListener('alpine:init', () => {
                 return '';
             }
 
-            if (/^(https?:|temp:|data:|blob:)/i.test(value)) {
+            // Draft uploads live on the temp disk until the post is saved;
+            // the admin-only endpoint streams them for preview.
+            if (/^temp:\/\//i.test(value)) {
+                return '/admin/media/temp/' + value.slice('temp://'.length);
+            }
+
+            if (/^(https?:|data:|blob:)/i.test(value)) {
                 return value;
             }
 
@@ -1886,11 +1895,52 @@ document.addEventListener('alpine:init', () => {
             this.previewOpen = true;
             this.previewHtml = await wire.renderPreview(JSON.stringify(this.blocks));
             this.previewLoading = false;
+
+            this.$nextTick(() => {
+                const body = this.$refs.previewBody;
+                if (! body) return;
+
+                this.resolveTempUrls(body);
+                // x-html content is never Alpine-initialized, so the platform
+                // facades' click handlers (YouTube) would stay inert without this.
+                window.Alpine?.initTree(body);
+                window.HBVideoPlayer?.refresh(body);
+            });
         },
 
         closePreview() {
+            const body = this.$refs.previewBody;
+            if (body) window.HBVideoPlayer?.destroyAll(body);
+
             this.previewOpen = false;
             this.previewHtml = '';
+        },
+
+        /**
+         * The preview renders through the production renderer, which leaves
+         * temp:// draft markers untouched. Point them at the temp endpoint
+         * before the player bootstrap reads the containers.
+         */
+        resolveTempUrls(root) {
+            // MediaUrl wraps the marker into the public disk URL, so the
+            // rendered shape is usually /storage/temp://path, not temp://path.
+            const rewrite = (value) => {
+                const match = value?.match(/^(?:https?:\/\/[^/]+)?\/?(?:storage\/)?temp:\/\/(.+)$/i);
+
+                return match ? '/admin/media/temp/' + match[1] : value;
+            };
+
+            root.querySelectorAll('[data-hb-src], [data-hb-poster]').forEach((el) => {
+                for (const attr of ['data-hb-src', 'data-hb-poster']) {
+                    const resolved = rewrite(el.getAttribute(attr));
+                    if (resolved) el.setAttribute(attr, resolved);
+                }
+            });
+
+            root.querySelectorAll('img[src], source[src]').forEach((el) => {
+                const resolved = rewrite(el.getAttribute('src'));
+                if (resolved) el.setAttribute('src', resolved);
+            });
         }
     }));
 });
@@ -2545,6 +2595,7 @@ document.addEventListener('alpine:init', () => {
                the first one that can answer anything. */
             this.observer = new ResizeObserver(() => {
                 this.measured ? this.layout() : this.measure();
+                this.$nextTick(() => this.positionPanel(this.open));
             });
             this.observer.observe(this.$el);
 
@@ -2682,6 +2733,7 @@ document.addEventListener('alpine:init', () => {
         openBranch(key) {
             window.clearTimeout(this.timer);
             this.open = key;
+            this.$nextTick(() => this.positionPanel(key));
         },
 
         close(refocus) {
@@ -2784,6 +2836,33 @@ document.addEventListener('alpine:init', () => {
 
         panelOf(key) {
             return this.$el.querySelector(`[data-menu-panel="${key}"]`);
+        },
+
+        positionPanel(key) {
+            if (key === null || key === 'more') {
+                return;
+            }
+
+            const trigger = this.triggerOf(key);
+            const panel = this.panelOf(key);
+            const branch = trigger?.closest('.admin-bar-menu-branch');
+
+            if (! trigger || ! panel || ! branch) {
+                return;
+            }
+
+            const triggerRect = trigger.getBoundingClientRect();
+            const branchRect = branch.getBoundingClientRect();
+            const panelWidth = panel.getBoundingClientRect().width;
+            const left = Math.max(
+                16,
+                Math.min(
+                    triggerRect.left + (triggerRect.width - panelWidth) / 2,
+                    window.innerWidth - panelWidth - 16,
+                ),
+            );
+
+            panel.style.left = `${left - branchRect.left}px`;
         },
 
         triggers() {
@@ -3704,3 +3783,7 @@ window.Alpine.data('copySuggestions', () => ({
         }
     },
 }));
+
+// Subscribe to Reverb once. Echo persists across livewire:navigate, so this is
+// intentionally outside the navigated handlers above.
+bootReverbAdmin();

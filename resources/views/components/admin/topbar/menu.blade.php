@@ -96,7 +96,7 @@
                     </button>
 
                     <div
-                        class="admin-nav-pop admin-bar-pop absolute left-0 top-full z-40 mt-2 w-60 space-y-1"
+                        class="admin-nav-pop admin-bar-pop admin-bar-branch-pop absolute left-0 top-full z-40 mt-2"
                         data-menu-panel="{{ $index }}"
                         x-cloak
                         x-show="isOpen({{ $index }})"
@@ -106,17 +106,24 @@
                         role="menu"
                         aria-label="{{ $group['label'] }}"
                     >
-                        <p class="admin-bar-heading">{{ $group['label'] }}</p>
+                        <div class="admin-bar-section">
+                            <div class="admin-bar-section-heading">
+                                <x-ui.icon :name="$group['icon']" size="xs" />
+                                <span>{{ $group['label'] }}</span>
+                            </div>
 
-                        @foreach ($items as $item)
-                            <x-admin.sidebar.item
-                                :label="$item['label']"
-                                :url="$item['url']"
-                                :server-active="$item['active']"
-                                :badge-count="$item['badge']"
-                                role="menuitem"
-                            />
-                        @endforeach
+                            <div class="admin-bar-link-grid">
+                                @foreach ($items as $item)
+                                    <x-admin.sidebar.item
+                                        :label="$item['label']"
+                                        :url="$item['url']"
+                                        :server-active="$item['active']"
+                                        :badge-count="$item['badge']"
+                                        role="menuitem"
+                                    />
+                                @endforeach
+                            </div>
+                        </div>
                     </div>
                 </div>
             @endif
@@ -150,7 +157,7 @@
             </button>
 
             <div
-                class="admin-nav-pop admin-bar-pop absolute right-0 top-full z-40 mt-2 w-64 space-y-2"
+                class="admin-nav-pop admin-bar-pop admin-bar-more-pop absolute right-0 top-full z-40 mt-2"
                 data-menu-panel="more"
                 x-cloak
                 x-show="isOpen('more')"
@@ -160,36 +167,31 @@
                 role="menu"
                 aria-label="More sections"
             >
-                @foreach ($groups as $index => $group)
-                    {{-- x-if rather than x-show: a branch that fits in the bar has no reason to
-                         also exist in here, and every row carries its own Alpine scope. This keeps
-                         the duplicated rows to exactly the ones that are actually off-screen. --}}
-                    <template x-if="overflows({{ $index }})">
-                        <div class="space-y-1">
-                            @if (count($group['items']) === 1)
-                                <x-admin.sidebar.item
-                                    :label="$group['items'][0]['label']"
-                                    :url="$group['items'][0]['url']"
-                                    :server-active="$group['items'][0]['active']"
-                                    :badge-count="$group['items'][0]['badge']"
-                                    role="menuitem"
-                                />
-                            @else
-                                <p class="admin-bar-heading">{{ $group['label'] }}</p>
+                <div class="admin-bar-more-grid">
+                    @foreach ($groups as $index => $group)
+                        {{-- x-if keeps fitting groups out of the overflow panel and preserves each row's Alpine scope. --}}
+                        <template x-if="overflows({{ $index }})">
+                            <div class="admin-bar-section">
+                                <div class="admin-bar-section-heading">
+                                    <x-ui.icon :name="$group['icon']" size="xs" />
+                                    <span>{{ $group['label'] }}</span>
+                                </div>
 
-                                @foreach ($group['items'] as $item)
-                                    <x-admin.sidebar.item
-                                        :label="$item['label']"
-                                        :url="$item['url']"
-                                        :server-active="$item['active']"
-                                        :badge-count="$item['badge']"
-                                        role="menuitem"
-                                    />
-                                @endforeach
-                            @endif
-                        </div>
-                    </template>
-                @endforeach
+                                <div class="admin-bar-link-grid">
+                                    @foreach ($group['items'] as $item)
+                                        <x-admin.sidebar.item
+                                            :label="$item['label']"
+                                            :url="$item['url']"
+                                            :server-active="$item['active']"
+                                            :badge-count="$item['badge']"
+                                            role="menuitem"
+                                        />
+                                    @endforeach
+                                </div>
+                            </div>
+                        </template>
+                    @endforeach
+                </div>
             </div>
         </div>
     </div>

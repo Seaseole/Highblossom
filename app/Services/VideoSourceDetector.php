@@ -22,6 +22,16 @@ final class VideoSourceDetector
             return VideoSourceType::UNKNOWN;
         }
 
+        // Adaptive streaming manifests first: a manifest on our own storage
+        // must not be mistaken for a progressive local file.
+        if ($this->isHlsUrl($src)) {
+            return VideoSourceType::HLS;
+        }
+
+        if ($this->isDashUrl($src)) {
+            return VideoSourceType::DASH;
+        }
+
         // Check for local file paths first
         if ($this->isLocalFilePath($src)) {
             return VideoSourceType::LOCAL_FILE;
@@ -105,14 +115,15 @@ final class VideoSourceDetector
     }
 
     /**
-     * Check if src is a local file path.
+     * Check if src is a local file path, including draft temp:// uploads.
      */
     private function isLocalFilePath(string $src): bool
     {
         return str_starts_with($src, '/') ||
                str_starts_with($src, 'storage/') ||
                str_starts_with($src, 'videos/') ||
-               str_starts_with($src, 'uploads/');
+               str_starts_with($src, 'uploads/') ||
+               str_starts_with($src, 'temp://');
     }
 
     /**
@@ -173,7 +184,7 @@ final class VideoSourceDetector
      */
     private function isDailymotionUrl(string $src): bool
     {
-        return str_contains($src, 'dailymotion.com');
+        return str_contains($src, 'dailymotion.com') || str_contains($src, 'dai.ly');
     }
 
     /**
@@ -419,6 +430,22 @@ final class VideoSourceDetector
         }
 
         return null;
+    }
+
+    /**
+     * Check if src is an HLS manifest URL.
+     */
+    private function isHlsUrl(string $src): bool
+    {
+        return preg_match('/\.m3u8(\?.*)?$/i', $src) === 1;
+    }
+
+    /**
+     * Check if src is a DASH manifest URL.
+     */
+    private function isDashUrl(string $src): bool
+    {
+        return preg_match('/\.mpd(\?.*)?$/i', $src) === 1;
     }
 
     /**

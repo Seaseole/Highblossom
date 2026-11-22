@@ -76,3 +76,6 @@ yarn-error.log
 /backups
 /public/favicon-version.txt
 .devswarm-temp/
+
+# EnvKit — never commit .env backups (they contain secrets)
+.env.bkp*

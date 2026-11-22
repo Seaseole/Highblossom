@@ -35,6 +35,7 @@
             method="POST"
             action="{{ route('admin.posts.update', $post) }}"
             enctype="multipart/form-data"
+            novalidate
             x-data="postEditor"
             x-on:submit="guardSubmit($event)"
             x-on:input="refreshCounts()"

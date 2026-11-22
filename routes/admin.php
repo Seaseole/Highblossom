@@ -38,6 +38,7 @@ use App\Http\Controllers\Admin\StaffAbsenceController;
 use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\Admin\SystemOverviewController;
 use App\Http\Controllers\Admin\TagController;
+use App\Http\Controllers\Admin\TempMediaController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\ThemeController;
 use App\Http\Controllers\Admin\TitleSuggestionController;
@@ -286,6 +287,9 @@ Route::middleware(['auth', 'consent.required', 'verified.if_required', 'can:acce
 
     // Video Upload (AJAX)
     Route::post('video-upload', [VideoUploadController::class, 'upload'])->name('video-upload');
+
+    // Draft uploads from the temp disk, for block-builder previews before save.
+    Route::get('media/temp/{path}', TempMediaController::class)->where('path', '.*')->name('media.temp');
 
     // Profile
     Route::get('profile', [ProfileController::class, 'index'])->name('profile.index');

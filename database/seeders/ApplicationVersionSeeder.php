@@ -710,6 +710,29 @@ class ApplicationVersionSeeder extends Seeder
                 ['type' => 'added', 'text' => 'Feature coverage for the four copy endpoints, the voice presets and the settings field, and the nudge scanner and surfaces; AI-SUGGESTIONS.md grew the voice-preset and scan-skill sections. No test reaches a real provider.'],
             ],
         ],
+        [
+            'version' => '1.41.0',
+            'summary' => 'Custom Video.js 10 player with Highblossom skin, stream support and hardened block schema',
+            'released_at' => '2026-11-12',
+            'notes' => [
+                ['type' => 'added', 'text' => 'Direct video playback, uploaded media, HLS (.m3u8), and DASH (.mpd) streams now play through a unified Video.js 10 player with custom Highblossom skin tokens, container queries, and Geist Mono tabular time displays.'],
+                ['type' => 'added', 'text' => 'Admin inline block builder and preview modal support eager player initialization with full cleanup on modal close, plus Alpine.initTree handling for platform facades inside x-html.'],
+                ['type' => 'security', 'text' => 'Hardened VideoBlock URL validation allowlist against unsafe schemes (restricting to http, https, temp, and relative paths) and enhanced stream type detection.'],
+                ['type' => 'changed', 'text' => 'Public blog video blocks load an instant poster facade with lazy runtime chunk loading on click, preserving fast paint and seamless wire:navigate page transitions.'],
+            ],
+        ],
+        [
+            'version' => '1.42.0',
+            'summary' => 'Video upload UX polish, translucent player controls and the Update Post save fix',
+            'released_at' => '2026-11-13',
+            'notes' => [
+                ['type' => 'changed', 'text' => 'The video block\'s Upload File mode is now a guided flow — idle, uploading, processing, done and error — with a drag-and-drop dropzone, live progress, a processing state while the server stores the file and extracts a poster, and a success card showing the attached name and size. Wrong type or over-limit files (60 MB) fail inline with a shake and a plain-language reason, and an upload can be cancelled.'],
+                ['type' => 'changed', 'text' => 'Player controls read through to the frame: the center play and ±10s seek buttons are translucent dark glass rather than opaque discs, and the bars float over a YouTube-style transparent gradient scrim instead of a solid plate. Brand red stays reserved for the seek progress, volume and bottom-bar accents; no backdrop blur, per design language v1.'],
+                ['type' => 'changed', 'text' => 'Transparency is preference-aware: under prefers-reduced-transparency, prefers-contrast: more or forced-colors the center buttons and bars revert to solid surfaces, and motion collapses under prefers-reduced-motion, so controls stay legible for viewers who need opacity. Uploaded files preview from the temp disk and relocate to the public disk on save.'],
+                ['type' => 'fixed', 'text' => 'Update Post and Create Post could silently fail with the console error \'An invalid form control with name=\'\' is not focusable.\' The video block\'s nameless type=url input holds an uploaded file\'s disk path, and when hidden in Upload File mode the browser could not focus it to report validity, cancelling the submit. Both forms now use novalidate and rely on the existing server-side validation.'],
+                ['type' => 'added', 'text' => 'DESIGN.md documents the two rules behind this pass: player transparency (accent reservation, glass center cluster, gradient scrims, preference-aware solid fallbacks) and the Upload File UX state machine (animation tokens, reduced-motion and the unlayered-CSS constraint).'],
+            ],
+        ],
     ];
 
     /**

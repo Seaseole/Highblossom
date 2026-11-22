@@ -1,0 +1,74 @@
+/* Highblossom video player facade. Imported by both app.css (Tailwind) and
+   admin.css (no utilities), so everything here is plain CSS. These rules are
+   unlayered: an explicit [hidden] rule is required or the facade's display
+   would outrank the UA's display:none when the runtime hides it. */
+
+.hb-player {
+    position: relative;
+    width: 100%;
+}
+
+.hb-player-facade {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: #0a0a0a;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.hb-player-facade[hidden] {
+    display: none;
+}
+
+.hb-player-poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hb-player-play {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border: 0;
+    border-radius: 9999px;
+    background: #dc2626;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.hb-player-play:hover {
+    background: #b91c1c;
+    transform: scale(1.05);
+}
+
+.hb-player-play:focus-visible {
+    outline: 2px solid #dc2626;
+    outline-offset: 3px;
+}
+
+.hb-player-play svg {
+    width: 26px;
+    height: 26px;
+    fill: currentColor;
+}
+
+.hb-player-fallback {
+    width: 100%;
+    border-radius: 0.5rem;
+}
+
+.hb-player-fallback-link {
+    color: #dc2626;
+    text-decoration: underline;
+}

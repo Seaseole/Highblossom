@@ -15,25 +15,59 @@ use Illuminate\View\View;
  * View composer that injects global company settings into all views.
  *
  * Maps snake_case settings from the SettingsManager to camelCase view variables.
+ * Bound as a singleton: the payload is built once per request and shared with
+ * every rendered view, so the favicon self-heal and the announcements
+ * fingerprint never run per partial.
  */
-final readonly class GlobalSettingsComposer
+final class GlobalSettingsComposer
 {
+    /**
+     * The composed payload, built once per request.
+     *
+     * @var array<string, mixed>|null
+     */
+    private ?array $payload = null;
+
+    /**
+     * The settings manager the payload was built from.
+     */
+    private ?SettingsManager $builtFrom = null;
+
     /**
      * Create a new composer instance.
      */
     public function __construct(
-        private SettingsManager $settings,
-        private FaviconSetGenerator $favicons,
+        private readonly FaviconSetGenerator $favicons,
     ) {}
 
     /**
      * Bind data to the view.
+     *
+     * The manager is re-resolved rather than injected so a forgotten singleton
+     * (the settings-reset contract) is noticed: a new instance means new settings,
+     * and the payload is rebuilt. Within one request the instance never changes,
+     * so the build still happens once.
      */
     public function compose(View $view): void
     {
-        $settings = $this->settings->all();
-        $view->with('settings', $settings);
+        $settings = app(SettingsManager::class);
 
+        if ($this->payload === null || $this->builtFrom !== $settings) {
+            $this->builtFrom = $settings;
+            $this->payload = $this->build($settings);
+        }
+
+        $view->with($this->payload);
+    }
+
+    /**
+     * Build the shared view data.
+     *
+     * @return array<string, mixed>
+     */
+    private function build(SettingsManager $manager): array
+    {
+        $settings = $manager->all();
         $faviconSet = (array) $settings->get('favicon_set', []);
 
         // Keeps the public-root icon files in sync with the stored set version
@@ -41,8 +75,11 @@ final readonly class GlobalSettingsComposer
         // marker read unless the version actually drifted.
         $this->favicons->ensure($faviconSet, $settings->get('favicon') ?: null);
 
+        $announcements = $this->liveAnnouncements($settings);
+
         // Map snake_case settings to camelCase variables expected by views
-        $view->with([
+        return [
+            'settings' => $settings,
             'companyName' => $settings->get('company_name'),
             'logoText' => $settings->get('logo_text'),
             'primaryEmail' => $settings->get('primary_email'),
@@ -67,11 +104,11 @@ final readonly class GlobalSettingsComposer
             'instagramUrl' => $settings->get('instagram_url'),
             'linkedinUrl' => $settings->get('linkedin_url'),
             'announcementActive' => (bool) $settings->get('announcement_active'),
-            'announcements' => $this->liveAnnouncements($settings),
-            'announcementKey' => $this->announcementKey($settings),
+            'announcements' => $announcements,
+            'announcementKey' => $this->announcementKey($announcements),
             'galleryMetrics' => $settings->get('gallery_metrics'),
             'googleSiteVerification' => $settings->get('google_site_verification'),
-            'contact' => ContactDetails::fromSettings($this->settings),
+            'contact' => ContactDetails::fromSettings($manager),
             'homeTagline' => $settings->get('home_tagline'),
             'homeYearsExperience' => $settings->get('home_years_experience'),
             'homeWarrantyHeading' => $settings->get('home_warranty_heading'),
@@ -84,7 +121,7 @@ final readonly class GlobalSettingsComposer
             'homeFinalCtaText' => $settings->get('home_final_cta_text'),
             'homeServiceArea' => $settings->get('home_service_area'),
             'homeMobileCoverage' => $settings->get('home_mobile_coverage'),
-        ]);
+        ];
     }
 
     /**
@@ -111,11 +148,11 @@ final readonly class GlobalSettingsComposer
      * JSON array with no ids: editing a message changes the fingerprint, so a visitor who
      * dismissed the old notice sees the new one, while the same notice stays hidden across
      * reloads and SPA navigations.
+     *
+     * @param list<array<string, mixed>> $live
      */
-    private function announcementKey(Collection $settings): ?string
+    private function announcementKey(array $live): ?string
     {
-        $live = $this->liveAnnouncements($settings);
-
         if ($live === []) {
             return null;
         }

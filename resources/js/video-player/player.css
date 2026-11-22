@@ -1,0 +1,52 @@
+/* Host-side styles for the injected player. The skin itself ships in skin/. */
+
+/* The player is a state boundary with no box of its own (see player.md). */
+video-player {
+  display: contents;
+}
+
+/* App-level recovery actions appended to the skin's error dialog popup. */
+.hb-player-error-actions {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--media-spacing, 4px) * 3);
+  margin-top: calc(var(--media-spacing, 4px) * 2);
+}
+
+.hb-player-error-hint {
+  max-width: 42ch;
+  color: var(--media-muted-foreground, rgb(250 250 250 / 0.72));
+  font-size: calc(var(--media-spacing, 4px) * 3.25);
+  line-height: 1.45;
+  text-align: center;
+}
+
+.hb-player-error-retry {
+  padding: calc(var(--media-spacing, 4px) * 2) calc(var(--media-spacing, 4px) * 4);
+  border-radius: var(--media-control-radius, 8px);
+  background-color: var(--media-accent, #dc2626);
+  color: var(--media-accent-foreground, #fff);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--media-duration-fast, 120ms) var(--media-ease, ease);
+}
+
+.hb-player-error-retry:hover {
+  background-color: var(--media-accent-hover, #b91c1c);
+}
+
+.hb-player-error-retry:focus-visible {
+  outline: 2px solid var(--media-ring, #dc2626);
+  outline-offset: 2px;
+}
+
+.hb-player-error-source {
+  color: var(--media-muted-foreground, rgb(250 250 250 / 0.72));
+  font-size: calc(var(--media-spacing, 4px) * 3);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hb-player-error-source:hover {
+  color: var(--media-foreground, #fafafa);
+}

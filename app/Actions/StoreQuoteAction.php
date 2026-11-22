@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\Events\QuoteRequested;
 use App\Models\Quote;
 use App\Services\IdempotencyService;
 use Illuminate\Http\Request;
@@ -51,6 +52,13 @@ class StoreQuoteAction
 
             // Trigger notification outside transaction but only if successful
             $this->sendEmailNotificationsAction->execute($quote);
+
+            // A broadcast outage must not turn a saved quote into an error page.
+            try {
+                event(new QuoteRequested($quote));
+            } catch (\Exception $e) {
+                Log::error('Quote broadcast error: '.$e->getMessage());
+            }
 
             return [
                 'success' => true,

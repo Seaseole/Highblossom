@@ -1574,6 +1574,36 @@ utilities stop shipping to `/admin/*` is a shell change that touches every publi
 the Vite entry graph. It has been named as the cost of this architecture since the day-desk pass. Say the
 word and it is the next piece of work.
 
+## Video Player Skin ("Highblossom")
+
+The Video.js 10 player runtime (`@videojs/html`) adopts the Highblossom design system tokens to provide a branded, unified playback experience across public blog video blocks and admin block preview surfaces.
+
+### Token Mapping
+- `--media-accent-color`: `#dc2626` (Admin Accent), hover `#b91c1c`. Reserved for the seek progress fill, volume level, and bottom-bar interactive accents per the one-accent rule — **not** the center cluster, which stays neutral glass so the frame reads through it.
+- `--media-background` / `--media-backdrop`: Deep neutral ink `#0a0a0f`. Translucency comes from alpha scrims only — **no `backdrop-filter` blur** (design language v1). The player never flips with the page color scheme.
+- **Center controls**: Play and ±10 seek are translucent dark glass over the frame, never opaque discs — play `rgb(10 10 15 / 0.45)` (hover/focus `0.65`), seek `rgb(10 10 15 / 0.4)` (hover/focus `0.6`), white (`--media-foreground`) icons.
+- **Control scrims**: Bars float over a transparent, YouTube-style gradient scrim, not a solid plate. Bottom scrim `max(38%, 46×spacing)` tall fading `rgb(10 10 15 / 0.68) → transparent`; top scrim `max(30%, 30×spacing)` fading `0.5 → transparent`. Defined as skin theme tokens (`--media-controls-gradient`, `--media-controls-top-gradient`, and their heights) on `.media-skin[data-theme="highblossom"][data-preset="video"]`, outranking the base preset.
+- **Preference-aware transparency**: Under `prefers-reduced-transparency: reduce`, `prefers-contrast: more`, or `forced-colors: active`, center buttons and bars revert to solid surfaces — no see-through controls.
+- `--media-text-color`: `#fafafa` (Admin Text) for primary control labels and button icons; `#a1a1aa` (Admin Text Muted) for secondary elements.
+- **Typography**: Geist for labels, tooltips, and badges; **Geist Mono (`tabular-nums`)** for elapsed time, duration, and time dividers to eliminate horizontal layout jitter during seek and playback.
+- **Motion & Accessibility**: Sizing relies on container queries (`@container`). Under `prefers-reduced-motion: reduce`, transition durations collapse to `0s`. All native accessible elements (status announcer, keyboard shortcuts, error dialog) remain preserved.
+- **Isolation Rule**: Player styling in `resources/css/video-player.css` is strictly scoped under the `[data-hb-player]` / `.video-js` root hierarchy, insulating playback controls from unlayered admin styles while keeping bundle weight off pages without video.
+
+## Video Block — "Upload File" UX
+
+The block builder's video field offers two modes — **External URL** and **Upload File** — as a segmented toggle. Upload File is a guided state machine, not a bare file input:
+
+- **Idle**: a dropzone accepting drag-and-drop and keyboard activation, with the accepted types (mp4, webm, mov, avi) and the size ceiling (60 MB) stated plainly.
+- **Uploading**: a live progress card driven by Livewire's real upload progress, with a Cancel action that aborts the in-flight upload.
+- **Processing**: a brief indeterminate state while the server finalizes the file, after the bytes finish.
+- **Done**: a file card showing the poster/thumbnail, file name, human-readable size, and Replace / Remove actions, plus a transient "just uploaded" confirmation chip.
+- **Error**: inline, plain-language messages with a shake cue; a failed upload never silently swallows its reason.
+
+Motion uses the admin animation tokens (rise, pop, shake, shimmer, spinner) and collapses under `prefers-reduced-motion: reduce`. Because `admin.css` is unlayered, these are animation-only classes — no `display` declarations that would outrank utility hiding.
+
+**Storage contract**: a draft upload is held as a `temp://` source (`storage/app/temp`) and is relocated to the public disk (`storage/app/public`, served via the `/storage` symlink or the configured object-storage driver) only when the block is saved. Paths are stored disk-relative and rendered through `media_url()`; the source detector treats `temp://` as a local "Uploaded File" so the mode badge stays correct before save.
+
+
 
 
 

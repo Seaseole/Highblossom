@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Support\Authorization\Access;
 use Spatie\Permission\Models\Role;
 
 final class RoleService
@@ -32,7 +33,7 @@ final class RoleService
 
     public function delete(Role $role): bool
     {
-        if ($role->name === 'Super Admin') {
+        if ($role->name === Access::ROLE_SUPER_ADMIN) {
             return false;
         }
 

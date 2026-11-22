@@ -199,7 +199,7 @@
                 </button>
             </div>
             <div x-show="previewLoading" class="py-12 text-center text-sm text-gray-500">Rendering preview…</div>
-            <div x-show="! previewLoading" x-html="previewHtml" class="prose max-w-none dark:prose-invert"></div>
+            <div x-show="! previewLoading" x-html="previewHtml" x-ref="previewBody" class="prose max-w-none dark:prose-invert"></div>
             <p x-show="! previewLoading && previewHtml === ''" class="py-8 text-center text-sm text-gray-500">Nothing to preview yet.</p>
         </div>
     </div>
