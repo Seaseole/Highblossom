@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Actions\Seo;
 
 use App\Models\GalleryImage;
+use App\Models\Page;
 use App\Models\Post;
 use App\Models\SeoStaticRoute;
 use Illuminate\Support\Collection;
@@ -13,8 +14,9 @@ use Illuminate\Support\Collection;
  * Build the XML sitemap for the application.
  *
  * Collects indexable URLs from static route SEO records, published blog
- * posts, and active gallery images, then generates a valid XML sitemap
- * with loc, lastmod, changefreq, and priority elements for each URL.
+ * posts, published CMS pages, and active gallery images, then generates a
+ * valid XML sitemap with loc, lastmod, changefreq, and priority elements for
+ * each URL.
  */
 final readonly class BuildSitemap
 {
@@ -78,6 +80,7 @@ final readonly class BuildSitemap
     {
         return collect($this->collectStaticRoutes()->all())
             ->merge($this->collectPosts()->all())
+            ->merge($this->collectPages()->all())
             ->merge($this->collectGalleryImages()->all());
     }
 
@@ -112,6 +115,24 @@ final readonly class BuildSitemap
                 'lastmod' => ($post->updated_at ?? $post->published_at)?->format('Y-m-d'),
                 'changefreq' => $post->getSitemapChangefreq(),
                 'priority' => number_format($post->getSitemapPriority(), 1),
+            ]);
+    }
+
+    /**
+     * Collect URLs for published CMS pages that allow indexing.
+     *
+     * @return Collection<int, array{loc: string, lastmod: string|null, changefreq: string, priority: string}>
+     */
+    private function collectPages(): Collection
+    {
+        return Page::query()->published()->get()
+            ->filter(fn (Page $page): bool => $page->shouldIndex())
+            ->values()
+            ->map(fn (Page $page): array => [
+                'loc' => route('page.show', ['slug' => $page->slug]),
+                'lastmod' => $page->updated_at?->format('Y-m-d'),
+                'changefreq' => $page->getSitemapChangefreq(),
+                'priority' => number_format($page->getSitemapPriority(), 1),
             ]);
     }
 

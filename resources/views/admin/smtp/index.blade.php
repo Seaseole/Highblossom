@@ -1,8 +1,8 @@
 <x-layouts::admin title="SMTP Settings">
-    <div class="mx-auto max-w-5xl space-y-8 py-10">
+    <div class="mx-auto w-full max-w-[1600px] space-y-8 py-10">
         <!-- Header -->
         <div class="space-y-1">
-            <h1 class="font-headline text-3xl font-semibold text-gray-900 dark:text-white">SMTP Settings</h1>
+            <h1 class="font-headline text-2xl font-semibold tracking-tight text-gray-900 dark:text-[#f7f8f8] sm:text-3xl">SMTP Settings</h1>
             <p class="text-gray-500 dark:text-gray-400">Configure outgoing email server settings.</p>
         </div>
 

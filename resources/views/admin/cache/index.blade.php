@@ -1,11 +1,11 @@
 <x-layouts::admin title="Cache Management">
-    <div class="mx-auto max-w-5xl space-y-8 py-6 sm:py-10">
+    <div class="mx-auto w-full max-w-[1600px] space-y-8 py-6 sm:py-10">
         {{-- Header --}}
         <div class="flex flex-wrap items-start justify-between gap-4">
             <div class="space-y-1">
                 <div class="flex items-center gap-2">
                     <x-ui.icon name="circle-stack" size="sm" class="text-gray-500 dark:text-gray-400" />
-                    <h1 class="font-headline text-3xl font-semibold text-gray-900 dark:text-white">Cache Management</h1>
+                    <h1 class="font-headline text-2xl font-semibold tracking-tight text-gray-900 dark:text-[#f7f8f8] sm:text-3xl">Cache Management</h1>
                 </div>
                 <p class="text-gray-500 dark:text-gray-400">Inspect, optimize, and clear the application's cache groups.</p>
             </div>
@@ -34,19 +34,19 @@
         </div>
 
         {{-- Groups table --}}
-        <div class="overflow-x-auto rounded-3xl border border-gray-200 bg-white shadow-sm dark:border-white/10 dark:bg-[#0A0A0F]">
+        <div class="overflow-x-auto rounded-xl border border-gray-200/80 bg-white shadow-xs dark:border-[#23252a] dark:bg-[#0f1011]">
             <table class="w-full min-w-[800px]">
                 <thead>
-                    <tr class="border-b border-gray-100 dark:border-white/10">
-                        <th class="px-6 py-4 text-left text-xs font-semibold tracking-wider text-gray-500 uppercase">Cache Group</th>
-                        <th class="px-6 py-4 text-right text-xs font-semibold tracking-wider text-gray-500 uppercase">Entries</th>
-                        <th class="px-6 py-4 text-right text-xs font-semibold tracking-wider text-gray-500 uppercase">Size</th>
-                        <th class="px-6 py-4 text-right text-xs font-semibold tracking-wider text-gray-500 uppercase">Actions</th>
+                    <tr class="border-b border-gray-200/80 bg-[#f5f6f6]/70 dark:border-[#23252a] dark:bg-[#141516]/80">
+                        <th class="px-6 py-3.5 text-left text-[11px] font-medium tracking-wider text-[#62666d] uppercase dark:text-[#8a8f98]">Cache Group</th>
+                        <th class="px-6 py-3.5 text-right text-[11px] font-medium tracking-wider text-[#62666d] uppercase dark:text-[#8a8f98]">Entries</th>
+                        <th class="px-6 py-3.5 text-right text-[11px] font-medium tracking-wider text-[#62666d] uppercase dark:text-[#8a8f98]">Size</th>
+                        <th class="px-6 py-3.5 text-right text-[11px] font-medium tracking-wider text-[#62666d] uppercase dark:text-[#8a8f98]">Actions</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-gray-100 dark:divide-white/10">
+                <tbody class="divide-y divide-gray-100 dark:divide-[#23252a]">
                     @foreach ($groups as $group)
-                        <tr class="transition-colors duration-200 hover:bg-gray-50 dark:hover:bg-white/5">
+                        <tr class="transition-colors duration-150 hover:bg-[#f5f6f6]/70 dark:hover:bg-[#18191a]/80">
                             <td class="px-6 py-4">
                                 <div class="text-sm font-medium text-gray-900 dark:text-white">{{ $group['label'] }}</div>
                                 <div class="text-xs text-gray-500 dark:text-gray-400">{{ $group['description'] }}</div>

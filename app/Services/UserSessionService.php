@@ -146,20 +146,30 @@ final class UserSessionService
      * The owner is eager loaded because the table prevents lazy loading, and the
      * search box reaches through that relation.
      *
-     * @param array{search?: string, status?: string, device?: string, from?: string, to?: string} $filters
+     * @param array{search?: string, status?: string|list<string>, device?: string|list<string>, from?: string, to?: string} $filters
      *
      * @return Builder<UserSession>
      */
     public function filtered(array $filters): Builder
     {
+        $statuses = array_filter((array) ($filters['status'] ?? []));
+        $devices = array_filter((array) ($filters['device'] ?? []));
+
         return UserSession::query()
             ->with('user')
             ->when($filters['user'] ?? null, fn (Builder $query, User $user) => $query->forUser($user))
-            ->when(
-                $filters['status'] ?? null,
-                fn (Builder $query, string $status) => $status === 'ended' ? $query->ended() : $query->active()
-            )
-            ->when($filters['device'] ?? null, fn (Builder $query, string $device) => $query->where('device_type', $device))
+            ->when($statuses !== [], function (Builder $query) use ($statuses): void {
+                $query->where(function (Builder $query) use ($statuses): void {
+                    if (in_array('active', $statuses, true)) {
+                        $query->where(fn (Builder $query) => $query->active());
+                    }
+
+                    if (in_array('ended', $statuses, true)) {
+                        $query->orWhere(fn (Builder $query) => $query->ended());
+                    }
+                });
+            })
+            ->when($devices !== [], fn (Builder $query) => $query->whereIn('device_type', $devices))
             ->when($filters['search'] ?? null, function (Builder $query, string $search) {
                 $query->whereHas('user', function (Builder $userQuery) use ($search): void {
                     $userQuery->where('name', 'like', "%{$search}%")

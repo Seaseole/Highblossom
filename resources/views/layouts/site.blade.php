@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ \App\Support\Locale::direction() }}" class="scroll-smooth">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ \App\Support\Locale::direction() }}" class="scroll-smooth" style="color-scheme: dark;">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0A0A0F" />
     <meta name="google-site-verification" content="wp55DtE3P11yp5FAs8JlenWM70Bl8bVAyLNHt5MIDuk" />
     <x-seo.meta />
     @include('partials.favicons')
@@ -46,7 +47,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Geist:wght@400..900&family=Cabinet+Grotesk:wght@500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@400..900&family=Cabinet+Grotesk:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
         rel="stylesheet"
     />
     <link
@@ -58,10 +59,11 @@
         rel="stylesheet"
     />
 
-    @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/site-booking.js', 'resources/js/site-alpine.js'])
+    @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/site-booking.js', 'resources/js/site-alpine.js', 'resources/js/analytics.js'])
     @include('partials.cloak')
 
     <!-- Swiper CSS -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 
     <style>
@@ -107,7 +109,7 @@
 <body class="font-body bg-site text-site-text antialiased selection:bg-[#DC2626] selection:text-white">
     @include('partials.site-nav')
 
-    <main>{{ $slot }}</main>
+    <main class="{{ request()->routeIs('home') ? '' : 'pt-24' }}">{{ $slot }}</main>
 
     @include('partials.site-footer')
     @include('partials.whatsapp-fab')

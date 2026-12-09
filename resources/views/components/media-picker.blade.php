@@ -59,7 +59,7 @@
 
             <!-- Upload Area -->
             <div class="border-b border-white/5 p-6">
-                <div class="cursor-pointer rounded-xl border-2 border-dashed border-white/10 p-8 text-center transition-colors hover:border-[#DC2626]/30" @click="$refs.uploadInput.click()">
+                <button type="button" class="w-full cursor-pointer rounded-xl border-2 border-dashed border-white/10 p-8 text-center transition-colors hover:border-[#DC2626]/30 focus-visible:ring-2 focus-visible:ring-[#DC2626]/60 focus:outline-none" @click="$refs.uploadInput.click()">
                     <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/5">
                         <svg class="h-6 w-6 text-[#71717A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
@@ -68,7 +68,7 @@
                     <h3 class="mb-1 text-sm font-medium text-[#FAFAFA]">Upload images</h3>
                     <p class="text-xs text-[#A1A1AA]">Added to the library and selected for you — hold Ctrl to pick several</p>
                     <input type="file" class="hidden" accept="image/*" x-ref="uploadInput" x-bind:multiple="multiple" @change="uploadImage($event)" />
-                </div>
+                </button>
             </div>
 
             <!-- Selection strip -->

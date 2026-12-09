@@ -1,0 +1,183 @@
+@import './filter-bar-menu.css';
+@import './filter-bar-responsive.css';
+@import './filter-bar-interactions.css';
+
+.filter-bar {
+    --fb-bg: var(--color-ui-surface);
+    --fb-raised: var(--color-ui-surface-raised);
+    --fb-line: var(--color-ui-line);
+    --fb-line-strong: var(--color-ui-line-strong);
+    --fb-control-line: color-mix(in srgb, var(--fb-muted) 75%, var(--fb-line));
+    --fb-text: var(--color-ui-text);
+    --fb-muted: var(--color-ui-muted);
+    --fb-accent: var(--color-ui-accent);
+    --fb-accent-soft: var(--color-ui-accent-soft);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 1.5rem;
+    font-size: 13px;
+    color: var(--fb-text);
+}
+.filter-bar button,
+.filter-bar input {
+    font: inherit;
+}
+.filter-bar button {
+    -webkit-tap-highlight-color: transparent;
+}
+.filter-bar svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+}
+.fb-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 260px;
+    min-width: 180px;
+    height: 38px;
+    border: 1px solid var(--fb-control-line);
+    border-radius: 10px;
+    background: var(--fb-bg);
+    color: var(--fb-muted);
+    transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+.fb-search:focus-within {
+    border-color: var(--fb-accent);
+    box-shadow: var(--shadow-ui-focus);
+}
+.fb-search-icon {
+    margin-inline-start: 11px;
+    pointer-events: none;
+}
+.fb-search input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0 34px 0 8px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--fb-text);
+    box-shadow: none;
+}
+.fb-search input::placeholder {
+    color: var(--fb-muted);
+}
+.fb-search input::-webkit-search-cancel-button {
+    display: none;
+}
+.fb-search-clear {
+    position: absolute;
+    inset-inline-end: 7px;
+    display: grid;
+    width: 24px;
+    height: 24px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--fb-muted);
+    cursor: pointer;
+}
+.fb-search-clear svg {
+    width: 14px;
+    height: 14px;
+}
+.fb-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.fb-chip-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.fb-chip {
+    display: inline-flex;
+    height: 38px;
+    align-items: center;
+    gap: 7px;
+    padding: 0 11px;
+    border: 1px solid var(--fb-line-strong);
+    border-radius: 10px;
+    background: var(--fb-bg);
+    color: var(--fb-text);
+    cursor: pointer;
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out, scale 150ms ease-out;
+}
+.fb-chip.is-active {
+    border-color: color-mix(in srgb, var(--fb-accent) 38%, var(--fb-line));
+    background: var(--fb-accent-soft);
+    color: var(--fb-accent);
+}
+.fb-chip-wrap:has(.fb-chip-remove) .fb-chip {
+    padding-inline-end: 4px;
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+}
+.fb-chip-values {
+    max-width: 160px;
+    overflow: hidden;
+    color: inherit;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.fb-chip-chevron {
+    width: 13px;
+    height: 13px;
+    margin-inline-start: 1px;
+    color: var(--fb-muted);
+}
+.fb-chip-remove {
+    display: grid;
+    width: 28px;
+    height: 38px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--fb-accent) 38%, var(--fb-line));
+    border-inline-start: 0;
+    border-radius: 0 10px 10px 0;
+    background: var(--fb-accent-soft);
+    color: var(--fb-accent);
+    cursor: pointer;
+    transition: background-color 150ms ease-out, scale 150ms ease-out;
+}
+.fb-chip-remove svg {
+    width: 13px;
+    height: 13px;
+}
+.fb-summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-inline-start: auto;
+    color: var(--fb-muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+.fb-summary button {
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--fb-accent);
+    font-weight: 600;
+    cursor: pointer;
+}
+.filter-bar button:not(:disabled):active,
+.fb-search-clear:not(:disabled):active {
+    scale: 0.96;
+}
+.filter-bar button:focus-visible,
+.filter-bar input:focus-visible {
+    box-shadow: var(--shadow-ui-focus);
+}

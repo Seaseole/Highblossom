@@ -22,13 +22,15 @@ final class GlassSubCategoryController
     ) {}
 
     /**
-     * Display a listing of glass sub-categories.
+     * Display the glass sub-category table.
+     *
+     * The filtering, searching and paging all happen inside the
+     * `admin.record-table` component, so the controller only has to hand it the
+     * page.
      */
     public function index(): View
     {
-        $glassSubCategories = $this->glassSubCategoryService->getAll();
-
-        return view('admin.glass-sub-categories.index', compact('glassSubCategories'));
+        return view('admin.glass-sub-categories.index');
     }
 
     /**
@@ -127,19 +129,6 @@ final class GlassSubCategoryController
             'sort_order' => $subCategory->sort_order,
             'is_active' => $subCategory->is_active,
         ], $status);
-    }
-
-    /**
-     * Toggle sub-category active status.
-     */
-    public function toggleStatus(GlassSubCategory $glassSubCategory): JsonResponse
-    {
-        $glassSubCategory = $this->glassSubCategoryService->toggleStatus($glassSubCategory);
-
-        return response()->json([
-            'success' => true,
-            'is_active' => $glassSubCategory->is_active,
-        ]);
     }
 
     /**

@@ -8,7 +8,6 @@ use App\Http\Requests\Admin\QuoteStatusRequest;
 use App\Models\Quote;
 use App\Services\QuoteService;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
@@ -21,20 +20,15 @@ final class QuoteController
     ) {}
 
     /**
-     * Display a paginated list of quotes, optionally filtered by status.
+     * Display the quote request list.
+     *
+     * Filtering, sorting and pagination are the RecordTable component's job —
+     * it reads the columns from the schema, so this action only has to hand
+     * the page over.
      */
-    public function index(Request $request): View
+    public function index(): View
     {
-        $status = $request->get('status');
-        $query = Quote::with(['glassType', 'serviceType'])->latest();
-
-        if ($status) {
-            $query->where('status', $status);
-        }
-
-        $quotes = $query->paginate(20);
-
-        return view('admin.quotes.index', compact('quotes', 'status'));
+        return view('admin.quotes.index');
     }
 
     /**

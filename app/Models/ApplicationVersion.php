@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\HasCreator;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable(['version', 'major', 'minor', 'patch', 'summary', 'notes', 'released_at', 'created_by'])]
 /**
@@ -16,6 +16,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 final class ApplicationVersion extends Model
 {
+    use HasCreator;
+
     protected $casts = [
         'major' => 'integer',
         'minor' => 'integer',
@@ -23,14 +25,6 @@ final class ApplicationVersion extends Model
         'notes' => 'array',
         'released_at' => 'date',
     ];
-
-    /**
-     * The user who recorded the release.
-     */
-    public function creator(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'created_by');
-    }
 
     /**
      * Order releases newest semantic version first.

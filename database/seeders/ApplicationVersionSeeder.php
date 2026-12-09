@@ -733,6 +733,96 @@ class ApplicationVersionSeeder extends Seeder
                 ['type' => 'added', 'text' => 'DESIGN.md documents the two rules behind this pass: player transparency (accent reservation, glass center cluster, gradient scrims, preference-aware solid fallbacks) and the Upload File UX state machine (animation tokens, reduced-motion and the unlayered-CSS constraint).'],
             ],
         ],
+        [
+            'version' => '1.43.0',
+            'summary' => 'Consolidated record activation: shared traits, one toggle endpoint, status pills across the desk',
+            'released_at' => '2026-11-25',
+            'notes' => [
+                ['type' => 'added', 'text' => 'Two shared model concerns: HasCreator stamps the creating admin on persisted models automatically, and CanBeActivated consolidates the activation state, scopes and helpers that previously were re-implemented per model.'],
+                ['type' => 'added', 'text' => 'A generic admin status toggle: one whitelisted PATCH endpoint takes a resource slug plus row id, flips activation and returns the new state as JSON. Access requires the admin-panel ability and that module\'s manage ability; resources outside the whitelist 404 without touching the row.'],
+                ['type' => 'changed', 'text' => 'A shared status-toggle pill replaced the static Active/Inactive badges on eight index screens — services, service types, glass types, glass sub-categories, gallery categories, gallery, staff and partners — so rows flip activation in place without an edit round trip.'],
+                ['type' => 'changed', 'text' => 'The per-module toggle-status route for glass sub-categories and its controller and service methods were deleted in the consolidation. Multi-status workflows (post publishing, quotes, bookings) deliberately keep their own endpoints.'],
+                ['type' => 'fixed', 'text' => 'The pill leaked raw Alpine JavaScript as visible text on every admin table it joined: a literal double quote inside the quoted x-data attribute closed the attribute in the browser\'s HTML parser. Attributes are now quote-safe, and a render test — verified red by reintroducing the broken form, green on restore — guards the consumers.'],
+            ],
+        ],
+        [
+            'version' => '1.44.0',
+            'summary' => 'AI suggestions kit ported from React to Blade and wired into the admin panels',
+            'released_at' => '2026-11-30',
+            'notes' => [
+                ['type' => 'added', 'text' => 'x-ui.suggestions: a Blade port of the React Suggestions kit — cards on an empty chat, chips under an answer, a list in a side panel — with the AI sparkle mark, a container-query two-column card grid, and the same CSS-only stagger and reduced-motion language the shipped admin suggestion UI uses.'],
+                ['type' => 'added', 'text' => 'The kit is presentational and boots-free in static mode: clicks dispatch a bubbling ai-suggestion:selected CustomEvent through a small delegated vanilla listener loaded by both bundles, so the contract works even on Alpine-less screens. A reactive bind mode renders rows from the host Alpine array with a composite key that keeps duplicate labels addressable.'],
+                ['type' => 'added', 'text' => 'x-ui.ai-thinking gives slow provider calls visible waiting chatter: one line every two seconds from the host\'s pool, never repeating the previous line, start idempotent under Livewire morphs, mounted inside the panel\'s aria-live status region.'],
+                ['type' => 'changed', 'text' => 'The three admin AI panels — post title suggestions, the copy suggestions carrying about-us, excerpt, SEO meta and the block builder, and username suggestions — now render results through the kit instead of their own list markup. The nudge band stays on its per-row forms, which the kit cannot host.'],
+                ['type' => 'added', 'text' => 'A local-only /dev/suggestions-demo showcase (environment or debug guarded) exercises all three variants and the event log; render tests cover the markup shapes and the Alpine attribute-truncation guard.'],
+            ],
+        ],
+        [
+            'version' => '1.44.1',
+            'summary' => 'Admin top bar stays fitted across soft reloads',
+            'released_at' => '2026-11-30',
+            'notes' => [
+                ['type' => 'fixed', 'text' => 'The admin top bar intermittently printed every navigation group at natural width straight through the search field and tools cluster after a soft reload, stuck until a hard one. During the wire:navigate restore of the persisted bar, adminMenuBar queried its menu-slot children too early: an empty list left the fit calculation null, and null is the no-JavaScript "show everything" fallback the ResizeObserver never re-triggered.'],
+                ['type' => 'fixed', 'text' => 'A syncSlots() step re-reads the live DOM before measuring, never trades a good slot list for an empty one, and invalidates a stale measurement when the group count changes. Verified in the browser across consecutive soft navigations: no spill, and the visible-slot count adapts per page.'],
+            ],
+        ],
+        [
+            'version' => '1.45.0',
+            'summary' => 'Masked personal-data chips with timed reveal on the booking and appointment desk',
+            'released_at' => '2026-11-30',
+            'notes' => [
+                ['type' => 'added', 'text' => 'x-ui.pii-field and x-ui.pii-group: names, emails, phones, addresses and card numbers render as soft bars labelled with their type and sized to the value, so revealing never reflows the row. Click or Enter uncovers a value for a few seconds with a shrinking time-left line and numeric countdown, then it covers again.'],
+                ['type' => 'added', 'text' => 'The group chrome counts what is currently hidden in a header chip, offers Reveal all and Hide all, and lists a legend of the field types; every reveal, expiry and bulk action announces through one aria-live status line, so a value going back under cover is perceivable without motion.'],
+                ['type' => 'security', 'text' => 'The mask is CSS-first: the server-rendered span carries no state class and is covered by default — transparent text on a solid bar, zero glyph detail — so neither the pre-hydration first paint nor a page that never boots Alpine can show the value. A blur-based mask was replaced because light blur leaks value shapes to a shoulder-surfer.'],
+                ['type' => 'changed', 'text' => 'Booking details now masks client name, email, phone, address and account email inside a chip group, and the duplicate unmasked address line under Location is gone. Appointment details masks the related client name; staff rows stay visible by design. The bookings list carries table-mode chips on phone and email: hover peeks, click pins.'],
+                ['type' => 'added', 'text' => 'A local-only /dev/pii-demo shows both modes with invented data, and component tests pin the mask-by-default regression plus the attribute-truncation guard.'],
+            ],
+        ],
+        [
+            'version' => '1.46.0',
+            'summary' => 'Privacy-first visitor analytics: consent-gated beacon, daily rollups and an admin dashboard',
+            'released_at' => '2026-12-07',
+            'notes' => [
+                ['type' => 'added', 'text' => 'A ~1.5 KB beacon (resources/js/analytics.js) fires one page-view event per navigation on the public layout only. It reads the existing cookie-consent flag, keeps the session token in sessionStorage — never a cookie — and captures path, referrer, UTM parameters and device hints.'],
+                ['type' => 'added', 'text' => 'POST /api/analytics/track accepts the beacon under a 60/min throttle and queues a RecordVisitorEvent job. visitor_hash is a salted SHA-256 of IP+UA with a salt that rotates daily at midnight, so the same visitor produces different hashes on different days and cannot be correlated across them.'],
+                ['type' => 'added', 'text' => 'analytics:rollup (scheduled 02:00) aggregates yesterday\'s raw events into analytics_daily — views, unique visitors, sessions, bounces, average duration, referrer/device/source breakdowns per path — reconstructing sessions in PHP so a token quiet for longer than the 30-minute window starts a new session. Raw events are pruned after the 90-day retention window; only aggregates persist. All of it is governed by config/analytics.php (ANALYTICS_ENABLED, retention, session window, throttle).'],
+                ['type' => 'added', 'text' => '/admin/analytics is a Livewire desk page gated by the new "view analytics" permission: a committed date range (7/30/90-day presets or an exact pair, validated and clamped to 366 days), a readout band, a bar plot with baseline and peak label, an outcome band naming the days that produced quote requests and bookings, top pages with share/visitors/bounce, channel and device breakdowns, and a colophon stating the data is uncached. Deltas compare against the previous equal-length range and say "new" or "no change" rather than printing a lying 0%.'],
+                ['type' => 'security', 'text' => 'No PII is stored: the beacon sets no cookies, the session token dies with the tab, consent is required before anything is sent, and the daily salt rotation is itself the deletion mechanism. The dashboard reads only the rollup table — raw visitor_events are never queried for display.'],
+            ],
+        ],
+        [
+            'version' => '1.47.0',
+            'summary' => 'CMS pages with block bodies, revisions and scheduling; database-driven navigation menus',
+            'released_at' => '2026-12-08',
+            'notes' => [
+                ['type' => 'added', 'text' => 'Pages: a Page/PageBlock/PageRevision model set backs a block-composed CMS. Pages carry title, slug, template (default, full-width, landing), draft/published/archived status, scheduled published_at, and HasSeo metadata. PageService owns every write inside a transaction — slug normalisation, ordered block sync, publish/archive, and a full snapshot before each update so any edit is reversible.'],
+                ['type' => 'added', 'text' => 'Admin CRUD at /admin/pages (view/create/update/delete/publish pages permissions) includes the block builder, one-click publish or schedule, archive, and revision restore. The public side resolves /{slug} through SiteController::page — only published pages whose published_at has passed; drafts and archived slugs 404 rather than leak. The catch-all route file loads after admin.php so it can never swallow /dashboard or future top-level paths, and BuildSitemap now includes published, indexable pages.'],
+                ['type' => 'added', 'text' => 'Navigation: NavigationMenu/NavigationItem back a menu manager at /admin/navigation (manage navigation permission). Items nest one level deep, order densely among siblings via swap-not-renumber moves, and each points at either a CMS page or a raw URL — page links resolve at render time so slug changes and archived pages update the menu with no second edit. <x-site.menu name="..." /> renders a named menu on the frontend.'],
+                ['type' => 'added', 'text' => 'Both surfaces join the admin menu under Content and Content > Overview, and RolesAndPermissionsSeeder seeds the six new granular permissions (view/create/update/delete/publish pages, manage navigation, view analytics).'],
+            ],
+        ],
+        [
+            'version' => '1.48.0',
+            'summary' => 'Admin record tables rebuilt on one Livewire component with a shared filter bar',
+            'released_at' => '2026-12-08',
+            'notes' => [
+                ['type' => 'added', 'text' => 'Livewire\Admin\RecordTable replaces ~20 hand-written admin index tables. The schema is inferred from the model\'s own columns, so every column is filterable — not only the handful a page hand-wrote. Pages declare only what the schema cannot know: searchable columns, declared pickers, relations, hidden columns, eager loads, withCounts, and an optional base scope. Configuration arrives as #[Locked] props; browser input is re-validated before it touches a query.'],
+                ['type' => 'added', 'text' => 'The filter bar (x-ui.filter-bar, chip variant, filter-bar.js/css) gives every table search, per-column filters, sort headers (x-admin.sort-th), row action menus (x-admin.row-actions) and the shared status pill — all updating in place over wire:navigate with URL-bound state. Per-module table.blade.php partials keep row markup next to its module while the chrome is shared.'],
+                ['type' => 'changed', 'text' => 'Admin index pages moved to the desk layout (max-w-[1600px], tightened headline scale) and admin-desk.css gained the supporting layer; the day desk dashboard, topbar and sidebar islands (AdminBarMenu, DashboardClock, AdminBarFit) were rebuilt on the same tokens so chrome, tables and dashboard read as one surface.'],
+            ],
+        ],
+        [
+            'version' => '1.49.0',
+            'summary' => 'Six homepage hero layouts, drafted-block error pages, and a floating-pill site navigation',
+            'released_at' => '2026-12-09',
+            'notes' => [
+                ['type' => 'added', 'text' => 'HeroStyle grew from two layouts to six: Classic, Split, Typography, Cinematic, Editorial and Interactive — each a Blade component (x-hero.split, .typography, .cinematic, .editorial, .interactive, .static) sharing the same material: tagline, audience line, quote button, hero photograph and slide deck. SiteService resolves the choice defensively: a layout whose material is missing falls back to Classic, so a deploy can never leave a half-drawn hero. Exactly one h1 (id="hero-heading") renders per page; the rotating-headline script builds spans, not nested h1s.'],
+                ['type' => 'added', 'text' => 'Error pages redesigned around a drafted-isometric status code: one error-layout and minimal card drive all status views, with the number generated as measured SVG block geometry (extruded faces, dashed hidden edges, plumb line) in both themes — forty codes at zero asset cost.'],
+                ['type' => 'changed', 'text' => 'The public nav is now a floating pill that condenses on scroll (Alpine scroll listener, pointer-events split so the announcement bar stays interactive), the site layout ships dark color-scheme with Instrument Serif added to the font stack, inner pages get a pt-24 offset under the fixed nav, and the footer phone block lists numbers as icon rows. The homepage hero settings pickers gained per-layout reference thumbnails.'],
+                ['type' => 'fixed', 'text' => 'Hero slide uploads were refused when the media picker wrote to gallery/: validation now accepts the canonical APP_UPLOAD_DIRS set rather than the narrower IMAGE_PATH_DIRS subset.'],
+                ['type' => 'changed', 'text' => 'DESIGN.md documents the whole pass: the six-hero contract (one h1, resolved-not-assumed style, service + audience copy on every layout), the hero token exceptions per root class, the error-page brief, and the day-desk and analytics-desk design rationale.'],
+            ],
+        ],
     ];
 
     /**

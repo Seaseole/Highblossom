@@ -21,13 +21,15 @@ final class CategoryController
     ) {}
 
     /**
-     * Display a paginated list of categories.
+     * Display the category table.
+     *
+     * The filtering, searching and paging all happen inside the
+     * `admin.record-table` component, so the controller only has to hand it the
+     * page.
      */
     public function index(): View
     {
-        $categories = Category::query()->latest()->paginate(15);
-
-        return view('admin.blog.categories.index', compact('categories'));
+        return view('admin.blog.categories.index');
     }
 
     /**

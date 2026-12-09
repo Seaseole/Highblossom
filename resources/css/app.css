@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "../../vendor/livewire/flux/dist/flux.css";
 @import "./video-player.css";
+@import "./filter-bar.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -23,6 +24,9 @@
     --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
     --font-headline: "Cabinet Grotesk", sans-serif;
     --font-body: "Geist", sans-serif;
+    /* The editorial voice. Only the typography and editorial heroes set display type, and both
+       use it the same way: one high-contrast serif word against the grotesk everywhere else. */
+    --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
 
     --color-primary: #73081d;
     --color-on-primary: #ffffff;
@@ -104,6 +108,30 @@
         0 1px 2px rgba(23, 18, 18, 0.05), 0 8px 24px -12px rgba(23, 18, 18, 0.12);
     --shadow-site-raised:
         0 2px 4px rgba(23, 18, 18, 0.04), 0 16px 40px -12px rgba(23, 18, 18, 0.16);
+
+    /* Error illustration — the drafted status code on the error pages.
+       A block reads as raised, so light mode lifts the face to white and sinks the
+       walls into the ground. Dark mode cannot go darker than the ground, so there the
+       face is the lightest step and the walls fade back toward it: the same shading
+       rule, resolved in the opposite direction. Ink is the contour and the dashed
+       construction lines, held low so the drawing stays a drawing. */
+    --color-error-face: #ffffff;
+    --color-error-wall: rgba(23, 18, 18, 0.05);
+    --color-error-wall-deep: #ebe4e1;
+    --color-error-slab: rgba(23, 18, 18, 0.04);
+    --color-error-slab-edge: #e3dbd7;
+    --color-error-ink: rgba(23, 18, 18, 0.42);
+    --color-error-ink-faint: rgba(23, 18, 18, 0.26);
+    --color-error-shadow: rgba(23, 18, 18, 0.10);
+    /* The sheet beneath: dots and construction rules, quiet enough to sit behind copy. */
+    --color-error-grid: rgba(23, 18, 18, 0.09);
+
+    /* Isometric block faces: opaque on purpose. The faces butt against each other and the
+       shadow sits under the block, so any alpha would show as seams or darker overlaps. */
+    --color-error-block-top: #ffffff;
+    --color-error-block-left: #f0ece9;
+    --color-error-block-right: #e4dfdb;
+    --color-error-block-shadow: #e8e3df;
 
     /* =======================================================================
        Design language v1 — "ui" tokens.
@@ -314,6 +342,27 @@
         --color-site-glass-border: rgba(255, 255, 255, 0.05);
         --shadow-site: 0 0 0 rgba(0, 0, 0, 0);
         --shadow-site-raised: 0 0 0 rgba(0, 0, 0, 0);
+
+        /* Error illustration — dark. The face is opaque and raised a clear step above the
+           ground, because a translucent face lets the dashed construction ghost
+           through it and the block stops reading as a solid. The walls and the slab
+           step back toward the ground instead of away from it. */
+        --color-error-face: #34343e;
+        --color-error-wall: rgba(255, 255, 255, 0.08);
+        --color-error-wall-deep: rgba(255, 255, 255, 0.03);
+        --color-error-slab: rgba(255, 255, 255, 0.03);
+        --color-error-slab-edge: rgba(255, 255, 255, 0.06);
+        --color-error-ink: rgba(255, 255, 255, 0.40);
+        --color-error-ink-faint: rgba(255, 255, 255, 0.16);
+        --color-error-grid: rgba(255, 255, 255, 0.055);
+        --color-error-shadow: rgba(0, 0, 0, 0.45);
+
+        /* Isometric block faces — dark. Same light-from-above rule: top lightest, left mid,
+           right deepest, all still a step above the ground; the shadow goes below it. */
+        --color-error-block-top: #30303b;
+        --color-error-block-left: #23232c;
+        --color-error-block-right: #1a1a22;
+        --color-error-block-shadow: #060609;
 
         /* Design language v1 — dark. Ground and line values track the public
            site's established dark palette so both read as one product. Shadows
@@ -1397,5 +1446,475 @@ select optgroup {
 @media (prefers-reduced-motion: no-preference) {
     html {
         scroll-behavior: smooth;
+    }
+}
+
+/* ---------------------------------------------------------------------------
+   AI suggestions — <x-ui.suggestions>.
+
+   A Blade port of the React Suggestions kit: cards on an empty chat, chips
+   under an answer, a list in a side panel. Motion follows the same arc as the
+   admin title suggestions (admin.css): one entrance keyframe staggered by
+   --ai-sug-i, a 2px hover lift, everything collapsed for reduced motion.
+   Colour comes from the v1 ui tokens; only the AI spark is a local violet,
+   matching the --ai-hue 250 arc the admin suggestion UI already uses.
+   app.css is layered differently than admin.css, but these rules are classed
+   to the component and win on specificity where they need to.
+   --------------------------------------------------------------------------- */
+
+.ui-ai-sug {
+    --ui-ai-spark: #8c59ff;
+    container-type: inline-size;
+}
+
+.dark .ui-ai-sug {
+    --ui-ai-spark: #b4a0ff;
+}
+
+.ui-ai-sug-spark {
+    color: var(--ui-ai-spark);
+}
+
+/* Cards: two columns once the container, not the screen, has room for them. */
+.ui-ai-sug-cards {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: 1fr;
+}
+
+@container (min-width: 480px) {
+    .ui-ai-sug-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.ui-ai-sug-card,
+.ui-ai-sug-chip,
+.ui-ai-sug-row {
+    animation: ui-ai-sug-in 420ms var(--ease-ui-out) both;
+    animation-delay: calc(var(--ai-sug-i, 0) * 50ms);
+}
+
+/* The kit's secondary hover: a touch of the text colour over the surface. */
+.ui-ai-sug-card,
+.ui-ai-sug-chip,
+.ui-ai-sug-row {
+    transition:
+        transform 180ms var(--ease-ui-out),
+        box-shadow 180ms var(--ease-ui-out),
+        background-color 180ms var(--ease-ui-out);
+}
+
+.ui-ai-sug-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-ui-sm), 0 8px 22px -12px rgba(23, 18, 18, 0.18);
+}
+
+.ui-ai-sug-card:active {
+    transform: scale(0.98);
+}
+
+.ui-ai-sug-tile {
+    background: color-mix(in oklab, var(--ui-ai-spark) 12%, var(--color-ui-surface));
+    color: var(--ui-ai-spark);
+}
+
+/* Outline chips, no fill: a soft inset hairline, the same stroke family as the
+   Message source badges. */
+.ui-ai-sug-chip {
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-ui-text) 14%, transparent);
+}
+
+.ui-ai-sug-chip:hover {
+    background: color-mix(in oklab, var(--color-ui-text) 4%, transparent);
+    transform: translateY(-2px);
+}
+
+.ui-ai-sug-chip:active {
+    transform: scale(0.97);
+}
+
+.ui-ai-sug-row:hover {
+    background: color-mix(in oklab, var(--color-ui-text) 4%, var(--color-ui-surface));
+}
+
+/* Shown on hover and focus only, so a resting list reads as prompts, not links. */
+.ui-ai-sug-arrow {
+    opacity: 0;
+    transform: translateX(-4px);
+    transition:
+        opacity 180ms var(--ease-ui-out),
+        transform 180ms var(--ease-ui-out);
+}
+
+.ui-ai-sug-row:hover .ui-ai-sug-arrow,
+.ui-ai-sug-row:focus-visible .ui-ai-sug-arrow {
+    opacity: 1;
+    transform: none;
+}
+
+.ui-ai-sug-card:focus-visible,
+.ui-ai-sug-chip:focus-visible,
+.ui-ai-sug-row:focus-visible {
+    outline: 2px solid var(--color-ui-accent);
+    outline-offset: 2px;
+}
+
+@keyframes ui-ai-sug-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Reduced motion: no rise, no lift, no stagger — the React fade-only collapse. */
+@media (prefers-reduced-motion: reduce) {
+    .ui-ai-sug-card,
+    .ui-ai-sug-chip,
+    .ui-ai-sug-row,
+    .ui-ai-sug-arrow {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .ui-ai-sug-card:hover,
+    .ui-ai-sug-card:active,
+    .ui-ai-sug-chip:hover,
+    .ui-ai-sug-chip:active {
+        transform: none;
+    }
+
+    /* The arrow still arrives on hover/focus, it just stops sliding. */
+    .ui-ai-sug-row:hover .ui-ai-sug-arrow,
+    .ui-ai-sug-row:focus-visible .ui-ai-sug-arrow {
+        transform: none;
+    }
+}
+
+/* ---------------------------------------------------------------------------
+   PII reveal chips — <x-ui.pii-field> / <x-ui.pii-group>.
+
+   The chip is the soft bar, and the MASK IS THE DEFAULT STYLE: a server-
+   rendered .pii-text span ships with no state class and is already covered,
+   so no pre-hydration frame and no JS-less page can show the value. Alpine
+   only ever adds .is-revealed to uncover it. Covered means transparent text
+   on a solid soft bar — not a blur — because a blur this light leaks glyph
+   shapes to a shoulder, which is exactly what the chip exists to stop.
+   Colours follow the admin surface the chips live on (gray-200 hairlines,
+   white/5 dark fills); the type dots reuse the hues the booking status pills
+   already wear, and the accent red on the time-left line is the design-
+   language accent (#dc2626, lightened to #f87171 in dark for contrast).
+   State never travels on colour: every dot sits beside its printed type name
+   in both the chip and the legend.
+
+   The countdown is JS-driven (Date.now, not an animation), so the re-blur
+   happens identically with reduced motion; the collapse below only removes
+   the decorative bar and leaves the numeric seconds carrying it.
+   --------------------------------------------------------------------------- */
+
+[x-cloak] {
+    display: none !important;
+}
+
+.pii-chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    max-width: 100%;
+    cursor: pointer;
+    text-align: left;
+    border-radius: 9999px;
+    border: 1px solid #e5e7eb;
+    background: #f5f6f6;
+    padding: 0.32rem 0.75rem 0.44rem;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    color: #0f1011;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.03);
+    transition:
+        background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pii-chip:active {
+    transform: scale(0.985);
+}
+
+/* Hover lives only on hover-capable pointers; a touch latch would read as a
+   stuck selected state on the phone the desk is used on at job sites. */
+@media (hover: hover) {
+    .pii-chip:hover {
+        background: #ffffff;
+        border-color: #d0d6e0;
+        box-shadow: 0 2px 6px rgb(0 0 0 / 0.06);
+    }
+
+    .dark .pii-chip:hover {
+        background: #18191a;
+        border-color: #34343a;
+        box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+    }
+
+    .pii-action:hover {
+        background: #f5f6f6;
+        border-color: #d0d6e0;
+    }
+
+    .dark .pii-action:hover {
+        background: #18191a;
+        border-color: #3e3e44;
+    }
+}
+
+/* The platform ring, kept visible on a key-reachable control. */
+.pii-chip:focus-visible,
+.pii-action:focus-visible {
+    outline: 2px solid #5e6ad2;
+    outline-offset: 2px;
+}
+
+.dark .pii-chip {
+    border-color: #23252a;
+    background: #141516;
+    color: #f7f8f8;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+}
+
+.dark .pii-chip:focus-visible,
+.dark .pii-action:focus-visible {
+    outline-color: #828fff;
+}
+
+.pii-chip-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    flex-shrink: 0;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgb(107 114 128);
+    white-space: nowrap;
+}
+
+.dark .pii-chip-type {
+    color: rgb(156 163 175);
+}
+
+/* Decorative hue beside the printed type name, never meaning on its own. */
+.pii-dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background: rgb(156 163 175);
+}
+
+.pii-dot-name { background: #6366f1; }
+.pii-dot-email { background: #0ea5e9; }
+.pii-dot-phone { background: #10b981; }
+.pii-dot-address { background: #f59e0b; }
+.pii-dot-card { background: #a855f7; }
+
+.pii-bar {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.pii-text {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    /* Covered unless .is-revealed says otherwise — safe on first paint,
+       safe with no JavaScript, and zero glyph detail left to read. */
+    color: transparent;
+    background: rgb(17 24 39 / 0.09);
+    border-radius: 6px;
+    padding-inline: 0.2em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    user-select: none;
+    transition:
+        color 150ms ease-out,
+        background-color 150ms ease-out;
+}
+
+.dark .pii-text {
+    background: rgb(255 255 255 / 0.14);
+}
+
+.pii-text.is-revealed {
+    color: rgb(17 24 39);
+    background: transparent;
+    user-select: auto;
+}
+
+.dark .pii-text.is-revealed {
+    color: rgb(243 244 246);
+}
+
+/* Narrow than a phone held in one hand: the bar wraps onto its own lines
+   instead of clipping the tail of a long value — full text stays reachable.
+   Wrapping happens in the mask state too, so the reveal still reflows nothing. */
+@media (max-width: 400px) {
+    .pii-text {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Time-left line: absolutely placed so appearing and going never nudges the row. */
+.pii-timer {
+    position: absolute;
+    left: 0.7rem;
+    right: 2rem;
+    bottom: 0.18rem;
+    height: 2px;
+    border-radius: 2px;
+    overflow: hidden;
+    background: rgb(17 24 39 / 0.08);
+}
+
+.dark .pii-timer {
+    background: rgb(255 255 255 / 0.15);
+}
+
+.pii-timer-fill {
+    display: block;
+    height: 100%;
+    border-radius: 2px;
+    background: #5e6ad2;
+}
+
+.dark .pii-timer-fill {
+    background: #828fff;
+}
+
+.pii-count {
+    position: absolute;
+    right: 0.55rem;
+    bottom: 0.1rem;
+    font-size: 0.5625rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #5e6ad2;
+}
+
+.dark .pii-count {
+    color: #828fff;
+}
+
+.pii-empty {
+    color: rgb(156 163 175);
+}
+
+/* --- group chrome --- */
+
+.pii-group-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+}
+
+.pii-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 9999px;
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #62666d;
+    font-variant-numeric: tabular-nums;
+}
+
+.dark .pii-badge {
+    border-color: #23252a;
+    background: #0f1011;
+    color: #8a8f98;
+}
+
+.pii-action {
+    border-radius: 9999px;
+    border: 1px solid #d0d6e0;
+    background: #ffffff;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #0f1011;
+    cursor: pointer;
+    transition:
+        background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .pii-action {
+    border-color: #34343a;
+    background: #141516;
+    color: #f7f8f8;
+}
+
+.pii-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.85rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pii-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.6875rem;
+    color: rgb(107 114 128);
+}
+
+.dark .pii-legend-item {
+    color: rgb(156 163 175);
+}
+
+.pii-legend-count {
+    border-radius: 9999px;
+    background: rgb(17 24 39 / 0.06);
+    padding: 0.05rem 0.4rem;
+    font-size: 0.625rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.dark .pii-legend-count {
+    background: rgb(255 255 255 / 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pii-chip,
+    .pii-text,
+    .pii-action {
+        transition: none;
+    }
+
+    /* The bar is decorative; the seconds readout says the same thing as text. */
+    .pii-timer {
+        display: none;
     }
 }

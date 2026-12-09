@@ -1,100 +1,146 @@
 <x-layouts::admin title="Appointment Details">
-    <div class="mx-auto max-w-5xl space-y-8 py-6 sm:py-10">
-        <!-- Header -->
-        <div class="space-y-1">
-            <a
-                href="{{ route('admin.inspections.index') }}"
-                class="text-sm font-medium text-gray-500 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
-            >
-                ← Back to Appointments
-            </a>
-            <h1 class="font-headline text-3xl font-semibold text-gray-900 dark:text-white">
-                Appointment #{{ $inspection->id }}
-            </h1>
-        </div>
+    <div class="min-h-screen bg-[#f6f7f7] text-gray-900 dark:bg-transparent dark:text-white">
+        <div class="mx-auto w-full max-w-[1440px] space-y-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+            <!-- Top Navigation / Breadcrumb Bar -->
+            <div class="flex flex-col gap-4 border-b border-gray-200 pb-6 sm:flex-row sm:items-center sm:justify-between dark:border-white/10">
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2 text-xs font-medium tracking-[0.04em] text-gray-500 dark:text-gray-400">
+                        <a
+                            href="{{ route('admin.inspections.index') }}"
+                            class="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-white/10 dark:hover:text-white"
+                        >
+                            <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M10 12L6 8l4-4" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            Appointments
+                        </a>
+                        <span class="text-gray-400 dark:text-gray-500">/</span>
+                        <span class="text-gray-700 dark:text-gray-300">Details</span>
+                        <span class="ml-1 inline-flex items-center rounded-full border border-gray-200 bg-[#f5f6f6] px-2 py-0.5 font-mono text-[11px] text-gray-500 dark:border-white/10 dark:bg-white/5 dark:text-gray-400">
+                            #{{ $inspection->id }}
+                        </span>
+                    </div>
 
-        <!-- Content Grid -->
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
-            <!-- Schedule Card -->
-            <div class="space-y-6 rounded-3xl border border-gray-200 bg-white p-4 sm:p-6 md:p-8 shadow-sm dark:border-white/10 dark:bg-[#0A0A0F]">
-                <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Schedule</h2>
-                <dl class="space-y-4">
-                    <div class="space-y-1">
-                        <dt class="text-xs font-semibold tracking-wider text-gray-500 uppercase">Scheduled At</dt>
-                        <dd class="text-sm font-medium text-gray-900 dark:text-white">
-                            {{ $inspection->scheduled_at->format('F j, Y g:i A') }}
-                        </dd>
-                    </div>
-                    @if ($inspection->started_at)
-                        <div class="space-y-1">
-                            <dt class="text-xs font-semibold tracking-wider text-gray-500 uppercase">Started At</dt>
-                            <dd class="text-sm font-medium text-amber-600 dark:text-amber-400">
-                                {{ $inspection->started_at->format('F j, Y g:i A') }}
-                            </dd>
-                        </div>
-                    @endif
-                    @if ($inspection->ended_at)
-                        <div class="space-y-1">
-                            <dt class="text-xs font-semibold tracking-wider text-gray-500 uppercase">Ended At</dt>
-                            <dd class="text-sm font-medium text-emerald-600 dark:text-emerald-400">
-                                {{ $inspection->ended_at->format('F j, Y g:i A') }}
-                            </dd>
-                        </div>
-                    @endif
-                    <div class="space-y-1">
-                        <dt class="text-xs font-semibold tracking-wider text-gray-500 uppercase">Location</dt>
-                        <dd class="text-sm font-medium text-gray-900 dark:text-white">{{ $inspection->location }}</dd>
-                    </div>
-                    <div class="space-y-1">
-                        <dt class="text-xs font-semibold tracking-wider text-gray-500 uppercase">Type</dt>
-                        <dd class="text-sm font-medium text-gray-900 dark:text-white">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <h1 class="text-[28px] font-semibold leading-[1.2] tracking-[-0.02em] text-gray-900 dark:text-white">
+                            Appointment #{{ $inspection->id }}
+                        </h1>
+                        <span class="inline-flex items-center rounded-full border border-gray-200 bg-[#f5f6f6] px-2.5 py-0.5 text-xs font-medium text-gray-600 dark:border-white/10 dark:bg-white/5 dark:text-gray-300">
                             {{ ucfirst($inspection->type) }}
-                        </dd>
+                        </span>
                     </div>
-                </dl>
+
+                    <p class="text-sm leading-relaxed text-gray-500 dark:text-gray-400">
+                        Scheduled for {{ $inspection->scheduled_at->format('F j, Y g:i A') }}
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <a
+                        href="{{ route('admin.inspections.index') }}"
+                        class="inline-flex items-center justify-center rounded-lg border border-gray-200 bg-white px-3.5 py-2 text-sm font-medium text-gray-700 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:text-gray-900 dark:border-white/10 dark:bg-[#0A0A0F] dark:text-gray-300 dark:hover:border-white/20 dark:hover:bg-white/10 dark:hover:text-white"
+                    >
+                        Back to Appointments
+                    </a>
+                </div>
             </div>
 
-            <!-- Assignment Card -->
-            <div class="space-y-6 rounded-3xl border border-gray-200 bg-white p-4 sm:p-6 md:p-8 shadow-sm dark:border-white/10 dark:bg-[#0A0A0F]">
-                <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Assignment</h2>
-                <dl class="space-y-4">
-                    @if ($inspection->staff)
+            <!-- Content Grid -->
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                <!-- Schedule Card -->
+                <section class="space-y-5 rounded-xl border border-gray-200 bg-white p-5 sm:p-6 dark:border-white/10 dark:bg-[#0A0A0F]">
+                    <div class="flex items-center justify-between border-b border-gray-200 pb-4 dark:border-white/10">
+                        <h2 class="text-base font-medium tracking-[-0.01em] text-gray-900 dark:text-white">Schedule</h2>
+                        <span class="rounded-full border border-gray-200 bg-[#f5f6f6] px-2.5 py-0.5 text-[11px] font-medium text-gray-500 dark:border-white/10 dark:bg-white/5 dark:text-gray-400">
+                            Timing
+                        </span>
+                    </div>
+                    <dl class="space-y-4">
                         <div class="space-y-1">
-                            <dt class="text-xs font-semibold tracking-wider text-gray-500 uppercase">Staff</dt>
+                            <dt class="text-xs font-medium uppercase tracking-[0.04em] text-gray-500 dark:text-gray-400">Scheduled At</dt>
                             <dd class="text-sm font-medium text-gray-900 dark:text-white">
-                                {{ $inspection->staff->name }}
+                                {{ $inspection->scheduled_at->format('F j, Y g:i A') }}
                             </dd>
-                            <dd class="text-sm text-gray-500 dark:text-gray-400">{{ $inspection->staff->email }}</dd>
                         </div>
-                    @else
+                        @if ($inspection->started_at)
+                            <div class="space-y-1">
+                                <dt class="text-xs font-medium uppercase tracking-[0.04em] text-gray-500 dark:text-gray-400">Started At</dt>
+                                <dd class="text-sm font-medium text-amber-600 dark:text-amber-400">
+                                    {{ $inspection->started_at->format('F j, Y g:i A') }}
+                                </dd>
+                            </div>
+                        @endif
+                        @if ($inspection->ended_at)
+                            <div class="space-y-1">
+                                <dt class="text-xs font-medium uppercase tracking-[0.04em] text-gray-500 dark:text-gray-400">Ended At</dt>
+                                <dd class="text-sm font-medium text-emerald-600 dark:text-emerald-400">
+                                    {{ $inspection->ended_at->format('F j, Y g:i A') }}
+                                </dd>
+                            </div>
+                        @endif
                         <div class="space-y-1">
-                            <dt class="text-xs font-semibold tracking-wider text-gray-500 uppercase">Staff</dt>
-                            <dd class="text-sm font-medium text-gray-500 italic dark:text-gray-400">Not assigned</dd>
+                            <dt class="text-xs font-medium uppercase tracking-[0.04em] text-gray-500 dark:text-gray-400">Location</dt>
+                            <dd class="text-sm font-medium text-gray-900 dark:text-white">{{ $inspection->location }}</dd>
                         </div>
-                    @endif
-                    @if ($inspection->booking)
-                        <div class="space-y-1 border-t border-gray-100 pt-4 dark:border-white/10">
-                            <dt class="text-xs font-semibold tracking-wider text-gray-500 uppercase">
-                                Related Booking
-                            </dt>
+                        <div class="space-y-1">
+                            <dt class="text-xs font-medium uppercase tracking-[0.04em] text-gray-500 dark:text-gray-400">Type</dt>
                             <dd class="text-sm font-medium text-gray-900 dark:text-white">
-                                <a
-                                    href="{{ route('admin.bookings.show', $inspection->booking) }}"
-                                    class="text-blue-600 hover:underline dark:text-blue-400"
-                                >
-                                    Booking #{{ $inspection->booking->id }}
-                                </a>
-                            </dd>
-                            <dd class="text-sm text-gray-500 dark:text-gray-400">
-                                {{ $inspection->booking->client_name }}
+                                {{ ucfirst($inspection->type) }}
                             </dd>
                         </div>
-                    @endif
-                </dl>
-            </div>
+                    </dl>
+                </section>
+
+                <!-- Assignment Card -->
+                <section class="space-y-5 rounded-xl border border-gray-200 bg-white p-5 sm:p-6 dark:border-white/10 dark:bg-[#0A0A0F]">
+                    <div class="flex items-center justify-between border-b border-gray-200 pb-4 dark:border-white/10">
+                        <h2 class="text-base font-medium tracking-[-0.01em] text-gray-900 dark:text-white">Assignment</h2>
+                        <span class="rounded-full border border-gray-200 bg-[#f5f6f6] px-2.5 py-0.5 text-[11px] font-medium text-gray-500 dark:border-white/10 dark:bg-white/5 dark:text-gray-400">
+                            Team
+                        </span>
+                    </div>
+                    {{-- The customer name rides the same masked chip as on the booking desk. Staff are
+                         colleagues, not data subjects, so their rows stay plainly visible. --}}
+                    <x-ui.pii-group label="Client personal data">
+                        <dl class="space-y-4">
+                            @if ($inspection->staff)
+                                <div class="space-y-1">
+                                    <dt class="text-xs font-medium uppercase tracking-[0.04em] text-gray-500 dark:text-gray-400">Staff</dt>
+                                    <dd class="text-sm font-medium text-gray-900 dark:text-white">
+                                        {{ $inspection->staff->name }}
+                                    </dd>
+                                    <dd class="font-mono text-xs text-gray-500 dark:text-gray-400">{{ $inspection->staff->email }}</dd>
+                                </div>
+                            @else
+                                <div class="space-y-1">
+                                    <dt class="text-xs font-medium uppercase tracking-[0.04em] text-gray-500 dark:text-gray-400">Staff</dt>
+                                    <dd class="text-sm font-medium italic text-gray-500 dark:text-gray-400">Not assigned</dd>
+                                </div>
+                            @endif
+                            @if ($inspection->booking)
+                                <div class="space-y-1 border-t border-gray-200 pt-4 dark:border-white/10">
+                                    <dt class="text-xs font-medium uppercase tracking-[0.04em] text-gray-500 dark:text-gray-400">
+                                        Related Booking
+                                    </dt>
+                                    <dd class="text-sm font-medium text-gray-900 dark:text-white">
+                                        <a
+                                            href="{{ route('admin.bookings.show', $inspection->booking) }}"
+                                            class="text-[var(--accent)] hover:underline"
+                                        >
+                                            Booking #{{ $inspection->booking->id }}
+                                        </a>
+                                    </dd>
+                                    <dd class="pt-1">
+                                        <x-ui.pii-field type="name" :value="$inspection->booking->client_name" label="Client name" />
+                                    </dd>
+                                </div>
+                            @endif
+                        </dl>
+                    </x-ui.pii-group>
+                </section>
 
             <!-- Update Form Card -->
-            <div class="space-y-6 rounded-3xl border border-gray-200 bg-white p-4 sm:p-6 md:p-8 shadow-sm dark:border-white/10 dark:bg-[#0A0A0F]">
+            <div class="space-y-6 rounded-xl border border-gray-200 bg-white p-5 sm:p-6 dark:border-white/10 dark:bg-[#0A0A0F]">
                 <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Update Appointment</h2>
                 <form action="{{ route('admin.inspections.update', $inspection) }}" method="POST" class="space-y-4">
                     @csrf
@@ -192,7 +238,7 @@
 
                     <button
                         type="submit"
-                        class="w-full rounded-full bg-gray-900 px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:bg-gray-800 active:scale-[0.98] dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100"
+                        class="w-full rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:bg-[var(--accent-hover)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/50"
                     >
                         Update Appointment
                     </button>
@@ -218,7 +264,7 @@
         </div>
 
         <!-- Internal Notes -->
-        <div class="space-y-6 rounded-3xl border border-gray-200 bg-white p-4 sm:p-6 md:p-8 shadow-sm dark:border-white/10 dark:bg-[#0A0A0F]">
+        <div class="space-y-6 rounded-xl border border-gray-200 bg-white p-5 sm:p-6 dark:border-white/10 dark:bg-[#0A0A0F]">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Internal Notes</h2>
                 <span class="text-xs font-medium text-gray-500 uppercase dark:text-gray-400">

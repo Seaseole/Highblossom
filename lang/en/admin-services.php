@@ -21,4 +21,5 @@ return [
 
     // Buttons
     'edit_button' => 'Edit',
+    'delete_note' => 'The service and its image are removed from the public site. This cannot be undone.',
 ];

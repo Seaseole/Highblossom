@@ -28,7 +28,7 @@
                     name="name"
                     value="{{ old('name') }}"
                     required
-                    class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm transition-all outline-none focus:ring-2 focus:ring-gray-900 dark:border-white/10 dark:bg-white/5 dark:focus:ring-white"
+                    class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm transition-[border-color,box-shadow] outline-none focus-visible:ring-2 focus-visible:ring-gray-900 dark:border-white/10 dark:bg-white/5 dark:focus-visible:ring-white"
                     placeholder="e.g., News"
                 />
             </div>
@@ -40,7 +40,7 @@
                 >Cancel</a>
                 <button
                     type="submit"
-                    class="rounded-full bg-gray-900 px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:bg-gray-800 active:scale-[0.98] dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100"
+                    class="rounded-full bg-gray-900 px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-[background-color,transform] hover:bg-gray-800 active:scale-[0.98] dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100"
                 >
                     Create Category
                 </button>

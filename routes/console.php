@@ -39,3 +39,18 @@ Schedule::command('nudges:scan')
     ->withoutOverlapping(10)
     ->onOneServer()
     ->appendOutputTo(storage_path('logs/nudges-scan.log'));
+
+// Aggregate raw visitor events into daily rollups for the analytics dashboard.
+// Runs at 02:00 so yesterday's data is complete before the admin opens the panel.
+Schedule::command('analytics:rollup')
+    ->dailyAt('02:00')
+    ->withoutOverlapping()
+    ->onOneServer()
+    ->appendOutputTo(storage_path('logs/analytics-rollup.log'));
+
+// Rotate the salt used to hash visitor IP+UA so hashes cannot be correlated
+// across days. Midnight ensures the new salt covers the entire next calendar day.
+Schedule::command('analytics:rotate-salt')
+    ->dailyAt('00:00')
+    ->withoutOverlapping()
+    ->onOneServer();

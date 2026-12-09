@@ -1,5 +1,5 @@
 <x-layouts::admin title="Create Gallery Item">
-    <div class="mx-auto max-w-5xl space-y-8 py-6 sm:py-10">
+    <div class="mx-auto w-full max-w-[1600px] space-y-8 py-6 sm:py-10">
         <!-- Header -->
         <div class="flex items-center justify-between">
             <div class="space-y-1">
@@ -124,7 +124,7 @@
                             </div>
                         </template>
                         <template x-if="imagePreview">
-                            <img :src="imagePreview" class="h-full w-full rounded-2xl object-cover" />
+                            <img :src="imagePreview" alt="Gallery image preview" width="400" height="400" class="h-full w-full rounded-2xl object-cover" />
                         </template>
                         <input
                             type="file"

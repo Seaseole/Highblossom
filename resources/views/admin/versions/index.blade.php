@@ -186,7 +186,7 @@
         <!-- Header -->
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="space-y-1">
-                <h1 class="font-headline text-3xl font-semibold text-gray-900 dark:text-white">Application versions</h1>
+                <h1 class="font-headline text-2xl font-semibold tracking-tight text-gray-900 dark:text-[#f7f8f8] sm:text-3xl">Application versions</h1>
                 <p class="text-gray-500 dark:text-gray-400">Semantic release history, numbered <span class="font-mono text-xs">MAJOR.MINOR.PATCH</span>.</p>
             </div>
             <button

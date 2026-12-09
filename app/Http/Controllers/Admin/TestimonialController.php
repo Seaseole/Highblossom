@@ -20,13 +20,15 @@ final class TestimonialController
     ) {}
 
     /**
-     * Display a paginated list of testimonials.
+     * Display the testimonial table.
+     *
+     * The filtering, searching and paging all happen inside the
+     * `admin.record-table` component, so the controller only has to hand it the
+     * page.
      */
     public function index(): View
     {
-        $testimonials = Testimonial::query()->ordered()->paginate(15);
-
-        return view('admin.testimonials.index', compact('testimonials'));
+        return view('admin.testimonials.index');
     }
 
     /**

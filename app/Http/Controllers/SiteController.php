@@ -9,10 +9,12 @@ use App\Actions\StoreQuoteAction;
 use App\Http\Requests\ContactFormRequest;
 use App\Http\Requests\QuoteFormRequest;
 use App\Models\GalleryImage;
+use App\Services\PageService;
 use App\Services\SiteService;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\View as ViewFactory;
 use Illuminate\View\View;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -24,7 +26,8 @@ class SiteController extends Controller
     public function __construct(
         protected SiteService $siteService,
         protected StoreQuoteAction $storeQuoteAction,
-        protected SendContactMessage $sendContactMessage
+        protected SendContactMessage $sendContactMessage,
+        protected PageService $pageService
     ) {}
 
     /**
@@ -51,6 +54,32 @@ class SiteController extends Controller
     public function privacy(): View
     {
         return view('privacy');
+    }
+
+    /**
+     * Display a CMS page assembled from its blocks.
+     *
+     * Only published pages resolve; a draft or archived slug answers 404 rather
+     * than leaking an unpublished body through a guessed URL.
+     *
+     * @throws NotFoundHttpException
+     */
+    public function page(string $slug): View
+    {
+        try {
+            $page = $this->pageService->publishedBySlug($slug);
+        } catch (ModelNotFoundException) {
+            abort(404);
+        }
+
+        // The SEO service resolves metadata from shared view data, so a page with
+        // its own HasSeo metadata has to be shared rather than only passed.
+        ViewFactory::share('page', $page);
+
+        return view('site.pages.show', [
+            'page' => $page,
+            'preview' => false,
+        ]);
     }
 
     /**

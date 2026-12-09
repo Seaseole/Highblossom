@@ -7,9 +7,11 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Staff;
 use App\Support\SortOrderRules;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 /**
@@ -18,13 +20,49 @@ use Illuminate\View\View;
 final class StaffController extends Controller
 {
     /**
-     * Display a listing of all staff members ordered by position.
+     * Display a filtered listing of all staff members ordered by position.
      */
-    public function index(): View
+    public function index(Request $request): View
     {
-        $staff = Staff::orderBy('order')->get();
+        if ($request->filled('status') && ! is_array($request->input('status'))) {
+            $request->merge(['status' => [$request->input('status')]]);
+        }
 
-        return view('admin.staff.index', compact('staff'));
+        $filters = $request->validate([
+            'search' => ['nullable', 'string', 'max:100'],
+            'status' => ['nullable', 'array'],
+            'status.*' => ['required', 'string', Rule::in(['active', 'inactive'])],
+        ]);
+
+        $search = trim($filters['search'] ?? '');
+        $statuses = $filters['status'] ?? [];
+
+        $staff = Staff::query()
+            ->when($statuses, fn (Builder $query, array $values): Builder => $query->whereIn(
+                'is_active',
+                array_map(static fn (string $status): int => $status === 'active' ? 1 : 0, $values),
+            ))
+            ->when($search, fn (Builder $query, string $value): Builder => $query->where(function (Builder $query) use ($value): void {
+                $query->where('name', 'like', "%{$value}%")
+                    ->orWhere('role', 'like', "%{$value}%");
+            }))
+            ->orderBy('order')
+            ->get();
+
+        $totalCount = $staff->count();
+        $filterDefinitions = [
+            [
+                'id' => 'status',
+                'label' => 'Status',
+                'searchPlaceholder' => 'Filter status…',
+                'options' => [
+                    ['value' => 'active', 'label' => 'Active'],
+                    ['value' => 'inactive', 'label' => 'Inactive'],
+                ],
+            ],
+        ];
+
+        return view('admin.staff.index', compact('staff', 'filterDefinitions', 'totalCount'));
     }
 
     /**

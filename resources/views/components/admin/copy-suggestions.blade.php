@@ -24,15 +24,17 @@
         }
     @endphp
     {{-- Explicit action, never a keystroke trigger: every click spends tokens and
-         sends a redacted summary of the form to a third-party provider. Motion
-         reuses the .ai-title-* arc from admin.css, which collapses to static
-         colour under reduced-motion. Configuration lives in data attributes so
-         no JSON is ever echoed into a Blade attribute. In block mode the click
-         handlers receive the surrounding Alpine block object ($block is the
-         server-controlled JS expression 'block' or 'nb'), so values are read
-         from and written back to the builder's live state. --}}
+         sends a redacted summary of the form to a third-party provider. The
+         trigger and sweep keep the .ai-title-* arc from admin.css; the results
+         are the shared <x-ui.suggestions> list kit, whose ai-suggestion:selected
+         event bubbles to this root and is handed to apply(). Configuration lives
+         in data attributes so no JSON is ever echoed into a Blade attribute. In
+         block mode the click handlers receive the surrounding Alpine block
+         object ($block is the server-controlled JS expression 'block' or 'nb'),
+         so values are read from and written back to the builder's live state. --}}
     <div
         x-data="copySuggestions"
+        x-on:ai-suggestion:selected="apply($event.detail.label, {{ $block ?? 'null' }})"
         data-endpoint="{{ route($endpoint) }}"
         data-target="{{ $target }}"
         data-key="{{ $resultKey }}"
@@ -104,6 +106,15 @@
             <div class="ai-title-loading-track" aria-hidden="true">
                 <div class="ai-title-loading-sweep"></div>
             </div>
+            <p class="ai-title-loading-copy">
+                <x-ui.ai-thinking :lines="[
+                    'Reading the form…',
+                    'Trying phrasings on for size…',
+                    'Checking against the selected tone…',
+                    'Cutting the flattest options…',
+                    'Polishing the shortlist…',
+                ]" />
+            </p>
         </div>
 
         <p
@@ -115,21 +126,8 @@
             class="ai-title-message mt-2 text-xs font-medium text-amber-600 dark:text-amber-400"
         ></p>
 
-        <div
-            x-show="suggestions.length"
-            x-cloak
-            class="ai-title-list mt-3 space-y-2"
-            :aria-label="listLabel"
-        >
-            <template x-for="(suggestion, index) in suggestions" :key="run + '-' + index">
-                <button
-                    type="button"
-                    x-on:click="apply(suggestion, {{ $block ?? 'null' }})"
-                    x-text="suggestion"
-                    :style="'--ai-index:' + index + ';--ai-hue:' + ((index * 34 + 250) % 360)"
-                    class="ai-title-option flex min-h-[44px] w-full items-center rounded-xl px-4 py-2.5 text-left text-sm"
-                ></button>
-            </template>
+        <div x-show="suggestions.length" x-cloak class="ai-title-list mt-3">
+            <x-ui.suggestions variant="list" bind="suggestions" run="run" :label="$listLabel" />
         </div>
 
         <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">

@@ -4,9 +4,13 @@
 
 @if (config('ai.enabled'))
     {{-- Shared by the staff create/edit forms and the profile username field.
-         Only names that passed the server-side availability check are shown. --}}
+         Only names that passed the server-side availability check are shown.
+         Results render through the shared <x-ui.suggestions> chips kit; the
+         ai-suggestion:selected event bubbles to this root and fills the form's
+         username input via apply(). --}}
     <div
         x-data="usernameSuggestions('{{ route('admin.username-suggestions') }}', {{ $ignoreUserId ? (int) $ignoreUserId : 'null' }})"
+        x-on:ai-suggestion:selected="apply($event.detail.label)"
         class="mt-2"
     >
         <button
@@ -23,6 +27,20 @@
         </button>
 
         <p
+            x-show="loading"
+            x-cloak
+            role="status"
+            aria-live="polite"
+            class="mt-2 text-xs text-gray-500 dark:text-gray-400"
+        >
+            <x-ui.ai-thinking :lines="[
+                'Checking which handles are free…',
+                'Sharpening candidates…',
+                'Testing against the roster…',
+            ]" />
+        </p>
+
+        <p
             x-show="message"
             x-cloak
             x-text="message"
@@ -31,15 +49,8 @@
             class="mt-1.5 text-xs font-medium text-amber-600 dark:text-amber-400"
         ></p>
 
-        <div x-show="usernames.length" x-cloak class="mt-2 flex flex-wrap gap-2" aria-label="Available usernames">
-            <template x-for="(name, index) in usernames" :key="index">
-                <button
-                    type="button"
-                    x-on:click="apply(name)"
-                    x-text="name"
-                    class="rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 font-mono text-xs text-gray-700 transition-all hover:border-gray-900 hover:bg-gray-900 hover:text-white dark:border-white/10 dark:bg-white/5 dark:text-gray-300 dark:hover:border-white dark:hover:bg-white dark:hover:text-gray-900"
-                ></button>
-            </template>
+        <div x-show="usernames.length" x-cloak class="mt-2">
+            <x-ui.suggestions variant="chips" bind="usernames" run="run" label="Available usernames" />
         </div>
 
         <p class="mt-1.5 text-xs text-gray-500 dark:text-gray-400">

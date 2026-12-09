@@ -1,5 +1,5 @@
 <x-layouts::admin title="{{ __('admin-sessions.title') }} — {{ $account->name }}">
-    <div class="mx-auto max-w-6xl space-y-8 py-6 sm:py-10">
+    <div class="mx-auto w-full max-w-[1600px] space-y-8 py-6 sm:py-10">
         <!-- Header -->
         <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div class="flex items-start gap-4">

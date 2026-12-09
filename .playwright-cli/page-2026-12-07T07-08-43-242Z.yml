@@ -1,0 +1,164 @@
+- generic [ref=f20e1]:
+  - link "Skip to content" [ref=f20e2] [cursor=pointer]:
+    - /url: "#admin-content"
+  - generic [ref=f20e3]:
+    - generic [ref=f20e6]:
+      - region "Company" [ref=f20e7]:
+        - link "Highblossom Pty Ltd, go to homepage" [ref=f20e8] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f20e12]: Highblossom Pty Ltd
+      - navigation "Admin navigation" [ref=f20e13]:
+        - button "Overview section" [ref=f20e15]:
+          - generic [ref=f20e18]: Overview
+        - generic [ref=f20e21]:
+          - button "Bookings section" [expanded] [ref=f20e22]:
+            - generic [ref=f20e25]: Bookings
+          - generic [ref=f20e29]:
+            - link "Bookings" [ref=f20e30] [cursor=pointer]:
+              - /url: /admin/bookings
+            - link "Booking Closures" [ref=f20e32] [cursor=pointer]:
+              - /url: /admin/bookings/closures
+            - link "Appointments" [ref=f20e34] [cursor=pointer]:
+              - /url: /admin/inspections
+            - link "Absences" [ref=f20e36] [cursor=pointer]:
+              - /url: /admin/absences
+            - link "Quotes" [ref=f20e38] [cursor=pointer]:
+              - /url: /admin/quotes
+        - button "Content section" [ref=f20e41]:
+          - generic [ref=f20e44]: Content
+        - button "Blog section" [ref=f20e48]:
+          - generic [ref=f20e51]: Blog
+        - button "Team & Access section" [ref=f20e55]:
+          - generic [ref=f20e58]: Team & Access
+        - button "Media section" [ref=f20e62]:
+          - generic [ref=f20e65]: Media
+        - button "System section" [ref=f20e69]:
+          - generic [ref=f20e73]: System
+    - generic [ref=f20e76]:
+      - banner [ref=f20e77]:
+        - generic [ref=f20e78]:
+          - button "Collapse navigation" [expanded] [ref=f20e79] [cursor=pointer]
+          - paragraph [ref=f20e83]:
+            - generic [ref=f20e84]: Current page
+            - generic [ref=f20e85]: Highblossom Pty Ltd
+            - generic [ref=f20e88]:
+              - generic [ref=f20e89]: Bookings
+              - generic [aria-hidden] [ref=f20e90]: /
+            - generic [ref=f20e91]: Quotes
+        - generic [ref=f20e93]:
+          - button "Search Ctrl K" [ref=f20e95] [cursor=pointer]:
+            - generic [ref=f20e98]: Search
+            - generic [ref=f20e99]:
+              - generic [ref=f20e100]: Ctrl
+              - text: K
+          - button "Create something new" [ref=f20e102] [cursor=pointer]
+          - button "Waiting queues, 16 waiting" [ref=f20e106] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f20e109]: "16"
+            - generic [ref=f20e110]: 16 waiting
+          - button "Enter full screen" [ref=f20e111] [cursor=pointer]
+          - 'button "Theme: System" [ref=f20e115] [cursor=pointer]'
+          - link "View the public site in a new tab" [ref=f20e118] [cursor=pointer]:
+            - /url: /
+          - button "PQ 2FA Inactive Pill QA , account menu" [ref=f20e122]:
+            - generic [ref=f20e123]:
+              - generic [ref=f20e124]: PQ
+              - generic "2FA Inactive" [ref=f20e126]
+            - generic [ref=f20e128]:
+              - text: Pill QA
+              - generic [ref=f20e129]: ", account menu"
+      - main [ref=f20e133]:
+        - generic [ref=f20e135]:
+          - generic [ref=f20e137]:
+            - heading "Quote Requests" [level=1] [ref=f20e138]
+            - paragraph [ref=f20e139]: Monitor and manage incoming requests for solutions.
+          - search [ref=f20e140]:
+            - searchbox "Search customer or vehicle details..." [ref=f20e142]
+            - group "Filters"
+            - generic:
+              - status
+          - table [ref=f20e144]:
+            - rowgroup [ref=f20e145]:
+              - row [ref=f20e146]:
+                - columnheader "Customer" [ref=f20e147]
+                - columnheader "Project/Vehicle" [ref=f20e148]
+                - columnheader "Service" [ref=f20e149]
+                - columnheader "Status" [ref=f20e150]
+                - columnheader "Received" [ref=f20e151]
+                - columnheader "Actions" [ref=f20e152]
+            - rowgroup [ref=f20e153]:
+              - row [ref=f20e274]:
+                - cell "workbuddy 26775482258" [ref=f20e155]:
+                  - generic [ref=f20e156]: workbuddy
+                  - button "26775482258" [ref=f20e158] [cursor=pointer]:
+                    - generic [aria-hidden] [ref=f20e159]: Phone
+                - cell "truck nissan sentra" [ref=f20e163]
+                - cell "Rear Window Windscreen Replacement" [ref=f20e164]
+                - cell "Pending" [ref=f20e165]
+                - cell "Nov 13, 2026" [ref=f20e166]
+                - cell [ref=f20e275]:
+                  - generic [ref=f20e168]:
+                    - link "View" [ref=f20e169] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8123/admin/quotes/21
+                    - button "Delete" [ref=f20e174]
+                    - dialog "Delete this item? workbuddy?" [ref=f20e276]:
+                      - heading "Delete this item? workbuddy?" [level=2] [ref=f20e277]
+                      - paragraph [ref=f20e278]: The quote request and its uploaded photo are removed. This cannot be undone.
+                      - generic [ref=f20e279]:
+                        - button "Cancel" [active] [ref=f20e280]
+                        - button "Delete" [ref=f20e282]
+              - row [ref=f20e178]:
+                - cell "Eugene Genny Seaseole 75482258" [ref=f20e179]:
+                  - generic [ref=f20e180]: Eugene Genny Seaseole
+                  - button "75482258" [ref=f20e182] [cursor=pointer]:
+                    - generic [aria-hidden] [ref=f20e183]: Phone
+                - cell "sedan Nissan Sentra" [ref=f20e187]
+                - cell "Rear Window Windscreen Replacement" [ref=f20e188]
+                - cell "Pending" [ref=f20e189]
+                - cell "Nov 13, 2026" [ref=f20e190]
+                - cell [ref=f20e191]:
+                  - generic [ref=f20e192]:
+                    - link "View" [ref=f20e193] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8123/admin/quotes/20
+                    - button "Delete" [ref=f20e198]
+              - row [ref=f20e202]:
+                - cell "workbuddy 71741939" [ref=f20e203]:
+                  - generic [ref=f20e204]: workbuddy
+                  - button "71741939" [ref=f20e206] [cursor=pointer]:
+                    - generic [aria-hidden] [ref=f20e207]: Phone
+                - cell "suv Toyota Tundra" [ref=f20e211]
+                - cell "Rear Window Windscreen Replacement" [ref=f20e212]
+                - cell "Pending" [ref=f20e213]
+                - cell "Nov 13, 2026" [ref=f20e214]
+                - cell [ref=f20e215]:
+                  - generic [ref=f20e216]:
+                    - link "View" [ref=f20e217] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8123/admin/quotes/19
+                    - button "Delete" [ref=f20e222]
+              - row [ref=f20e226]:
+                - cell "Eugene Cline 26775482258" [ref=f20e227]:
+                  - generic [ref=f20e228]: Eugene Cline
+                  - button "26775482258" [ref=f20e230] [cursor=pointer]:
+                    - generic [aria-hidden] [ref=f20e231]: Phone
+                - cell "suv Toyota Hilux" [ref=f20e235]
+                - cell "Rear Window Windscreen Replacement" [ref=f20e236]
+                - cell "Pending" [ref=f20e237]
+                - cell "Nov 13, 2026" [ref=f20e238]
+                - cell [ref=f20e239]:
+                  - generic [ref=f20e240]:
+                    - link "View" [ref=f20e241] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8123/admin/quotes/18
+                    - button "Delete" [ref=f20e246]
+              - row [ref=f20e250]:
+                - cell "Eugene Seaseole 26775482258" [ref=f20e251]:
+                  - generic [ref=f20e252]: Eugene Seaseole
+                  - button "26775482258" [ref=f20e254] [cursor=pointer]:
+                    - generic [aria-hidden] [ref=f20e255]: Phone
+                - cell "van Toyota Hilux D4D" [ref=f20e259]
+                - cell "Rear Window Windscreen Replacement" [ref=f20e260]
+                - cell "Completed" [ref=f20e261]
+                - cell "Nov 10, 2026" [ref=f20e262]
+                - cell [ref=f20e263]:
+                  - generic [ref=f20e264]:
+                    - link "View" [ref=f20e265] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8123/admin/quotes/17
+                    - button "Delete" [ref=f20e270]

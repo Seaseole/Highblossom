@@ -352,6 +352,17 @@
     font-weight: 500;
 }
 
+/* The seconds hang off the minute rather than beside it: the server asks for
+   the time once a second, so they are the part of the glyph that proves it is
+   live. Smaller and quieter, never animated — a dashboard's numbers are not a
+   reveal. */
+.hb-clock__seconds {
+    margin-left: 0.08em;
+    font-size: 0.62em;
+    font-weight: 400;
+    color: var(--dash-muted);
+}
+
 .hb-state {
     color: var(--dash-muted);
     font-weight: 400;
@@ -491,6 +502,24 @@
     color: var(--dash-muted);
 }
 
+/* Each phrase is one unit: "0% of the day" may wrap away from the count before
+   it, but the words inside it never split, so a lane never ends on a line that
+   says only "of the day". */
+.hb-lane-meta > * {
+    white-space: nowrap;
+}
+
+/* The whole-day answer, for a day with no jobs on it: the rail is a measure and
+   is only drawn when there is something to measure. */
+.hb-rail-empty {
+    margin: 0;
+    padding: 0.35rem 0 0.15rem;
+    max-width: 62ch;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--dash-muted);
+}
+
 .hb-track {
     position: relative;
     display: grid;
@@ -498,11 +527,12 @@
     min-height: var(--dash-track-h);
 }
 
+/* A lane with nothing in it is a sentence on the track, not a filled box. The
+   dashed slab this used to be drew as much attention as a job did, and on a
+   quiet day the two of them together were the loudest thing on the page. */
 .hb-track-empty {
     margin: 0;
-    padding: 0.7rem 0.75rem;
-    border: 1px dashed var(--dash-line-strong);
-    border-radius: 8px;
+    align-self: center;
     font-size: 0.75rem;
     line-height: 1.45;
     color: var(--dash-muted);
@@ -695,14 +725,20 @@
 }
 
 /* Wide form: the scale, a lane's label beside its own track, the spans placed
-   on the measure, and one line standing through the whole day. */
+   on the measure, and one line standing through the whole day.
+
+   `hb-rail--list` is the same markup with no measure to lay spans on: the shop
+   was closed, so there is no trading window, and a 90-minute job drawn against
+   a whole day is a 28px sliver reading "10:3". The list form keeps the narrow
+   layout at every width — time in the gutter, then the job — because the
+   ordering and the durations are the information, not the horizontal position. */
 @container rail (min-width: 44rem) {
     .hb-daybar {
         display: none;
     }
 
-    .hb-scale,
-    .hb-now {
+    .hb-rail:not(.hb-rail--list) .hb-scale,
+    .hb-rail:not(.hb-rail--list) .hb-now {
         display: block;
     }
 
@@ -712,14 +748,14 @@
         align-items: center;
     }
 
-    .hb-track {
+    .hb-rail:not(.hb-rail--list) .hb-track {
         display: block;
         height: var(--dash-track-h);
         background: var(--dash-set);
         border-radius: 8px;
     }
 
-    .hb-track::after {
+    .hb-rail:not(.hb-rail--list) .hb-track::after {
         content: "";
         position: absolute;
         inset-block: 4px;
@@ -728,7 +764,7 @@
         background: var(--dash-line-strong);
     }
 
-    .hb-track-empty {
+    .hb-rail:not(.hb-rail--list) .hb-track-empty {
         display: flex;
         align-items: center;
         height: 100%;
@@ -737,7 +773,7 @@
         border-radius: 0;
     }
 
-    .hb-span {
+    .hb-rail:not(.hb-rail--list) .hb-span {
         position: absolute;
         inset-block: 0;
         left: calc(var(--at, 0%) + 1px);
@@ -748,7 +784,7 @@
         padding-inline: 0.5rem;
     }
 
-    .hb-span-cap {
+    .hb-rail:not(.hb-rail--list) .hb-span-cap {
         display: none;
         /* When it does appear, on hover or with motion off, it truncates rather
            than cutting a word in half at the chip's edge. */
@@ -757,8 +793,94 @@
         text-overflow: ellipsis;
     }
 
-    .hb-span-when .hb-muted {
+    .hb-rail:not(.hb-rail--list) .hb-span-when .hb-muted {
         display: none;
+    }
+
+    /* The list form, wide: rows divided by the same hairline the queue uses,
+       not full-width chips. A border around a box that no longer measures
+       anything reads as a bar chart of nothing, and the one job in progress
+       turned into a red band across the whole lane. The state keeps its own
+       edge — moved from the outline of the box to the rule at the start of
+       the row — so a row still says what it is without shouting. */
+    .hb-rail--list .hb-lane {
+        align-items: start;
+    }
+
+    .hb-rail--list .hb-track {
+        display: block;
+        min-height: 0;
+    }
+
+    .hb-rail--list .hb-span {
+        display: grid;
+        grid-template-columns: 7rem minmax(0, 1fr) auto;
+        align-items: baseline;
+        gap: 0 1rem;
+        padding: 0.55rem 0.5rem;
+        border: 0;
+        border-top: 1px solid var(--dash-line);
+        border-radius: 0;
+        background: none;
+        color: var(--dash-ink);
+    }
+
+    .hb-rail--list .hb-span:first-child {
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    .hb-rail--list .hb-span:last-child {
+        padding-bottom: 0;
+    }
+
+    .hb-rail--list .hb-span--in_progress {
+        color: var(--dash-ink);
+        box-shadow: inset 2px 0 0 var(--dash-cut);
+    }
+
+    /* The running span is white on red only when the red is behind it. As a row
+       it has no fill, so every word inside it goes back to the panel's ink —
+       otherwise the first job of the day printed white on white and the row
+       looked empty. */
+    .hb-rail--list .hb-span--in_progress .hb-num,
+    .hb-rail--list .hb-span--in_progress .hb-muted,
+    .hb-rail--list .hb-span--in_progress .hb-span-who,
+    .hb-rail--list .hb-span--in_progress .hb-span-service,
+    .hb-rail--list .hb-span--in_progress .hb-span-cap,
+    .hb-rail--list .hb-span--in_progress .hb-plate,
+    .hb-rail--list .hb-span--in_progress .sr-only {
+        color: inherit;
+    }
+
+    .hb-rail--list .hb-span--in_progress .hb-plate {
+        border-color: var(--dash-line-strong);
+    }
+
+    .hb-rail--list .hb-span--overdue {
+        box-shadow: inset 2px 0 0 var(--dash-wait);
+    }
+
+    .hb-rail--list .hb-span--completed {
+        box-shadow: inset 2px 0 0 var(--dash-done);
+    }
+
+    .hb-rail--list .hb-span-when,
+    .hb-rail--list .hb-span-who,
+    .hb-rail--list .hb-span-cap {
+        margin: 0;
+    }
+
+    .hb-rail--list .hb-span-who {
+        white-space: normal;
+    }
+
+    .hb-rail--list .hb-span-cap {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: flex-end;
+        gap: 0.15rem 0.5rem;
     }
 }
 
@@ -800,6 +922,27 @@
 
 .hb-queue-row + .hb-queue-row {
     border-top: 1px solid var(--dash-line);
+}
+
+/* The queue reads in two columns once the panel is wide enough. It is a work
+   list, not a measure, so it takes the whole width and the rows take half of it:
+   sixteen rows in one column made a 900px band, and the panel it used to be
+   paired with is a third of that height. Column order still runs oldest first,
+   down the first column and then the second. */
+@container dash (min-width: 74rem) {
+    .hb-queue--wide {
+        column-count: 2;
+        column-gap: 2.5rem;
+    }
+
+    .hb-queue--wide .hb-queue-row {
+        break-inside: avoid;
+    }
+
+    /* So both columns start on the same rule as the panel head above them. */
+    .hb-queue--wide .hb-queue-row:first-child {
+        border-top: 1px solid var(--dash-line);
+    }
 }
 
 .hb-queue-link {
@@ -914,6 +1057,10 @@
     color: var(--dash-ink);
 }
 
+/* Two absences, two colours. `clear` is a result: the work is done and nothing
+   is owed. `empty` is only an absence: no data in the window, nothing to
+   report. Painting the second one green told the reader a quiet week was a
+   success, and green is rationed for things that are actually done. */
 .hb-clear {
     margin: 0;
     padding: 0.85rem 0.9rem;
@@ -923,6 +1070,17 @@
     font-size: 0.8125rem;
     line-height: 1.5;
     color: var(--dash-ink);
+}
+
+.hb-empty {
+    margin: 0;
+    padding: 0.85rem 0.9rem;
+    border-inline-start: 2px solid var(--dash-line-strong);
+    background: var(--dash-set);
+    border-radius: 0 8px 8px 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--dash-muted);
 }
 
 /* --- nudges -------------------------------------------------------------- */
@@ -1127,6 +1285,36 @@
     margin-top: 1.25rem;
     padding-top: 1rem;
     border-top: 1px solid var(--dash-line);
+}
+
+/* Two shapes in one band: the figures are a measure, the fortnight is a plot.
+   Side by side once there is room; stacked in the same order when there is not. */
+.hb-split {
+    display: grid;
+    gap: 1.25rem;
+}
+
+@container dash (min-width: 74rem) {
+    .hb-split {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        align-items: start;
+        gap: 2.5rem;
+    }
+
+    /* Beside the figures the plot is no longer a footnote under them. */
+    .hb-split .hb-arrivals {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+    }
+}
+
+.hb-arrivals-empty {
+    margin: 0.2rem 0 0;
+    max-width: 48ch;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--dash-muted);
 }
 
 .hb-arrivals .hb-subhead {
@@ -1348,10 +1536,45 @@
     color: var(--dash-muted);
 }
 
+/* --- the week, both sides of today --------------------------------------- */
+
+/* Ahead and behind are two tenses in one band, divided by a hairline rather than
+   by a second panel: they are read against the same seven days. */
+.hb-week-half + .hb-week-half {
+    margin-top: 1.6rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid var(--dash-line);
+}
+
+.hb-subhead-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem 1.5rem;
+    margin-bottom: 0.55rem;
+}
+
+.hb-subhead-row .hb-subhead {
+    margin: 0;
+}
+
+.hb-week-empty {
+    margin: 0.15rem 0 0.35rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--dash-muted);
+}
+
 /* --- distributions ------------------------------------------------------ */
 
 .hb-dist + .hb-dist {
     margin-top: 0.85rem;
+}
+
+/* One row with no spread to draw: the head alone, and a little air beneath it. */
+.hb-dist--single + .hb-dist {
+    margin-top: 0.7rem;
 }
 
 .hb-dist-head {
@@ -2271,6 +2494,247 @@
    and a dashboard pass does not get to move it. */
 .admin-bar-search > span {
     color: #5b6170;
+}
+
+/* --- visitor analytics --------------------------------------------------- */
+
+/* The range is the sentence every number on the page finishes, so it is a
+   control with two parts: three windows a reader actually asks for, and the
+   exact pair underneath for the times they do not. */
+.hb-period {
+    display: grid;
+    gap: 0.55rem;
+    justify-items: start;
+}
+
+.hb-presets {
+    display: inline-flex;
+    padding: 2px;
+    border: 1px solid var(--dash-line);
+    border-radius: 8px;
+    background: var(--dash-set);
+}
+
+.hb-preset {
+    appearance: none;
+    border: 0;
+    border-radius: 6px;
+    padding: 0.3rem 0.65rem;
+    background: transparent;
+    color: var(--dash-muted);
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    cursor: pointer;
+    transition:
+        background-color var(--dash-fast) var(--dash-ease),
+        color var(--dash-fast) var(--dash-ease);
+}
+
+.hb-preset:hover {
+    color: var(--dash-ink);
+}
+
+.hb-preset:focus-visible {
+    outline: 2px solid var(--dash-cut);
+    outline-offset: 1px;
+}
+
+/* The chosen window is the panel face on a filled track: the same two surfaces
+   the rail uses for a set span, rather than a red pill. */
+.hb-preset.is-on {
+    background: var(--dash-panel);
+    color: var(--dash-ink);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+}
+
+.hb-period-exact {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.hb-period-exact .hb-label {
+    font-size: 0.625rem;
+}
+
+.hb-period-apply {
+    appearance: none;
+    min-height: 32px;
+    padding: 0 0.6rem;
+    border: 1px solid var(--dash-line-strong);
+    border-radius: 6px;
+    background: var(--dash-panel);
+    color: var(--dash-ink);
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+        background-color var(--dash-fast) var(--dash-ease),
+        border-color var(--dash-fast) var(--dash-ease);
+}
+
+.hb-period-apply:hover {
+    background: var(--dash-set);
+}
+
+.hb-period-apply:focus-visible {
+    outline: 2px solid var(--dash-cut);
+    outline-offset: 1px;
+}
+
+.hb-period-exact .hb-input {
+    width: auto;
+    min-height: 32px;
+    padding: 0.2rem 0.4rem;
+    font-size: 0.75rem;
+}
+
+/* --- the readout --------------------------------------------------------- */
+
+.hb-figures--readout .hb-figure {
+    padding: 0.7rem 0.8rem;
+}
+
+.hb-figures--readout .hb-figure-value {
+    font-size: 1.5rem;
+}
+
+.hb-figure-delta {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: var(--dash-muted);
+}
+
+/* --- the plot ------------------------------------------------------------ */
+
+.hb-plot {
+    margin-top: 1.4rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--dash-line);
+}
+
+.hb-bars--dense {
+    gap: 3px;
+}
+
+/* A 30-day column is about 30px wide: it carries a date every fifth day and a
+   number only where the peak is, so the plot stays a measure and not a table
+   drawn sideways. */
+.hb-bars--dense .hb-bar-foot {
+    font-size: 0.625rem;
+}
+
+/* --- the outcome --------------------------------------------------------- */
+
+.hb-outcome {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+}
+
+.hb-outcome-cell {
+    padding-inline-start: 1rem;
+    border-inline-start: 1px solid var(--dash-line);
+}
+
+.hb-outcome-cell:first-child {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+}
+
+.hb-outcome-value {
+    margin: 0.35rem 0 0;
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--dash-ink);
+}
+
+.hb-outcome-note {
+    margin: 0.25rem 0 0;
+    font-size: 0.6875rem;
+}
+
+.hb-outcome-days {
+    margin-top: 1.4rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--dash-line);
+}
+
+/* Three columns of short numbers do not need 1,100px: left to themselves the
+   date and the counts drift a screen apart. */
+.hb-outcome-days .hb-table {
+    max-width: 42rem;
+}
+
+@container dash (max-width: 34rem) {
+    .hb-outcome {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.9rem;
+    }
+
+    .hb-outcome-cell {
+        padding-inline-start: 0;
+        border-inline-start: 0;
+    }
+}
+
+/* --- tables -------------------------------------------------------------- */
+
+/* Rules, not boxes: the same hairline that divides every other row in the desk. */
+.hb-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+}
+
+.hb-table th {
+    padding: 0 0 0.45rem;
+    border-bottom: 1px solid var(--dash-line);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    text-align: start;
+    color: var(--dash-muted);
+}
+
+.hb-table td {
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--dash-line);
+    color: var(--dash-ink);
+}
+
+.hb-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.hb-table .is-num {
+    text-align: end;
+}
+
+/* --- page paths ---------------------------------------------------------- */
+
+/* A path is an address, not a sentence: it truncates at the row's edge rather
+   than wrapping the figures off the line. The full path stays in the title. */
+.hb-dist-path {
+    min-width: 0;
+    max-width: 42ch;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Two cuts of the same visit, stacked in one column of the pair. */
+.hb-stack-panels {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
 }
 
 /* --- the layer's own guard --------------------------------------------- */

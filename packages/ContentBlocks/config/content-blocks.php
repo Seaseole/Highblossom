@@ -82,7 +82,7 @@ return [
     'html' => [
         'allowed_tags' => env('CONTENT_BLOCKS_HTML_ALLOWED_TAGS', 'p,br,strong,em,u,a[href|title],ul,ol,li,blockquote,code,pre,h1,h2,h3,h4,h5,h6,table,thead,tbody,tr,th,td,span,div,img[src|alt|title]'),
         'allowed_attributes' => env('CONTENT_BLOCKS_HTML_ALLOWED_ATTRIBUTES', 'href,title,src,alt,class,id'),
-        'allowed_schemes' => env('CONTENT_BLOCKS_HTML_ALLOWED_SCHEMES', 'http,https,mailto'),
+        'allowed_schemes' => env('CONTENT_BLOCKS_HTML_ALLOWED_SCHEMES', 'http,https,mailto,tel'),
         'remove_empty' => env('CONTENT_BLOCKS_HTML_REMOVE_EMPTY', true),
         'remove_empty_spans' => env('CONTENT_BLOCKS_HTML_REMOVE_EMPTY_SPANS', true),
     ],

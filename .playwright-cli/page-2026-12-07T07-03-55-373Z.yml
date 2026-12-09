@@ -1,0 +1,131 @@
+- generic [active] [ref=f4e1]:
+  - link "Skip to content" [ref=f4e2] [cursor=pointer]:
+    - /url: "#admin-content"
+  - generic [ref=f4e3]:
+    - generic [ref=f4e6]:
+      - region "Company" [ref=f4e7]:
+        - link "Highblossom Pty Ltd, go to homepage" [ref=f4e8] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f4e12]: Highblossom Pty Ltd
+      - navigation "Admin navigation" [ref=f4e13]:
+        - button "Overview section" [ref=f4e15]:
+          - generic [ref=f4e18]: Overview
+        - generic [ref=f4e21]:
+          - button "Bookings section" [expanded] [ref=f4e22]:
+            - generic [ref=f4e25]: Bookings
+          - generic [ref=f4e29]:
+            - link "Bookings" [ref=f4e30] [cursor=pointer]:
+              - /url: /admin/bookings
+            - link "Booking Closures" [ref=f4e32] [cursor=pointer]:
+              - /url: /admin/bookings/closures
+            - link "Appointments" [ref=f4e34] [cursor=pointer]:
+              - /url: /admin/inspections
+            - link "Absences" [ref=f4e36] [cursor=pointer]:
+              - /url: /admin/absences
+            - link "Quotes" [ref=f4e38] [cursor=pointer]:
+              - /url: /admin/quotes
+        - button "Content section" [ref=f4e41]:
+          - generic [ref=f4e44]: Content
+        - button "Blog section" [ref=f4e48]:
+          - generic [ref=f4e51]: Blog
+        - button "Team & Access section" [ref=f4e55]:
+          - generic [ref=f4e58]: Team & Access
+        - button "Media section" [ref=f4e62]:
+          - generic [ref=f4e65]: Media
+        - button "System section" [ref=f4e69]:
+          - generic [ref=f4e73]: System
+    - generic [ref=f4e76]:
+      - banner [ref=f4e77]:
+        - generic [ref=f4e78]:
+          - button "Collapse navigation" [expanded] [ref=f4e79] [cursor=pointer]
+          - paragraph [ref=f4e83]:
+            - generic [ref=f4e84]: Current page
+            - generic [ref=f4e85]: Highblossom Pty Ltd
+            - generic [ref=f4e88]:
+              - generic [ref=f4e89]: Bookings
+              - generic [aria-hidden] [ref=f4e90]: /
+            - generic [ref=f4e91]: Appointments
+        - generic [ref=f4e93]:
+          - button "Search Ctrl K" [ref=f4e95] [cursor=pointer]:
+            - generic [ref=f4e98]: Search
+            - generic [ref=f4e99]:
+              - generic [ref=f4e100]: Ctrl
+              - text: K
+          - button "Create something new" [ref=f4e102] [cursor=pointer]
+          - button "Waiting queues, 16 waiting" [ref=f4e106] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f4e109]: "16"
+            - generic [ref=f4e110]: 16 waiting
+          - button "Enter full screen" [ref=f4e111] [cursor=pointer]
+          - 'button "Theme: System" [ref=f4e115] [cursor=pointer]'
+          - link "View the public site in a new tab" [ref=f4e118] [cursor=pointer]:
+            - /url: /
+          - button "PQ 2FA Inactive Pill QA , account menu" [ref=f4e122]:
+            - generic [ref=f4e123]:
+              - generic [ref=f4e124]: PQ
+              - generic "2FA Inactive" [ref=f4e126]
+            - generic [ref=f4e128]:
+              - text: Pill QA
+              - generic [ref=f4e129]: ", account menu"
+      - main [ref=f4e133]:
+        - generic [ref=f4e135]:
+          - generic [ref=f4e136]:
+            - heading "Appointments" [level=1] [ref=f4e137]
+            - paragraph [ref=f4e138]: View and manage scheduled appointments.
+          - search [ref=f4e139]:
+            - searchbox "Search client, location or type..." [ref=f4e141]
+            - group "Filters"
+            - generic:
+              - status
+          - table [ref=f4e143]:
+            - rowgroup [ref=f4e144]:
+              - row [ref=f4e145]:
+                - columnheader "Scheduled" [ref=f4e146]
+                - columnheader "Client" [ref=f4e147]
+                - columnheader "Location" [ref=f4e148]
+                - columnheader "Type" [ref=f4e149]
+                - columnheader "Staff" [ref=f4e150]
+                - columnheader "Status" [ref=f4e151]
+                - columnheader "Actions" [ref=f4e152]
+            - rowgroup [ref=f4e153]:
+              - row [ref=f4e154]:
+                - cell "Nov 26, 2026 8:00 AM" [ref=f4e155]
+                - cell [ref=f4e156]:
+                  - link "Eugene Seaseole" [ref=f4e157] [cursor=pointer]:
+                    - /url: http://127.0.0.1:8123/admin/bookings/47
+                - cell "workshop" [ref=f4e158]
+                - cell "Mobile" [ref=f4e159]
+                - cell "Eugene Seaseole" [ref=f4e160]
+                - cell "Completed" [ref=f4e161]
+                - cell [ref=f4e162]:
+                  - generic [ref=f4e163]:
+                    - link "View" [ref=f4e164] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8123/admin/inspections/9
+                    - button "Delete" [ref=f4e169]
+              - row [ref=f4e173]:
+                - cell "Jul 13, 2026 1:00 PM" [ref=f4e174]
+                - cell [ref=f4e175]:
+                  - link "Eugene Seaseole" [ref=f4e176] [cursor=pointer]:
+                    - /url: http://127.0.0.1:8123/admin/bookings/3
+                - cell "workshop" [ref=f4e177]
+                - cell "Mobile" [ref=f4e178]
+                - cell "Eugene Seaseole" [ref=f4e179]
+                - cell "Completed" [ref=f4e180]
+                - cell [ref=f4e181]:
+                  - generic [ref=f4e182]:
+                    - link "View" [ref=f4e183] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8123/admin/inspections/2
+                    - button "Delete" [ref=f4e188]
+              - row [ref=f4e192]:
+                - cell "Jul 13, 2026 9:00 AM" [ref=f4e193]
+                - cell [ref=f4e194]:
+                  - link "Eugene Seaseole" [ref=f4e195] [cursor=pointer]:
+                    - /url: http://127.0.0.1:8123/admin/bookings/2
+                - cell "mobile" [ref=f4e196]
+                - cell "Mobile" [ref=f4e197]
+                - cell "Eugene Seaseole" [ref=f4e198]
+                - cell "Completed" [ref=f4e199]
+                - cell [ref=f4e200]:
+                  - generic [ref=f4e201]:
+                    - link "View" [ref=f4e202] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8123/admin/inspections/1
+                    - button "Delete" [ref=f4e207]

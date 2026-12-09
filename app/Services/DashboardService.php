@@ -112,8 +112,6 @@ final class DashboardService
             'label' => $today->translatedFormat('l j F Y'),
             'short_label' => $today->translatedFormat('D j M'),
             'iso' => $today->toDateString(),
-            'clock' => $this->availability->formatTime($now),
-            'clock_iso' => $now->toIso8601String(),
             'is_open' => $hours !== null,
             'open' => null,
             'close' => null,
@@ -124,11 +122,12 @@ final class DashboardService
             'now_position' => null,
             'state_label' => __('admin-dashboard.day_closed'),
             'next_open_label' => null,
-            // The clock hands the desk module: where the render stood, and in what shape to print.
+            // The masthead clock is its own island (App\Livewire\DashboardClock); what the
+            // desk module gets from here is where the render stood, so the now line it
+            // draws is placed against the same instant the page was counted at.
             'render_minute' => round((int) $now->format('G') * 60 + (int) $now->format('i') + (int) $now->format('s') / 60, 3),
             'render_epoch' => $now->getTimestampMs(),
             'open_minute' => null,
-            'clock_format' => (string) $this->settings->get('time_format_display', '12') === '24' ? '24' : '12',
         ];
 
         if ($hours === null) {

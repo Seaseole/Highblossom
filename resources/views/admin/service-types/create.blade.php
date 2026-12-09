@@ -1,5 +1,5 @@
 <x-layouts::admin title="Create Service Type">
-    <div class="mx-auto max-w-5xl space-y-8 py-6 sm:py-10">
+    <div class="mx-auto w-full max-w-3xl space-y-8 py-6 sm:py-10">
         <!-- Header -->
         <div class="flex items-center justify-between">
             <div class="space-y-1">
@@ -17,12 +17,12 @@
         <form
             method="POST"
             action="{{ route('admin.service-types.store') }}"
-            class="grid grid-cols-1 gap-8 lg:grid-cols-3"
+            class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]"
         >
             @csrf
 
             <!-- Details Card -->
-            <div class="space-y-8 lg:col-span-2">
+            <div class="min-w-0 space-y-8">
                 <div class="space-y-6 rounded-3xl border border-gray-200 bg-white p-4 sm:p-6 md:p-8 shadow-sm dark:border-white/10 dark:bg-[#0A0A0F]">
                     <div>
                         <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">Name</label>

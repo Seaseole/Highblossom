@@ -134,7 +134,7 @@
     <!-- Lightbox -->
     @if ($images->count() > 0)
         <div id="lightbox" class="fixed inset-0 z-50 hidden">
-        <div class="absolute inset-0 bg-[#0A0A0F]/95 backdrop-blur-xl" onclick="closeLightbox()"></div>
+        <div class="absolute inset-0 bg-[#0A0A0F]/95 backdrop-blur-xl" onclick="closeLightbox()" aria-hidden="true"></div>
         <button
             onclick="closeLightbox()"
             class="glass-card absolute top-6 right-6 z-10 flex h-12 w-12 items-center justify-center rounded-full transition-colors hover:bg-site-fill-hover"

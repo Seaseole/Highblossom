@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\CanBeActivated;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -16,6 +17,8 @@ use Illuminate\Support\Collection;
  */
 class Poll extends Model
 {
+    use CanBeActivated;
+
     protected $casts = [
         'options' => 'array',
         'allow_multiple' => 'boolean',

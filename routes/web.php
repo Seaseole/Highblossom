@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\GlassTypeController;
 use App\Http\Controllers\Api\BlogSearchController;
 use App\Http\Controllers\Api\BookingAvailabilityController;
+use App\Http\Controllers\Api\TrackVisitorEventController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ConsentController;
 use App\Http\Controllers\PollController;
@@ -71,6 +72,29 @@ Route::post('/api/content-blocks/poll/{poll}', [PollController::class, 'vote'])
     ->middleware('throttle:10,1');
 Route::get('/api/content-blocks/poll/{poll}/results', [PollController::class, 'results'])->name('poll.results');
 
+// Visitor analytics beacon (unauthenticated, consent-gated client-side).
+// Throttled per IP to prevent abuse; returns 204 on success.
+Route::post('/api/analytics/track', TrackVisitorEventController::class)
+    ->middleware('throttle:60,1')
+    ->name('api.analytics.track');
+
 require __DIR__.'/settings.php';
 
 Route::get('api/glass-types/{glassType}/sub-categories', [GlassTypeController::class, 'getSubCategories'])->name('api.glass-types.sub-categories');
+
+// Developer showcase for the <x-ui.suggestions> kit (all three variants).
+// Environment-guarded: local/testing, or debug mode (this repo's Laragon site
+// runs APP_ENV=production with APP_DEBUG=true), so it never ships as a public page.
+Route::get('/dev/suggestions-demo', function () {
+    abort_unless(app()->environment(['local', 'testing']) || config('app.debug'), 404);
+
+    return view('dev.suggestions-demo');
+})->name('dev.suggestions-demo');
+
+// Developer showcase for the <x-ui.pii-*> masked-data chips (detail-card and
+// table modes). Same environment guard as the suggestions demo above.
+Route::get('/dev/pii-demo', function () {
+    abort_unless(app()->environment(['local', 'testing']) || config('app.debug'), 404);
+
+    return view('dev.pii-demo');
+})->name('dev.pii-demo');

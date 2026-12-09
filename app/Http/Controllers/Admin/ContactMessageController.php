@@ -7,7 +7,6 @@ namespace App\Http\Controllers\Admin;
 use App\Models\ContactMessage;
 use App\Services\ContactMessageService;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
@@ -20,21 +19,15 @@ final class ContactMessageController
     ) {}
 
     /**
-     * Display a paginated list of contact messages, optionally filtered by status.
+     * Display the contact-message table.
+     *
+     * The filtering, searching and paging all happen inside the
+     * `admin.record-table` component, so the controller only has to hand it the
+     * page.
      */
-    public function index(Request $request): View
+    public function index(): View
     {
-        $query = ContactMessage::query();
-
-        match ($request->input('status')) {
-            'read' => $query->read(),
-            'unread' => $query->unread(),
-            default => null,
-        };
-
-        $messages = $query->latest()->paginate(15);
-
-        return view('admin.contact-messages.index', compact('messages'));
+        return view('admin.contact-messages.index');
     }
 
     /**

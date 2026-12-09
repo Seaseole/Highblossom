@@ -64,19 +64,33 @@ final readonly class SiteService
             ->filter()
             ->values();
 
-        // The cinematic hero is opt-in, and it is only opt-in when there is a photograph to
-        // opt into: a style set to cinematic with no usable slide resolves back to the classic
-        // block here, so no view branch has to know that rule.
+        // The hero is opt-in, and each layout is only opt-in when its material exists: a style
+        // that needs a deck and has none, or a style built around a photograph and has none,
+        // resolves back to the classic block here, so no view branch has to know that rule.
+        //
+        // The slides are read for every style, not only for cinematic, because the first usable
+        // slide is itself a photograph: a site that has curated a deck but never uploaded a
+        // banner should still be able to open with the split or editorial layout.
         $heroSettings = $this->settings->all();
         $heroStyle = HeroSlides::style($heroSettings);
-        $heroSlides = $heroStyle === HeroStyle::Cinematic ? HeroSlides::visible($heroSettings) : [];
+        $heroSlides = HeroSlides::visible($heroSettings);
+        $heroImage = $this->heroImage();
 
-        if ($heroSlides === []) {
+        $heroPhoto = $heroImage ?? ($heroSlides[0]['background_src'] ?? null);
+        $heroPhotoAlt = $heroImage === null ? ($heroSlides[0]['alt'] ?? null) : null;
+
+        if ($heroStyle->requiresSlides() && $heroSlides === []) {
+            $heroStyle = HeroStyle::Static;
+        }
+
+        if ($heroStyle->requiresPhoto() && $heroPhoto === null) {
             $heroStyle = HeroStyle::Static;
         }
 
         return [
-            'heroImage' => $this->heroImage(),
+            'heroImage' => $heroImage,
+            'heroPhoto' => $heroPhoto,
+            'heroPhotoAlt' => $heroPhotoAlt,
             'heroStyle' => $heroStyle,
             'heroSlides' => $heroSlides,
             'heroStats' => HeroSlides::stats($heroSettings),
@@ -124,7 +138,7 @@ final readonly class SiteService
      */
     private function partnersWithLogos(): Collection
     {
-        return Partner::where('is_active', true)
+        return Partner::active()
             ->orderBy('order')
             ->get()
             ->filter(fn (Partner $partner) => filled($partner->logo_path) && filled($partner->logo_url))
@@ -237,7 +251,7 @@ final readonly class SiteService
 
         return [
             'content' => $content,
-            'staff' => Staff::where('is_active', true)->orderBy('order')->get(),
+            'staff' => Staff::active()->orderBy('order')->get(),
         ];
     }
 

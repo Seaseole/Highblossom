@@ -4,6 +4,7 @@
     'autoplay' => true,
     'button' => ['label' => '', 'url' => ''],
     'whatsapp' => null,
+    'brand' => null,
 ])
 
 @php
@@ -34,6 +35,10 @@
     Each slide carries its own copy in data attributes and the heroCinematic component in
     site-alpine.js reads them once, from the DOM. The markup is the configuration: there is no
     second list of slides to keep in step.
+
+    The card wears a chrome row across its top — the brand on the left, the slide counter and a
+    way through to the gallery on the right. It is the reference layout's in-card navigation,
+    reduced to the two things this page actually needs: where you are, and where to see more.
 --}}
 <section
     class="hb-hero"
@@ -64,7 +69,7 @@
             --hero-on-muted: rgba(250, 250, 250, .74);
             --hero-line: rgba(250, 250, 250, .18);
             --hero-pad: clamp(1.25rem, 4vw, 3rem);
-            --hero-word-size: clamp(4.25rem, 19vw, 20rem);
+            --hero-word-size: clamp(4rem, 16.5vw, 18rem);
 
             position: relative;
             width: 100%;
@@ -85,17 +90,11 @@
             position: relative;
             display: flex;
             flex-direction: column;
-            min-height: clamp(26rem, 66dvh, 40rem);
+            min-height: 100dvh;
             overflow: hidden;
-            border-radius: var(--hero-radius);
+            border-radius: 0;
             background-color: #0a0a0f;
             isolation: isolate;
-        }
-
-        @media (min-width: 768px) {
-            .hb-hero-card {
-                min-height: clamp(30rem, 72dvh, 46rem);
-            }
         }
 
         .hb-hero-layers,
@@ -110,12 +109,15 @@
 
         /* One scrim for the whole card rather than one per slide, so its alpha never doubles up
            while two slides are mid-crossfade — and so the copy's contrast ratio is a constant
-           instead of a function of whichever photograph is passing underneath. */
+           instead of a function of whichever photograph is passing underneath. The second layer
+           is a left-hand wash: the copy column keeps a floor even against a snowfield. */
         .hb-hero-scrim {
             z-index: 1;
             pointer-events: none;
             background:
-                linear-gradient(to top, rgba(10, 10, 15, .88) 0%, rgba(10, 10, 15, .58) 30%, rgba(10, 10, 15, .16) 62%, transparent 80%),
+                linear-gradient(to top, rgba(10, 10, 15, .9) 0%, rgba(10, 10, 15, .6) 32%, rgba(10, 10, 15, .14) 64%, transparent 82%),
+                linear-gradient(to bottom, rgba(10, 10, 15, .55) 0%, transparent 22%),
+                linear-gradient(to right, rgba(10, 10, 15, .55) 0%, rgba(10, 10, 15, .18) 42%, transparent 68%),
                 radial-gradient(125% 95% at 50% 0%, transparent 52%, rgba(10, 10, 15, .34) 100%);
         }
 
@@ -123,14 +125,26 @@
             position: absolute;
             inset: 0;
             display: grid;
+            /* One row and one column, both `1fr`: that makes the cell the height of the card, so a
+               layer asking for `height: 100%` gets the card rather than the photograph's own
+               aspect ratio. Without it the photo sizes the row and spills past the bottom. */
+            grid-template: 1fr / 1fr;
             opacity: 0;
+            z-index: 0;
             pointer-events: none;
-            transition: opacity var(--hero-crossfade) linear;
+            /* Leaving, not entering: a slide that stops being active keeps `opacity: 1` for the
+               whole crossfade and then drops in no time at all. It sits underneath the incoming
+               slide, so the new photograph fades in over a fully painted old one. Fading both at
+               once (1→0 under 0→1) let the card's dark tint through at the halfway point, which
+               read as a flicker on every change. */
+            transition: opacity 0s linear var(--hero-crossfade);
             background-color: var(--hero-tint, #0a0a0f);
         }
 
         .hb-hero-slide.is-active {
             opacity: 1;
+            z-index: 1;
+            transition: opacity var(--hero-crossfade) linear;
         }
 
         /* Every layer takes the same grid cell, which is what locks the cutout onto its own
@@ -141,6 +155,12 @@
 
         .hb-hero-photo,
         .hb-hero-subject {
+            /* Pinned rather than stretched: a percentage height on a grid item falls back to the
+               image's own aspect ratio, which lets a tall photograph spill past the card and puts
+               the cutout out of register with the picture behind it. Both layers take the same
+               box instead, so they can only ever crop identically. */
+            position: absolute;
+            inset: 0;
             display: block;
             width: 100%;
             height: 100%;
@@ -158,7 +178,11 @@
 
         .hb-hero-word {
             z-index: 1;
-            place-self: center;
+            /* Behind the subject, on the right: the copy owns the left third, so a word centred
+               across the whole card would be read through the headline instead of behind the
+               photograph's subject. */
+            place-self: center end;
+            padding-right: clamp(0rem, 5vw, 5rem);
             max-width: 100%;
             overflow: hidden;
             font-family: "Geist", "Geist Hero Fallback", ui-sans-serif, system-ui, sans-serif;
@@ -171,7 +195,7 @@
             text-align: center;
             user-select: none;
             color: transparent;
-            background-image: linear-gradient(158deg, rgba(255, 255, 255, .34) 0%, rgba(255, 255, 255, .12) 46%, rgba(220, 38, 38, .26) 100%);
+            background-image: linear-gradient(158deg, rgba(255, 255, 255, .46) 0%, rgba(255, 255, 255, .18) 46%, rgba(220, 38, 38, .3) 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -184,6 +208,88 @@
                 background-image: none;
             }
         }
+
+        /* --- chrome row ----------------------------------------------------- */
+
+        .hb-hero-chrome {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: calc(var(--hero-pad) + 4.5rem) var(--hero-pad) 0;
+        }
+
+        .hb-hero-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: .55rem;
+            font-family: var(--font-headline);
+            font-size: var(--text-ui-md);
+            font-weight: 700;
+            letter-spacing: -.01em;
+            color: var(--hero-on);
+        }
+
+        .hb-hero-brand::before {
+            content: "";
+            width: .45rem;
+            height: .45rem;
+            border-radius: 9999px;
+            background: #dc2626;
+            box-shadow: 0 0 0 4px rgba(220, 38, 38, .22);
+        }
+
+        .hb-hero-meta {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+        }
+
+        .hb-hero-counter {
+            display: inline-flex;
+            align-items: baseline;
+            gap: .1rem;
+            padding: .35rem .7rem;
+            border: 1px solid var(--hero-line);
+            border-radius: 9999px;
+            background: rgba(10, 10, 15, .55);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            font-family: "JetBrains Mono", ui-monospace, monospace;
+            font-size: 11px;
+            letter-spacing: .08em;
+            font-variant-numeric: tabular-nums;
+            color: var(--hero-on);
+        }
+
+        .hb-hero-counter span[aria-hidden] {
+            color: var(--hero-on-muted);
+        }
+
+        .hb-hero-meta-link {
+            display: inline-flex;
+            align-items: center;
+            gap: .35rem;
+            padding: .4rem .8rem;
+            border-radius: 9999px;
+            background: rgba(10, 10, 15, .55);
+            border: 1px solid var(--hero-line);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            font-size: var(--text-ui-xs);
+            font-weight: 600;
+            color: var(--hero-on);
+            transition: background-color 180ms var(--hero-ease);
+        }
+
+        .hb-hero-meta-link:hover {
+            background: rgba(10, 10, 15, .75);
+            border-color: rgba(250, 250, 250, .34);
+        }
+
+        /* --- body ----------------------------------------------------------- */
 
         .hb-hero-body {
             position: relative;
@@ -200,30 +306,44 @@
         }
 
         .hb-hero-headline {
-            font-family: var(--font-sans);
-            font-size: var(--text-ui-3xl);
-            line-height: var(--text-ui-3xl--line-height);
-            font-weight: 600;
-            letter-spacing: -.02em;
+            font-family: var(--font-headline);
+            font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+            line-height: 1.06;
+            font-weight: 700;
+            letter-spacing: -.025em;
             text-wrap: balance;
             color: var(--hero-on);
         }
 
         .hb-hero-tagline {
-            margin-top: .75rem;
+            margin-top: .8rem;
             max-width: 30rem;
             font-size: var(--text-ui-md);
-            line-height: var(--text-ui-md--line-height);
+            line-height: 1.6;
             color: var(--hero-on-muted);
+            text-wrap: pretty;
         }
 
         /* Both hero variants name the three audiences above the fold. */
+        /* The service description sits between the headline and the audience line. It is the
+           same static copy the other layouts carry; only the slide's headline, tagline and
+           button change as the carousel moves. */
+        .hb-hero-sub {
+            margin-top: .9rem;
+            max-width: 32rem;
+            font-size: 15px;
+            line-height: 22px;
+            color: var(--hero-on-muted);
+            text-wrap: pretty;
+        }
+
         .hb-hero-audience {
-            margin-top: .5rem;
+            margin-top: .55rem;
             max-width: 34rem;
-            font-size: 14px;
-            line-height: 20px;
-            color: var(--hero-on);
+            font-size: 13px;
+            line-height: 19px;
+            color: var(--hero-on-muted);
+            opacity: .78;
             text-wrap: pretty;
         }
 
@@ -251,6 +371,7 @@
 
         .hb-hero-cta:hover {
             transform: translateY(-1px);
+            box-shadow: 0 22px 40px -18px rgba(10, 10, 15, .85);
         }
 
         .hb-hero-cta:active {
@@ -266,6 +387,11 @@
             border-radius: 9999px;
             background-color: #dc2626;
             color: #ffffff;
+            transition: transform 180ms var(--hero-ease);
+        }
+
+        .hb-hero-cta:hover .hb-hero-cta-arrow {
+            transform: translateX(2px);
         }
 
         .hb-hero-secondary {
@@ -279,6 +405,8 @@
             color: var(--hero-on);
             font-size: var(--text-ui-md);
             font-weight: 500;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             transition: background-color 180ms var(--hero-ease);
         }
 
@@ -300,15 +428,16 @@
         }
 
         .hb-hero-stat-value {
+            font-family: var(--font-headline);
             font-size: var(--text-ui-2xl);
             line-height: var(--text-ui-2xl--line-height);
-            font-weight: 600;
+            font-weight: 700;
             font-variant-numeric: tabular-nums;
             color: var(--hero-on);
         }
 
         .hb-hero-stat-label {
-            margin-top: .125rem;
+            margin-top: .15rem;
             max-width: 12rem;
             font-size: var(--text-ui-xs);
             line-height: var(--text-ui-xs--line-height);
@@ -363,11 +492,12 @@
             font-weight: 500;
             font-variant-numeric: tabular-nums;
             text-align: left;
-            transition: background-color 180ms var(--hero-ease);
+            transition: background-color 180ms var(--hero-ease), border-color 180ms var(--hero-ease);
         }
 
         .hb-hero-preview:hover {
-            background-color: rgba(10, 10, 15, .7);
+            border-color: rgba(250, 250, 250, .3);
+            background-color: rgba(10, 10, 15, .72);
         }
 
         .hb-hero-preview img {
@@ -455,6 +585,14 @@
             .hb-hero-dots {
                 display: flex;
             }
+
+            .hb-hero-chrome {
+                padding-bottom: 0;
+            }
+
+            .hb-hero-meta-link {
+                display: none;
+            }
         }
 
         .hb-hero:focus-visible,
@@ -462,13 +600,17 @@
         .hb-hero-secondary:focus-visible,
         .hb-hero-nav:focus-visible,
         .hb-hero-preview:focus-visible,
-        .hb-hero-dot:focus-visible {
+        .hb-hero-dot:focus-visible,
+        .hb-hero-meta-link:focus-visible {
             outline: 2px solid #f87171;
             outline-offset: 2px;
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .hb-hero-slide {
+            /* Both states: `.hb-hero-slide.is-active` outranks the bare selector, so naming only
+               the leaving state would leave the entering fade running under reduced motion. */
+            .hb-hero-slide,
+            .hb-hero-slide.is-active {
                 transition: none;
             }
 
@@ -483,9 +625,11 @@
             }
 
             .hb-hero-cta,
+            .hb-hero-cta-arrow,
             .hb-hero-secondary,
             .hb-hero-nav,
-            .hb-hero-dot {
+            .hb-hero-dot,
+            .hb-hero-meta-link {
                 transition: none;
             }
         }
@@ -505,9 +649,11 @@
                     $eager = $index === 0;
                 @endphp
                 <div
-                    class="hb-hero-slide"
                     data-hero-slide
-                    @class(['is-active' => $index === 0])
+                    {{-- One `class` attribute, not two: a literal `class` beside `@class` leaves the
+                         parser with a duplicate attribute, and the second one — the active state —
+                         is the one it throws away. --}}
+                    @class(['hb-hero-slide', 'is-active' => $index === 0])
                     role="group"
                     aria-roledescription="slide"
                     aria-label="{{ __('site.home.hero_slide_of', ['current' => $index + 1, 'total' => $count]) }}"
@@ -572,6 +718,24 @@
 
         <div class="hb-hero-scrim" aria-hidden="true"></div>
 
+        {{-- The chrome row: where you are, and the way through to the rest of the work. --}}
+        <div class="hb-hero-chrome">
+            <div class="hb-hero-meta ml-auto">
+                @if ($count > 1)
+                    <span class="hb-hero-counter">
+                        <span x-text="padded(index + 1)">01</span><span aria-hidden="true">/</span><span>{{ str_pad((string) $count, 2, '0', STR_PAD_LEFT) }}</span>
+                    </span>
+                @endif
+
+                <a href="{{ route('gallery') }}" wire:navigate class="hb-hero-meta-link">
+                    <span>{{ __('site.home.gallery_view_full') }}</span>
+                    <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H8m9 0v9" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+
         <div class="hb-hero-body">
             <div class="hb-hero-copy" x-ref="copy">
                 <h1 id="hero-heading" class="hb-hero-headline" x-text="current.headline">{{ $firstHeadline }}</h1>
@@ -579,6 +743,8 @@
                 @if ($hasTagline)
                     <p class="hb-hero-tagline" x-text="current.tagline" :hidden="! current.tagline">{{ $firstTagline }}</p>
                 @endif
+
+                <p class="hb-hero-sub">{{ __('site.home.hero_subheadline') }}</p>
 
                 <p class="hb-hero-audience">{{ __('site.home.hero_audience_line') }}</p>
 

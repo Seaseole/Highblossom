@@ -1,8 +1,8 @@
 <x-layouts::admin title="Media Library">
-    <div class="mx-auto max-w-7xl space-y-8 py-10" x-data="mediaLibrary()">
+    <div class="mx-auto w-full max-w-[1600px] space-y-8 py-10" x-data="mediaLibrary()">
         <!-- Header -->
         <div class="space-y-1">
-            <h1 class="font-headline text-3xl font-semibold text-gray-900 dark:text-white">Media Library</h1>
+            <h1 class="font-headline text-2xl font-semibold tracking-tight text-gray-900 dark:text-[#f7f8f8] sm:text-3xl">Media Library</h1>
             <p class="text-gray-500 dark:text-gray-400">Upload or select existing media assets.</p>
         </div>
 
@@ -122,7 +122,7 @@
                 class="relative flex w-full max-w-4xl flex-col gap-8 rounded-3xl border border-gray-200 bg-white p-8 shadow-2xl md:flex-row dark:border-white/10 dark:bg-[#0A0A0F]"
             >
                 <div class="flex items-center justify-center rounded-2xl bg-gray-50 p-4 md:w-3/5 dark:bg-white/5">
-                    <img :src="selectedImage.url" class="max-h-[50vh] max-w-full rounded-lg object-contain" />
+                    <img :src="selectedImage.url" :alt="selectedImage.name || 'Selected media preview'" width="800" height="600" class="max-h-[50vh] max-w-full rounded-lg object-contain" />
                 </div>
                 <div class="flex flex-col justify-between md:w-2/5">
                     <div>
@@ -149,9 +149,10 @@
                         </button>
                         <button
                             @click="deleteImage()"
-                            class="rounded-full px-4 py-2 text-sm text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20"
+                            class="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-red-600 transition-colors hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20"
                         >
-                            Delete
+                            <x-ui.icon name="trash" size="xs" />
+                            <span>Delete</span>
                         </button>
                     </div>
                 </div>

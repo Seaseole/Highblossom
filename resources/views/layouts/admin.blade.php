@@ -174,13 +174,11 @@
         @endpersist
 
         {{-- The wrapper is deliberately outside the persist: it is the flex column that holds
-             the bar above the scroller, and it is re-rendered with every page. Only the bar
-             inside it is kept, and only because everything it prints is either a browser
-             preference or a snapshot the labels map can recompute. --}}
+             the bar above the scroller, and it is re-rendered with every page. The bar inside
+             it persists its own still parts and keeps the navigation live — see
+             components/admin/topbar.blade.php for why that island had to be split. --}}
         <div class="flex min-w-0 flex-1 flex-col">
-            @persist('admin-topbar')
-                <x-admin.topbar />
-            @endpersist
+            <x-admin.topbar />
 
             <!-- Main Content -->
             <main id="admin-content" class="admin-main min-h-0 flex-1 overflow-y-auto bg-white dark:bg-[#0A0A0F]">

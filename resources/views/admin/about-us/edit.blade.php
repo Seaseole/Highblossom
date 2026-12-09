@@ -1,8 +1,8 @@
 @php
-    $card = 'rounded-3xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6 lg:p-8 dark:border-white/10 dark:bg-[#0A0A0F]';
-    $label = 'text-sm font-medium text-gray-700 dark:text-gray-300';
-    $input = 'w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm transition-all outline-none focus:ring-2 focus:ring-gray-900 dark:border-white/10 dark:bg-white/5 dark:focus:ring-white';
-    $errorText = 'text-sm text-red-600 dark:text-red-400';
+    $card = 'rounded-xl border border-gray-200 bg-white dark:border-gray-200 dark:border-white/10 dark:bg-[#0A0A0F] p-5 sm:p-6';
+    $label = 'text-xs font-medium uppercase tracking-[0.04em] text-gray-500 dark:text-gray-400';
+    $input = 'w-full rounded-lg border border-gray-200 bg-[#f5f6f6] dark:border-gray-200 dark:border-white/10 dark:bg-white/5 px-3.5 py-2.5 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 transition-colors outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/25';
+    $errorText = 'text-sm text-red-400';
 
     $aiFields = ['title', 'subtitle', 'body', 'mission', 'vision'];
 
@@ -42,19 +42,16 @@
 @endphp
 
 <x-layouts::admin title="About Us Content">
-    {{-- Fluid on purpose. A fixed max-w-5xl centred inside whatever the shell leaves over is what
-         stranded the content in the middle of a wide top-bar layout and nudged it off-centre
-         beside the sidebar. This fills the space it is given and only stops growing on very wide
-         screens, where line length starts to hurt. --}}
-    <div class="mx-auto w-full max-w-[1600px] space-y-6 py-6 sm:space-y-8 sm:py-10">
+    <div class="min-h-screen bg-[#f6f7f7] text-gray-900 dark:bg-transparent dark:text-gray-900 dark:text-white">
+    <div class="mx-auto w-full max-w-[1440px] space-y-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <!-- Header -->
-        <header class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+        <header class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-gray-200 dark:border-white/10 pb-6">
             <div class="space-y-1">
-                <h1 class="font-headline text-3xl font-semibold text-gray-900 dark:text-white">About Us</h1>
-                <p class="text-gray-500 dark:text-gray-400">Manage what visitors read on your About Us page.</p>
+                <h1 class="text-[28px] font-semibold leading-[1.2] tracking-[-0.02em] text-gray-900 dark:text-white">About Us</h1>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Manage what visitors read on your About Us page.</p>
             </div>
             @if ($content->updated_at)
-                <p class="text-xs text-gray-400 dark:text-gray-500">Last saved {{ $content->updated_at->diffForHumans() }}</p>
+                <p class="font-mono text-xs text-gray-500 dark:text-gray-400">Last saved {{ $content->updated_at->diffForHumans() }}</p>
             @endif
         </header>
 

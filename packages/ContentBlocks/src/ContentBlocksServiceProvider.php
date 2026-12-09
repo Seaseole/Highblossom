@@ -42,6 +42,8 @@ class ContentBlocksServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        $this->mergeConfigFrom(__DIR__.'/../config/content-blocks.php', 'content-blocks');
+
         $this->registerServices();
         $this->registerBlockServices();
         $this->registerHtmlSanitizer();

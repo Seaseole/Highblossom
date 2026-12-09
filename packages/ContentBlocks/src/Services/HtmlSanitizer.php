@@ -54,7 +54,7 @@ final class HtmlSanitizer
 
         $config->set('HTML.AllowedAttributes', config('content-blocks.html.allowed_attributes', 'href,title,src,alt,class,id'));
 
-        $config->set('URI.AllowedSchemes', config('content-blocks.html.allowed_schemes', ['http', 'https', 'mailto']));
+        $config->set('URI.AllowedSchemes', config('content-blocks.html.allowed_schemes', ['http', 'https', 'mailto', 'tel']));
 
         $config->set('AutoFormat.RemoveEmpty', config('content-blocks.html.remove_empty', true));
 

@@ -6,7 +6,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Requests\Admin\RoleRequest;
 use App\Services\RoleService;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
@@ -21,14 +23,28 @@ final class RoleController
     ) {}
 
     /**
-     * Display a listing of all roles with their permissions.
+     * Display a filtered listing of all roles with their permissions.
      */
-    public function index(): View
+    public function index(Request $request): View
     {
-        $roles = Role::with('permissions')->latest()->get();
-        $permissions = Permission::all();
+        $filters = $request->validate([
+            'search' => ['nullable', 'string', 'max:100'],
+        ]);
 
-        return view('admin.roles.index', compact('roles', 'permissions'));
+        $search = trim($filters['search'] ?? '');
+
+        $roles = Role::with('permissions')
+            ->when($search, fn (Builder $query, string $value): Builder => $query->where(function (Builder $query) use ($value): void {
+                $query->where('name', 'like', "%{$value}%")
+                    ->orWhereHas('permissions', fn (Builder $query): Builder => $query->where('name', 'like', "%{$value}%"));
+            }))
+            ->latest()
+            ->get();
+        $permissions = Permission::all();
+        $totalCount = $roles->count();
+        $filterDefinitions = [];
+
+        return view('admin.roles.index', compact('roles', 'permissions', 'filterDefinitions', 'totalCount'));
     }
 
     /**

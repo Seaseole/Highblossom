@@ -54,7 +54,7 @@
                             </div>
                         </template>
                         <template x-if="imagePreview">
-                            <img :src="imagePreview" class="max-h-[140px] object-contain" />
+                            <img :src="imagePreview" alt="Partner logo preview" width="280" height="140" class="max-h-[140px] object-contain" />
                         </template>
                         <input
                             type="file"

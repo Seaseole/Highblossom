@@ -193,21 +193,29 @@
                 <div class="space-y-4">
                     @if ($contact->hasPhone())
                         <div class="glass-card rounded-xl p-4">
-                            <div class="mb-1 text-xs font-semibold tracking-wider text-site-link uppercase">Phone</div>
-                            <a
-                                href="{{ $contact->telHref($contact->primaryPhone) }}"
-                                class="font-headline inline-flex min-h-[44px] items-center font-semibold text-site-text transition-colors hover:text-site-link focus:outline-none focus-visible:ring-2 focus-visible:ring-site-accent/60"
-                            >
-                                {{ $contact->primaryPhone }}
-                            </a>
-                            @if (filled($contact->secondaryPhone))
+                            <div class="mb-2 text-xs font-semibold tracking-wider text-site-link uppercase">Phone</div>
+                            <div class="flex flex-col divide-y divide-site-line/50">
                                 <a
-                                    href="{{ $contact->telHref($contact->secondaryPhone) }}"
-                                    class="font-headline mt-1 inline-flex min-h-[44px] items-center text-sm font-medium text-site-muted transition-colors hover:text-site-link focus:outline-none focus-visible:ring-2 focus-visible:ring-site-accent/60"
+                                    href="{{ $contact->telHref($contact->primaryPhone) }}"
+                                    class="font-headline group flex items-center gap-2.5 py-1.5 text-sm font-semibold tracking-tight tabular-nums text-site-text transition-colors hover:text-site-link focus:outline-none focus-visible:ring-2 focus-visible:ring-site-accent/60"
                                 >
-                                    {{ $contact->secondaryPhone }}
+                                    <svg class="h-4 w-4 shrink-0 text-site-link/80 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                                    </svg>
+                                    <span>{{ $contact->primaryPhone }}</span>
                                 </a>
-                            @endif
+                                @if (filled($contact->secondaryPhone))
+                                    <a
+                                        href="{{ $contact->telHref($contact->secondaryPhone) }}"
+                                        class="font-headline group flex items-center gap-2.5 py-1.5 text-sm font-medium tracking-tight tabular-nums text-site-muted transition-colors hover:text-site-link focus:outline-none focus-visible:ring-2 focus-visible:ring-site-accent/60"
+                                    >
+                                        <svg class="h-4 w-4 shrink-0 text-site-muted/70 transition-colors group-hover:text-site-link" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                                        </svg>
+                                        <span>{{ $contact->secondaryPhone }}</span>
+                                    </a>
+                                @endif
+                            </div>
                         </div>
                     @endif
 

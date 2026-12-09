@@ -20,13 +20,15 @@ final class ServiceController
     ) {}
 
     /**
-     * Display a paginated list of services.
+     * Display the service table.
+     *
+     * The filtering, searching and paging all happen inside the
+     * `admin.record-table` component, so the controller only has to hand it the
+     * page.
      */
     public function index(): View
     {
-        $services = Service::query()->ordered()->paginate(15);
-
-        return view('admin.services.index', compact('services'));
+        return view('admin.services.index');
     }
 
     /**

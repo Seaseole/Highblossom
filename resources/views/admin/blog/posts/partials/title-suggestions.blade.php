@@ -1,10 +1,12 @@
 @if (config('ai.enabled'))
     {{-- Explicit action, never a keystroke trigger: every click spends tokens and
          sends a redacted summary of the draft to a third-party provider. The
-         motion is scoped to .ai-title-suggestions in admin.css; it is decorative
-         and collapses to a static coloured state under reduced-motion. --}}
+         trigger and sweep keep the .ai-title-* arc in admin.css; the results are
+         now the shared <x-ui.suggestions> chips kit — clicking one bubbles an
+         ai-suggestion:selected event the wrapper hands to apply(). --}}
     <div
         x-data="titleSuggestions('{{ route('admin.posts.title-suggestions') }}')"
+        x-on:ai-suggestion:selected="apply($event.detail.label)"
         :aria-busy="loading ? 'true' : 'false'"
         class="ai-title-suggestions mt-3"
     >
@@ -36,7 +38,15 @@
             <div class="ai-title-loading-track" aria-hidden="true">
                 <div class="ai-title-loading-sweep"></div>
             </div>
-            <p class="ai-title-loading-copy">Reading the draft · shaping headlines</p>
+            <p class="ai-title-loading-copy">
+                <x-ui.ai-thinking :lines="[
+                    'Reading the draft…',
+                    'Shaping headline candidates…',
+                    'Weighing word order…',
+                    'Trimming the obvious ones…',
+                    'Checking the angle…',
+                ]" />
+            </p>
         </div>
 
         <p
@@ -48,21 +58,8 @@
             class="ai-title-message mt-2 text-xs font-medium text-amber-600 dark:text-amber-400"
         ></p>
 
-        <div
-            x-show="titles.length"
-            x-cloak
-            class="ai-title-list mt-3 flex flex-wrap gap-2"
-            aria-label="Suggested titles"
-        >
-            <template x-for="(title, index) in titles" :key="run + '-' + index">
-                <button
-                    type="button"
-                    x-on:click="apply(title)"
-                    x-text="title"
-                    :style="'--ai-index:' + index + ';--ai-hue:' + ((index * 34 + 250) % 360)"
-                    class="ai-title-option max-w-full rounded-full px-4 py-2 text-left text-sm"
-                ></button>
-            </template>
+        <div x-show="titles.length" x-cloak class="ai-title-list mt-3">
+            <x-ui.suggestions variant="chips" bind="titles" run="run" label="Suggested titles" />
         </div>
 
         <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">

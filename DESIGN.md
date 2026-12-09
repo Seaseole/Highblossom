@@ -205,12 +205,12 @@ Three steps carry the hierarchy: `2xl`/600 heading → `md`/400 body →
 
 ### Photographic hero surface — the one scoped exception
 
-The homepage cinematic hero (`<x-hero.cinematic>`, `.hb-hero`) is the only place in
-the app that paints type and cards over a photograph instead of a flat surface. The
-`ui` rules above are written for the latter, so this surface is allowed four
-deviations — and only these, only inside `.hb-hero`, and only through the
-page-scoped `--hero-*` custom properties declared on that root (never in `app.css`,
-never as globals, never touching `--*-ui-*`):
+The homepage heroes (`<x-hero.*>`) are the only place in the app that paints type and
+cards over a photograph instead of a flat surface. The `ui` rules above are written
+for the latter, so these surfaces are allowed four deviations — and only these, only
+inside their own root class, and only through page-scoped `--hero-*` / `--split-*` /
+`--type-*` / `--edit-*` / `--live-*` custom properties declared on that root (never in
+`app.css`, never as globals, never touching `--*-ui-*`):
 
 | Token | Value | Why the `ui` token cannot stand in |
 |---|---|---|
@@ -227,12 +227,52 @@ Rules that come with the exception:
 - **Sizes stay on the ramp.** Anything that is not the giant word uses the existing
   `text-ui-*` steps; the word itself is `clamp()`-sized and must never force
   horizontal overflow at 360px.
-- **Everything outside `.hb-hero` keeps the `ui` contract** — spacing, radius, shadow,
+- **Everything outside the hero keeps the `ui` contract** — spacing, radius, shadow,
   theme-flipping ink. The header, announcement bar, footer and the sections below the
   hero are unchanged.
 - **Motion reuses `--ease-ui-out`** and the `ui` durations; the hero adds no new ease.
   Reduced motion kills autoplay, count-up and the crossfade from one
   `prefers-reduced-motion` block inside the component.
+
+### The six heroes
+
+`App\Enums\HeroStyle` is the single list, and the settings homepage tab prints exactly
+that list — one tile per layout, each carrying its reference sheet. Only the contents
+of `<header id="page-hero">` change; every section below it is shared.
+
+| Style | Component | Root class | Needs |
+|---|---|---|---|
+| Classic | `x-hero.static` | `.hb-classic` | nothing (one optional photograph) |
+| Split | `x-hero.split` | `.hb-split` | a photograph |
+| Typography | `x-hero.typography` | `.hb-type` | nothing (the photograph is an inset) |
+| Cinematic | `x-hero.cinematic` | `.hb-hero` | at least one slide |
+| Editorial | `x-hero.editorial` | `.hb-edit` | a photograph |
+| Interactive | `x-hero.interactive` | `.hb-live` | nothing (the photograph is a 7% wash) |
+
+Three rules hold across all six:
+
+- **One `h1` per page, always `id="hero-heading"`.** Each layout prints its own, and
+  the classic hero's animated container (`#hero-headline-container`) exists only in
+  that layout — its script returns early when the container is absent. The animation
+  builds each rotating phrase as a `span`: it used to build an `h1`, which put two or
+  three h1s on the page and reshuffled the outline on every cycle.
+- **The style is resolved, not assumed.** `SiteService` falls back to Classic when a
+  layout's material is missing, so no view branch has to know that rule, and a
+  deploy can never leave a half-drawn hero on the homepage.
+- **Every layout states the service and the audience.** `hero_subheadline` says what
+  is sold, `hero_audience_line` says who it is for; the lede/second-beat styling
+  differs per layout, the two sentences do not go missing. Cinematic and Interactive
+  once shipped the audience line alone — a hero that names a service it never
+  describes.
+
+`public/images/hero-styles/overview.png` is a contact sheet of all six at 1440×900,
+cropped to the fold, captured with `prefers-reduced-motion` so the rotating headline
+is not caught in the gap between phrases.
+
+The one exception to "ink flips with the theme" is the copy inside `.hb-hero`: it sits
+on the scrim over a photograph and stays fixed light in both themes. The split,
+typography, editorial and interactive heroes put their copy on `--color-site`, so they
+flip normally — the photograph in those layouts never sits under the words.
 
 ## Components
 
@@ -398,6 +438,85 @@ and 1440.
 
 ---
 
+# Error pages — the status code as a drafted block
+
+## Brief
+
+Forty status pages under `resources/views/errors/`, one layout (`components/error-layout`),
+one card (`components/minimal`). The brief was a single reference image: an isometric drawing
+of `404` built from extruded blocks, dashed construction lines and a plumb line down to a
+ground slab, light and technical rather than apologetic.
+
+**Anchor:** the drawing is a drafting exercise, and drafting is what fitted glass actually is
+— measured, dimensioned, tied to a datum. That is the same idea the brand already claims, so
+the error page borrows the language instead of inventing a sad-face metaphor.
+
+## What was decided, and why
+
+- **Inline SVG, not the image.** The reference draws one number. Error pages need forty, in
+  two themes, with no asset request on the worst day a visitor can have. So the block is
+  generated: one measured glyph run (`textLength`, so the advance is pinned and the geometry
+  survives a font swap) drawn four times — two depth steps, then the front face. It costs
+  nothing to add a status code.
+- **A dashed interior contour on the near wall.** That single stroke is what separates the
+  drawing from plain 3D type: hidden edges are dashed, visible ones are hairlines.
+- **The front face is opaque.** A translucent face lets the dashed construction ghost
+  through it and the block stops reading as a solid object. Recorded because it was
+  invisible until the first screenshot.
+- **Dark resolves the shading in the opposite direction.** On a near-black ground there is
+  no darker, so the face is the lightest step and the walls fade back into the ground. Same
+  rule, other way round. `--color-error-*` in `resources/css/app.css` holds both.
+- **No Alpine on this page.** The public theme switcher is an Alpine component registered by
+  `site-alpine.js` against Livewire's Alpine instance, and an error page loads no Livewire —
+  so the toggle here is ~40 lines of vanilla JS over the same `window.highblossomTheme` the
+  site already uses. A visitor who prefers dark should not have to leave the 404 to change it.
+- **Every setting read is defensive.** An error page is where a request has already failed
+  once; if the database never answered, `$companyName ?? $settings?->get(...)` still renders
+  a branded shell. Was `$settings->get()` on every line before.
+- **No card.** The old page wrapped the content in a hardcoded dark glass panel with
+  `#DC2626` and `#16161D` written into the view, which was wrong on both themes. The card is
+  gone; the drawing is the object and the page is the sheet.
+
+## Mobile
+
+- **The sketch is nearly square, so it is capped by width, not by the gutter.** With the ghost
+  echo up and to the right and the plumb lines running down, the drawing's viewBox comes out
+  about 0.9:1, not the wide banner a three-digit code suggests. Left at `w-full` it took 42%
+  of a 390×844 phone and pushed the buttons under the fold. It is now
+  `max-w-[min(17rem,42svh)]`, stepping up at `sm` and `md`, which keeps a 375px phone to 272px
+  of drawing and still lets a tablet have its `lg`-sized one.
+- **The svh half of that `min()` is the landscape fix.** In a 844×390 viewport the drawing
+  rendered 567px tall — the entire first screen, heading and buttons below the fold. Capping
+  against the *smallest* viewport height (not `vh`, which on a phone means the toolbar-hidden
+  size) yields to height without touching the portrait case. Where `svh` is unsupported the
+  declaration drops and the page behaves as it did before, which is the safe direction to fail.
+- **The accent wash shrinks with the viewport.** 38rem blurred at 140px costs more fill rate
+  than the whole dot field, for a glow no larger than the hero behind it. On phones it is 26rem
+  at 90px; `md` restores the original.
+- **The dot field is capped at dpr 2 rather than 1.5 on narrow screens.** Phones report
+  `devicePixelRatio` 3, so the old narrow cap rendered the lattice below its native resolution
+  and the field read as soft. A flat cap of 2 is bounded and still crisper than the glass.
+- **The footer uses flex with a column gap, not inline middots.** A separator can then never
+  be orphaned onto the end of a wrapped line, which the phone width produced. Inline links
+  carry `py-1` so they clear the 24px minimum pointer target.
+
+## Verification checklist
+
+Both themes (`localStorage['hb-theme']`), at 320, 390, 414 and 1440, plus 844×390 landscape.
+
+- [ ] 404: blocks, walls, dashed construction, plumb lines, slab, echo all present and
+      legible; no ghosting of the dashed contour through the front face
+- [ ] identical illustration on 419/429 (retry action) and 500/503, correct glyphs
+- [ ] 419 and 429 keep their own action and gain a secondary Go Home; 404 does not get two
+- [ ] theme switcher cycles system → light → dark and the aria-label tracks it
+- [ ] footer links, phone and email resolve; logo falls back to the wordmark with no logo set
+- [ ] reduced motion: the entrance does not run, the drawing is unchanged
+- [ ] phone portrait: no horizontal overflow, the whole page above the fold on 390×844 (404 and
+      429), illustration capped, nav links one row at 390 and two at 320, no orphaned separator
+- [ ] landscape 844×390: the heading is above the fold; the drawing yields to viewport height
+
+---
+
 # The day desk — admin dashboard and System Overview
 
 Built to the Awwwards craft bar (Design 40 / Usability 30 / Creativity 20 / Content 10) but
@@ -496,7 +615,7 @@ in light from a single 1px `line`.
 ## Composition plan (one layout family per section)
 
 ```
-1  masthead      [split, 7/5]   h1 + welcome            |  measured day block: clock (mono, live),
+1  masthead      [split, 7/5]   h1 + welcome            |  measured day block: clock (mono, server-second),
                                  hairline between         date, hours or "Closed", bay + mobile capacity
 2  DAY RAIL      [full 12, airy] scale 08:00–17:00 with hour ticks, two lanes (Bay / Mobile),
                                  spans width = real duration, now line, legend, "next job at"
@@ -522,7 +641,7 @@ One ease family, the project's own: `cubic-bezier(.22, 1, .36, 1)` (`--ease-ui-o
 | hover / press / focus | 160ms | feedback is never slower than that |
 | a span settling on the rail | 320ms, stagger 40ms | `clip-path` wipe from its own start edge |
 | a section entering | 220ms, 12px rise | once per section, in reading order |
-| the now line | once a minute | position from the server's minute offset, advanced by the same clock |
+| the now line | once a minute | position from the server's minute offset, advanced by the desk's loop |
 
 Figures are never animated. A count-up was planned and removed on the second QA pass: it made the
 headline numbers wrong for the first half-second, and a dashboard's numbers are its content.
@@ -533,10 +652,19 @@ span. No layout property of a flowing element moves, and no `filter`/`box-shadow
 **One clock, no new dependencies.** GSAP, Lenis and OGL are not installed here and are not added:
 the repo and the deploy stay lean, and the shell already owns its scroll (`main.admin-main` is the
 scroller, not the window, so Lenis would be wrong anyway). `resources/js/admin.js` gains one
-dashboard module that owns a single `requestAnimationFrame` loop — the now line, the clock readout
-and the day's state are its only consumers, and it stops outright when the shop is closed — plus an
+dashboard module that owns a single `requestAnimationFrame` loop — the now line and the day's
+state are its only consumers, and it stops outright when the shop is closed — plus an
 `IntersectionObserver` rooted on `.admin-main` for the entries. The loop stops when the document is
 hidden, unmounts on `livewire:navigated`, and never starts under `prefers-reduced-motion`.
+
+**The masthead glyph is the server's, not the loop's.** The clock readout used to be written by
+the same loop as the now line, which meant the digits stopped in a throttled tab and never moved
+at all under `prefers-reduced-motion`. `App\Livewire\DashboardClock` now owns that one glyph: it
+asks the server for the time once a second (`wire:poll.1s.visible` — no request while the masthead
+is off screen, and Livewire already pauses a backgrounded tab), formats it through
+`AvailabilityService::formatTime()` so the shop's 12/24-hour preference is still read in one
+place, and costs a format and a cached read rather than a query. The loop draws the line, the
+server draws the digits, and the two can never disagree about what the time is.
 
 **Idle motion is the concept itself.** The now line advances and the clock digits change because
 the day is actually moving. Nothing decorative wobbles. On `/admin/system-overview` the page is
@@ -1603,7 +1731,597 @@ Motion uses the admin animation tokens (rise, pop, shake, shimmer, spinner) and 
 
 **Storage contract**: a draft upload is held as a `temp://` source (`storage/app/temp`) and is relocated to the public disk (`storage/app/public`, served via the `/storage` symlink or the configured object-storage driver) only when the block is saved. Paths are stored disk-relative and rendered through `media_url()`; the source detector treats `temp://` as a local "Uploaded File" so the mode badge stays correct before save.
 
+---
+
+# Missing Features — System Design Report
+
+Investigation date: 2026-12-05. Three exploration passes mapped all 32 models, 118 routes,
+48 admin controllers, 159 services, the `ContentBlocks` package, and every middleware layer.
+The finding: two major feature systems are absent from the architecture.
+
+---
+
+## 1. Content Management System (CMS)
+
+### What exists today
+
+The codebase has content *features* but no unified content *management system*:
+
+| Capability | Current implementation | Limitation |
+|---|---|---|
+| Blog posts | `Post` model with single `body` HTML field, CKEditor 41 WYSIWYG | No block-level structure; content is one monolithic blob |
+| Page sections | `CompanySetting` key-value store (100+ fields: hero slides, FAQs, fact tiles, process steps, warranty highlights) | Flat JSON strings in a settings table; not versioned, not relational, not searchable by content |
+| About Us page | `AboutUsContent` model accumulating rows, `active()` scope picks one | Single hardcoded page; adding a new page means a new model + migration + controller |
+| Static pages | Terms, Privacy — hardcoded Blade views returned directly by `SiteController@terms`, `SiteController@privacy` | Not editable from admin; requires developer deployment to change copy |
+| Block rendering | `packages/ContentBlocks/` — `BlockRegistry`, `BlockRenderer`, `AbstractBlock`, `BlockInterface` | Renders predefined block types (video, text, poll, etc.) but has no `Page` entity to attach them to; blocks exist only within existing contexts |
+| SEO metadata | `HasSeo` trait, `SeoStaticRoute` model | Operates on existing models/routes; no dynamic page routing |
+| Navigation | Admin sidebar layout preference (`AdminNavLayout` enum, `NavLayoutController`) | No frontend menu/navigation builder; nav is hardcoded in Blade layouts |
+| Media | `MediaRegistry` / `MediaUsage` polymorphic tracking | Tracks which entities use which files, but no page-level media composition |
+
+### What is missing
+
+**No `Page` model.** There is no database-driven entity representing an arbitrary content page
+with a slug, template, status (draft/published/archived), and block-based body. Every public
+page is either a hardcoded route returning a hardcoded view, or a settings-driven section
+assembled by `SiteService`.
+
+**No page builder.** The `ContentBlocks` package can render blocks but provides no admin UI
+for composing pages from blocks, reordering them, or previewing drafts. Blocks are defined in
+code (`BlockRegistry`), not created by editors.
+
+**No revision history.** `CompanySetting` mutations overwrite previous values. `Post` edits
+replace the body. There is no audit trail of content changes, no diff view, and no rollback.
+
+**No draft/publish workflow.** `Post` has `published`/`archived`/`draft` status, but nothing
+else does. Company settings changes go live immediately. There is no scheduling (publish at
+a future date) and no preview-as-it-will-appear.
+
+**No navigation/menu management.** Frontend menus (header nav, footer links) are hardcoded
+in Blade templates. Editors cannot add, remove, reorder, or nest menu items without a deploy.
+
+**No reusable content fragments.** A testimonial used on the homepage and the about page must
+be manually duplicated. There is no concept of a shared content block referenced by multiple
+pages.
+
+### System design proposal
+
+#### Data model
+
+```
+Page
+├── id (uuid)
+├── slug (unique, indexed)
+├── title
+├── template (enum: 'default', 'full-width', 'landing')
+├── status (enum: 'draft', 'published', 'archived')
+├── published_at (nullable timestamp)
+├── seo_metadata (json, uses HasSeo trait)
+├── created_by (foreign key → users)
+├── timestamps
+│
+└── PageBlock (ordered, polymorphic pivot)
+    ├── id
+    ├── page_id (foreign key → pages)
+    ├── block_type (string, references ContentBlocks registry)
+    ├── block_data (json)
+    ├── sort_order (int, uses HasSortOrder trait)
+    └── timestamps
+
+PageRevision
+├── id
+├── page_id (foreign key → pages)
+├── snapshot (json — full page + blocks state)
+├── created_by (foreign key → users)
+├── created_at
+
+NavigationMenu
+├── id
+├── name (e.g., 'main-nav', 'footer-links')
+├── timestamps
+│
+└── NavigationItem
+    ├── id
+    ├── menu_id (foreign key → navigation_menus)
+    ├── parent_id (self-referencing, nullable)
+    ├── label
+    ├── url (nullable — internal route or external)
+    ├── page_id (nullable foreign key → pages)
+    ├── sort_order
+    ├── is_active (boolean)
+    └── timestamps
+```
+
+All models declared `final` with `#[Fillable]` attributes, `declare(strict_types=1)`, and
+docblocks per CONVENTIONS.md.
+
+#### Architecture flow
+
+```
+Public Route: GET /{slug}
+→ SiteController@page (new method, thin)
+  → PageService@getPublishedPage(string $slug)
+    → Eloquent: Page::where('slug', $slug)->where('status', 'published')->firstOrFail()
+    → with('blocks' ordered by sort_order)
+  → BlockRenderer renders each PageBlock through ContentBlocks registry
+  → Returns view with composed page
+
+Admin CRUD: /admin/pages/*
+→ Admin\PageController (behind auth + consent + verified + can:manage pages)
+  → PageService@store / @update / @publish / @archive
+  → On every save: PageRevision created from current snapshot
+  → Draft preview: /admin/pages/{page}/preview (renders through same BlockRenderer)
+
+Admin Navigation: /admin/navigation/*
+→ Admin\NavigationController
+  → NavigationService manages menus + items
+  → Drag-and-drop reorder via existing sort-order endpoint pattern
+```
+
+#### Integration points
+
+- **Existing `ContentBlocks` package**: `PageBlock.block_type` maps directly to the
+  `BlockRegistry`. No duplication — the page system becomes a new consumer of blocks
+  that already exist.
+- **Existing `HasSeo` trait**: applied to `Page` model so SEO metadata, canonical URLs,
+  sitemap inclusion, and noindex control work identically to `Post` and `Service`.
+- **Existing `HasSortOrder` trait**: applied to `PageBlock` and `NavigationItem` for
+  drag-and-drop reordering using the same unique-index-with-retry pattern.
+- **Existing `HasCreator` concern**: applied to `Page` and `PageRevision` for automatic
+  `created_by` stamping.
+- **Existing Spatie Permission**: new permissions `view pages`, `create pages`,
+  `edit pages`, `delete pages`, `manage navigation` registered in the seeder.
+- **Existing `CompanySetting`**: homepage-specific content (hero, FAQs, fact tiles) remains
+  in settings. The CMS handles *new* arbitrary pages. Migration path: extract settings
+  sections into pages over time.
+
+#### Admin UI
+
+A new Livewire component `pages.builder` inside the admin panel. Uses the existing Flux
+component library. The builder presents a vertical list of block slots, each rendered
+through `BlockRenderer` in edit mode. Add-block dropdown lists all registered block types.
+Drag handles use the same sort-order mechanism as gallery images and services.
+
+The page list follows the existing admin table pattern (`rounded-2xl`, header tint, row hover).
+Status badges use the dashboard's status palette: amber for draft, green for published,
+zinc for archived.
+
+#### Constraints this feature must keep
+
+| Constraint | Why |
+|---|---|
+| Queries must run on SQLite | Test suite refreshes SQLite; avoid MySQL-specific JSON functions |
+| No cache writes for page data | Same `__PHP_Incomplete_Class` serialization issue across Laragon PHP runtimes |
+| `admin.css` is unlayered | New admin components must not declare `display` outside media queries |
+| Alpine bindings on plain elements | `:expr` on Blade component tags compiles as PHP |
+| Docblocks required on all classes/methods | Per CONVENTIONS.md tiered conventions |
+| `declare(strict_types=1)` on all PHP files | Project standard |
+
+---
+
+## 2. Visitor Analytics (Admin Dashboard)
+
+### Clarification of scope
+
+Analytics data is collected from **public-site visitors** but the dashboard, reports, and
+all visibility live exclusively in the **admin panel**, gated behind authentication and
+Spatie permissions. This is an operations tool for staff, not a public-facing widget.
+
+### What exists today
+
+**Nothing.** Exhaustive search across all files for analytics, tracking, pageview, visitor,
+bounce_rate, referrer, utm_, ga4, gtag, plausible, fathom, mixpanel, matomo, and counter
+returned zero results. No third-party analytics scripts exist in any layout or component.
+No analytics-related migrations exist.
+
+The only tracking infrastructure is:
+- `UserSession` model + `TrackUserSession` middleware: records authenticated admin sessions
+  (device type, login method, last_seen_at, end reason). Explicitly ignores anonymous visitors.
+- `audit_action_logs`, `audit_activity_logs`, `audit_security_logs`: record admin user
+  actions, not public site behavior.
+- `PollVote`: the only public engagement metric, scoped to individual polls.
+
+### What is missing
+
+**No page view collection.** No mechanism records which public pages are visited, how often,
+or by how many unique visitors.
+
+**No visitor source attribution.** No referrer parsing, no UTM parameter capture, no channel
+classification (organic, direct, social, referral, paid).
+
+**No session windowing.** Without visitor tracking, there is no concept of a "session" on the
+public site, making bounce rate calculation impossible.
+
+**No bounce rate.** Bounce rate = (sessions with exactly 1 pageview) / (total sessions) × 100.
+This requires session-windowed pageview data that does not exist.
+
+**No analytics dashboard.** No admin interface shows traffic trends, top pages, visitor
+sources, device breakdowns, or conversion funnels (quote submissions, booking starts).
+
+### System design proposal
+
+#### Collection strategy: client-side beacon, not server middleware
+
+Server-side middleware would count every bot, crawler, prefetch, and asset request. A
+lightweight JavaScript beacon fires only from real browsers after DOM ready, posting to
+an API endpoint. This also naturally integrates with the existing GDPR consent gate —
+the beacon script checks consent before firing.
+
+```javascript
+// resources/js/analytics.js (~2KB, loaded async on public pages only)
+// Fires once per page load after DOMContentLoaded
+// Posts to /api/analytics/track (throttled, queue-dispatched)
+// Sends: path, referrer, viewport, user-agent hash, UTM params, timestamp
+// Respects: navigator.sendBeacon for unload, fetch for normal loads
+// Consent: reads existing consent cookie/state before sending anything
+```
+
+#### Data model: two-tier storage
+
+Raw events for detail, daily rollups for dashboard speed. Raw data pruned on a schedule.
+
+```
+VisitorEvent (raw, append-only)
+├── id (uuid)
+├── visitor_hash (char(64), indexed) — SHA-256 of IP + UA + salt, no PII stored
+├── session_id (char(36), indexed) — UUID generated client-side, resets after 30min idle
+├── path (string, indexed)
+├── query_string (text, nullable)
+├── referrer_url (text, nullable)
+├── referrer_source (string, nullable) — parsed: 'google', 'facebook', 'direct', etc.
+├── utm_source (string, nullable)
+├── utm_medium (string, nullable)
+├── utm_campaign (string, nullable)
+├── device_type (enum: 'desktop', 'mobile', 'tablet')
+├── browser (string, nullable)
+├── os (string, nullable)
+├── country (string(2), nullable) — from IP geolocation if available
+├── event_type (enum: 'pageview', 'conversion') — conversions track quote/booking submits
+├── created_at (timestamp, indexed)
+│
+└── Retention: raw rows pruned after 90 days via scheduled command
+
+AnalyticsDaily (rollup, computed by scheduled command)
+├── id
+├── date (date, unique together with path)
+├── path (string)
+├── total_views (int)
+├── unique_visitors (int)
+├── total_sessions (int)
+├── bounced_sessions (int) — sessions where this was the only pageview
+├── avg_duration_seconds (int, nullable) — estimated from session window
+├── top_referrer_sources (json) — {"google": 45, "direct": 30, ...}
+├── device_breakdown (json) — {"desktop": 60, "mobile": 35, "tablet": 5}
+├── created_at
+├── updated_at
+│
+└── Unique index: [date, path]
+```
+
+#### Bounce rate calculation
+
+A session bounces when it contains exactly one `pageview` event. Computed during the daily
+rollup:
+
+```
+bounce_rate = (bounced_sessions / total_sessions) × 100
+```
+
+Per-page bounce rate: sessions that entered on this page AND left without visiting another.
+Tracked by marking the first pageview in a session as the "entry page" during rollup.
+
+#### Visitor source classification
+
+Parsed from `referrer_url` at insert time by a dedicated service:
+
+| Source | Detection rule |
+|---|---|
+| Direct | No referrer, or referrer is own domain |
+| Organic Search | Referrer matches known search engines (google, bing, duckduckgo, yahoo) |
+| Social | Referrer matches facebook, twitter/x, instagram, linkedin, tiktok, whatsapp |
+| Referral | Any other external referrer |
+| Paid | `utm_medium` = cpc, ppc, paid, or ad |
+| Email | `utm_medium` = email, newsletter |
+
+UTM parameters are extracted from the query string of the landing URL and stored separately
+so campaign performance can be measured independently of referrer.
+
+#### Architecture flow
+
+```
+Public page load
+→ analytics.js fires (after consent check)
+→ POST /api/analytics/track (throttled 60/min per IP)
+  → TrackVisitorAction (queued via dispatch)
+    → ParseUserAgent (device, browser, OS)
+    → ClassifyReferrer (source channel)
+    → GenerateHash (IP + UA + daily salt → visitor_hash, salt rotates daily)
+    → Insert VisitorEvent
+
+Scheduled: php artisan analytics:rollup (daily at 02:00 CAT)
+→ AnalyticsRollupService
+  → Groups yesterday's VisitorEvents by session_id
+  → Computes views, uniques, bounces, sources, devices per path
+  → Upserts into AnalyticsDaily
+  → Prunes VisitorEvents older than retention window
+
+Admin Dashboard: /admin/analytics
+→ Admin\AnalyticsController (behind auth + consent + verified + can:view analytics)
+  → AnalyticsService@getDashboardData(CarbonPeriod $range)
+    → Reads from AnalyticsDaily (fast, aggregated)
+    → Falls back to VisitorEvent for real-time "today" panel
+  → Livewire component: analytics.dashboard
+    → Date range picker (7d, 30d, 90d, custom)
+    → Top pages table (path, views, uniques, bounce rate)
+    → Traffic sources chart (SVG bar, matching dashboard design language)
+    → Device breakdown (horizontal stacked bar)
+    → Visitor timeline (SVG sparkline, matching day-desk aesthetic)
+    → Conversion funnel (quote submits, booking starts — joined from existing tables)
+```
+
+#### Admin UI design
+
+Follows the existing day-desk design language precisely:
+
+- **Palette**: uses `--dash-*` tokens already defined in `admin.css`. Accent red reserved
+  for the active selection state and conversion metrics only.
+- **Type**: Geist Mono for all measured values (counts, percentages, durations). Geist for
+  labels and paths.
+- **Charts**: inline SVG, no Chart.js or external dependencies. The dashboard already
+  proved this works — charts are `<svg>` marked `aria-hidden` with the same numbers present
+  as text in `<dl>` pairs.
+- **Layout**: 12-column grid, same panel radius (10px), same hairlines. Composition:
+
+```
+1  masthead      [split, 7/5]   h1 "Visitor Analytics"    |  date range selector + period comparison
+2  headline      [4-col strip]  total views · uniques     · bounce rate · avg session duration
+3  top pages     [full 12]      sortable table: path, views, uniques, bounce %, trend sparkline
+4  sources       [split 6/6]    referrer channels bar     |  UTM campaigns list (when present)
+5  devices       [split 4/4/4]  desktop / mobile / tablet with percentage bars
+6  timeline      [full 12]      daily views line over selected period, hover reveals breakdown
+7  conversions   [full 12]      quote submits + booking starts overlaid on traffic timeline
+```
+
+- **Empty states**: "No visitor data yet. The tracking beacon activates when a public page
+  is loaded with visitor consent." Never a dashed box.
+- **Phone**: stacks vertically, table becomes card list, bars become horizontal fills.
+
+#### Privacy and GDPR compliance
+
+- **No PII stored.** `visitor_hash` is a salted SHA-256 of IP + User-Agent. The salt rotates
+  daily, so the same visitor on different days produces different hashes. Individual visitors
+  cannot be tracked across days.
+- **Consent-gated.** The beacon script reads the existing consent state (already implemented
+  via `ConsentController` and the consent gate middleware). No data is collected until the
+  visitor consents.
+- **No cookies set by analytics.** Session ID is generated client-side and sent with the
+  beacon payload; it lives only in `sessionStorage` (cleared on tab close) and is never
+  written as a cookie.
+- **Retention policy.** Raw events pruned after 90 days. Only aggregated `AnalyticsDaily`
+  rows persist indefinitely. Configurable via `config/analytics.php`.
+- **Right to deletion.** Since no PII is stored and hashes rotate daily, individual visitor
+  data is inherently anonymized. The salt rotation IS the deletion mechanism.
+
+#### Performance considerations
+
+| Concern | Solution |
+|---|---|
+| Beacon must not slow page load | `navigator.sendBeacon` for unload events; `fetch` with `keepalive` for normal; script loaded `async defer` |
+| High write volume on popular sites | Queue-dispatched insert (`TrackVisitorJob`); batch inserts in groups of 50 |
+| Dashboard must be fast | Reads from `AnalyticsDaily` rollup table, never queries raw events for historical ranges |
+| SQLite compatibility for tests | Rollup computation done in PHP with bounded windows, not dialect-specific SQL GROUP BY extensions |
+| No cache writes | Same serialization constraint as the dashboard; compute on read for small datasets, rollup table for large ones |
+
+#### New permissions (Spatie)
+
+| Permission | Grants access to |
+|---|---|
+| `view analytics` | Analytics dashboard, all panels |
+| `manage analytics settings` | Retention config, toggle collection on/off |
+
+#### Scheduled commands
+
+| Command | Schedule | Purpose |
+|---|---|---|
+| `analytics:rollup` | Daily 02:00 CAT | Compute yesterday's AnalyticsDaily rows from raw events |
+| `analytics:prune` | Weekly Sunday 03:00 CAT | Delete VisitorEvents older than retention window |
+| `analytics:rotate-salt` | Daily 00:00 CAT | Generate new daily salt for visitor hashing |
+
+#### Config file: `config/analytics.php`
+
+```php
+return [
+    'enabled' => env('ANALYTICS_ENABLED', true),
+    'retention_days' => env('ANALYTICS_RETENTION_DAYS', 90),
+    'session_timeout_minutes' => 30,
+    'throttle_per_minute' => 60,
+    'exclude_paths' => ['/sitemap.xml', '/robots.txt', '/site.webmanifest'],
+    'bot_detection' => true, // skip known bot user-agents
+];
+```
+
+#### Constraints this feature must keep
+
+| Constraint | Why |
+|---|---|
+| Queries must run on SQLite | Test suite refreshes SQLite |
+| No cache writes for analytics data | Model serialization issue across Laragon PHP runtimes |
+| `admin.css` is unlayered | New dashboard styles must not declare `display` outside media queries |
+| Alpine bindings on plain elements | `:expr` on Blade component tags compiles as PHP |
+| All numbers are real counts | Matching the dashboard honesty principle — no projected/estimated figures presented as real |
+| Docblocks required on all classes/methods | Per CONVENTIONS.md |
+| `declare(strict_types=1)` on all PHP files | Project standard |
+
+---
+
+## Implementation sequencing
+
+Both features are independent and can be built in parallel or sequentially. Recommended order
+based on dependency weight:
+
+| Phase | Feature | Effort estimate | Dependencies |
+|---|---|---|---|
+| 1 | Analytics: schema + beacon + collection | Medium | None — fully additive |
+| 2 | Analytics: rollup command + admin dashboard | Medium | Phase 1 data flowing |
+| 3 | CMS: Page + PageBlock models + routing | Medium | Existing ContentBlocks package |
+| 4 | CMS: admin page builder + revisions | Large | Phase 3 models |
+| 5 | CMS: NavigationMenu + NavigationItem | Small | Phase 3 (optional dependency) |
+| 6 | Analytics: conversion funnel overlay | Small | Phase 2 + existing quote/booking tables |
+
+Each phase should conclude with `php artisan test`, `vendor/bin/pint --parallel`, and
+`npm run build` per AGENTS.md requirements.
 
 
+---
 
+# The analytics desk — the measure and the outcome
 
+The second surface in the `admin-desk` layer. Same tokens, same hairlines, same mono, no new
+palette, no new dependency. It exists because the first build of this page was the one place in
+the admin where the design system stopped: four KPI cards, an axis-less polyline, and two plain
+tables — a dashboard-shaped object rather than a desk.
+
+## Brief
+
+- **Subject:** `/admin/analytics`, one page, no tabs.
+- **Audience:** the same owner and staff as the day desk. They arrive with one of three questions:
+  is anyone finding us, what are they reading, and did any of it turn into work.
+- **Job of the page:** answer those three in that order, at any range from one week to a year, and
+  say plainly when there is nothing to answer with.
+- **Constraint that shaped everything:** the data is *thin*. A glass shop in Gaborone gets tens of
+  visits a day, not thousands. A layout that assumes a firehose of traffic (dense funnels, cohort
+  grids, heat maps) would be mostly empty at these volumes, so the page is built to be honest and
+  legible at 12 visits and at 12,000.
+
+## Concept: three candidates
+
+| | Idea | Anchor | Portable? |
+|---|---|---|---|
+| **A. Readout, plot, outcome** | The page is an instrument: a measured readout, one real plot against a baseline, then the days that produced work | `analytics_daily` already stores views, visitors, sessions, bounces and referrer/device JSON per `(date, path)`; quote requests and bookings are already in `quotes` / `bookings` | 1/5 — it depends on this schema and this shop's definition of "work" |
+| B. The traffic report | A monthly report page: headline, trend, top-ten lists, export | generic | 5/5 |
+| C. The wall | A single large area chart filling the page, everything else in a drawer | generic | 4/5 |
+
+**A wins.** B is what the page already was (and what every template ships). C throws away the
+comparisons that make a number mean anything. A is the only one that names the actual job —
+*measure, then outcome* — and it forces the composition: a readout band, not cards; a plot with a
+baseline and a peak; a table of the specific days that converted.
+
+## Palette roles
+
+No token added. The page reads `--dash-*` from the desk layer and uses them in the same rations:
+
+| Role | Where it is used here |
+|---|---|
+| `ink` | every figure and every path |
+| `muted` | the only carrier of copy: units, deltas' words, the colophon |
+| `line` / `line-strong` | plot baseline, tick rules, table rules |
+| `set` | the bar fill for days with traffic; hover on a distribution row |
+| `cut` (red) | **three claims only** — the peak day's label, the current-range marker, and the focus ring |
+| status green | a delta that is genuinely up; nothing else |
+| status amber | a delta that is down where down is bad (quotes, bookings) |
+
+Red does not decorate the chart. A 30-bar plot in the accent colour would say "30 alerts"; one
+peak label and one marker say "this is the day to look at".
+
+## Type
+
+Unchanged from the desk: Geist 600 for the `h1`, Geist 400/500 for copy and table rows, Geist Mono
+500/600 with `tabular-nums` for every measured value. Two additions to the rhythm:
+
+- The range line under the `h1` is set in mono at 13px, muted — it is a measurement of the page
+  itself (`1–30 November · 30 days · Public pages only`), so it is set like one.
+- Deltas are mono with the sign as the only colour: `+18%` / `−4%` / `no change` / `new`. The words
+  "no change" and "new" are spelled out rather than shown as `0%`, because `0%` on a first week is
+  a lie about the data.
+
+## Grid and composition
+
+Same 12-column field, `max-w-[86rem]`, same left line. Six bands, each one a different layout
+family so nothing reads as a repeated card:
+
+```
+1  masthead    h1 + range line            |  presets 7/30/90 + exact pair + Apply
+2  readout     five figures on hairlines: views, visitors, sessions, bounce, per-visit depth
+3  plot        30 (or 7) bars, baseline, peak label, sparse date ticks, average-per-day footnote
+4  outcome     quote requests | bookings | per 100 views   +  the days that produced one (table)
+5  what they read   ranked rows: path · views · share · visitors · bounce   |  channels / devices
+6  colophon    read at, timezone, sources, "not cached"
+```
+
+The phone recomposition keeps the order and drops the pair to one column; the plot stays full
+width and loses its tick density rather than its baseline.
+
+## Interaction
+
+- **Range is a pair, so it commits once.** Presets set both dates and submit immediately; the
+  custom pair is a `wire:submit` form with one Apply button. Live-binding each input made the
+  second one race the first, which silently produced ranges nobody asked for. `#[Locked]` was
+  removed at the same time — it had made the date inputs inert.
+- **Validation is in the component, not the browser.** `normaliseRange()` clamps to
+  `MAX_DAYS = 366`, swaps an inverted pair, and refuses a future end date. A bad range never
+  reaches the query.
+- **Presets reflect state.** The active preset is `is-on` only when the committed range actually
+  equals it, so typing `7`–`13` does not leave "7 days" lit.
+- **No spinners.** The plot and the readout re-render in place; there is no skeleton flash.
+
+## Semantics and honesty
+
+- **One empty state, not six.** If `hasTraffic()` is false the page renders a single band that says
+  so, and the pair is not rendered at all. The old page drew four zeroed cards and an empty chart,
+  which reads as broken rather than quiet.
+- **Deltas are computed against the previous equal-length range**, and a comparison that cannot be
+  made is stated (`new`, `no change`) instead of being expressed as a percentage.
+- **The plot states its own resolution**: average per day, and the count of days with nothing —
+  and only when that count is above zero.
+- **The outcome band names the days**, not just the total. Three quote requests in a month is a
+  fact; three quote requests on the 4th, 11th and 26th is something you can act on.
+- **The colophon says the data is not cached** and where it comes from, so a stale-looking number
+  is diagnosable without reading code.
+
+## Genericness test
+
+| Question | Answer |
+|---|---|
+| Could this page be dropped into another admin panel unchanged? | No — the outcome band is defined by this shop's conversions, and the plot is sized for tens of visits, not thousands |
+| Is any element a card with a shadow and a rounded corner? | No. Panels are 10px, 1px hairline, no shadow, and the readout is a hairline figure grid, not five cards |
+| Is there a gradient, a glow, or a purple? | No |
+| Does any copy say "Welcome back" or "Here's an overview of your"? | No. The lede was removed from the dashboard for the same reason |
+| Does it show a number it cannot source? | No. No projections, no "estimated reach", no fake sparkline |
+
+## QA log
+
+**Found and fixed on this pass**
+
+| Issue | Fix |
+|---|---|
+| Four KPI cards with `text-3xl text-gray-900` — a second type system inside the desk | Replaced by the `hb-figures--readout` hairline grid; the page's own `h1` is now the desk `hb-h1` |
+| Polyline with no axis, no baseline, no scale | Bar plot with baseline, peak label, sparse date ticks, average-per-day note |
+| Range control that looked interactive and was not (`#[Locked]` on the dates) | Removed; presets + committed pair + Apply |
+| A 1600px `space-y-8` wrapper, unlike every other admin page | `max-w-[86rem]`, desk rhythm |
+| Six panels all saying "no data yet" | One honest empty band, and the pair omitted |
+| Bounce rate stated as a bare percentage with no denominator | `:bounces of :sessions sessions` under the figure |
+| "Top pages" table with views only | Ranked rows with share, visitors and bounce — the three things you would ask next |
+| Dashboard: greeting lede pushing measured content down | Removed |
+| Dashboard: rail drew a scale, two dashed tracks and five legend keys on an empty day | Empty day collapses to one sentence; legend filtered to states actually present |
+| Dashboard: a closed day rendered a 90-minute job as a 28px sliver | `.hb-rail--list` row layout for unbounded days |
+| Dashboard: closed-day hatch painted over the day's only number | Hatch only when `is_closed && value === 0` |
+| Dashboard: queue squeezed into a 7/5 pair leaving half a screen white | Full-width band, two columns at ≥74rem |
+| Dashboard: "Seven days ahead" contained last week's numbers | Retitled `This week`, split into `Next seven days` and `Last seven days` |
+| Dashboard: green "nothing owed" boxes for absent mix/team/milestone data | `.hb-clear` (a real all-clear) vs `.hb-empty` (absence) |
+| Dashboard: single-row distributions still drew a 100% bar | `hb-dist--single` hides the bar |
+| Copy: "held", "Accounts", "Seven days ahead" | "of the day", "New accounts", "This week" |
+
+**Verified**
+
+- Light and dark, 1440px and 390px, authenticated against `https://highblossom.test`.
+- Empty range, 7-day range, and a seeded 306-row dataset.
+- `AnalyticsTest` (7) + `DayDeskTmpTest` (4) — 11 passing.
+- `vendor/bin/pint` clean on `AnalyticsDashboard.php`, `admin-analytics.php`, `admin-dashboard.php`.
+- `npm run build` succeeds.
+
+**Known and not fixed**
+
+- `DashboardTest::test_authenticated_users_can_visit_the_dashboard` returns 403 because
+  `routes/admin.php` gates `/dashboard` behind `can:access admin panel`. That gate predates this
+  work and changing it is an authorisation decision, not a design one.
+- The analytics page has no export. Deliberate: at these volumes an export is a CSV of the table
+  that is already on screen.

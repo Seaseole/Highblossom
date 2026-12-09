@@ -69,7 +69,7 @@
                             </div>
                         </template>
                         <template x-if="imagePreview">
-                            <img :src="imagePreview" class="max-h-[140px] rounded-full object-cover" />
+                            <img :src="imagePreview" alt="Staff photo preview" width="140" height="140" class="max-h-[140px] rounded-full object-cover" />
                         </template>
                         <input
                             type="file"

@@ -62,7 +62,7 @@ class PollController extends Controller
         $ipAddress = $request->ip();
         $userId = auth()->id();
 
-        if (! $poll->is_active) {
+        if (! $poll->isActive()) {
             return response()->json(['error' => 'This poll is no longer accepting votes.'], 403);
         }
 

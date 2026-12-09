@@ -31,6 +31,7 @@ final class Locale
      * The direction the active locale reads in.
      *
      * @param string|null $locale A locale code to test; defaults to the active application locale
+     *
      * @return string 'rtl' or 'ltr'
      */
     public static function direction(?string $locale = null): string

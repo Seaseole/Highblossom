@@ -1,6 +1,8 @@
 <nav
     id="public-main-nav"
-    class="sticky top-0 z-40 flex w-full flex-col border-b border-site-line bg-site-glass backdrop-blur-xl"
+    x-data="{ scrolled: window.scrollY > 40 }"
+    @scroll.window="scrolled = window.scrollY > 40"
+    class="pointer-events-none fixed inset-x-0 top-0 z-40 flex w-full flex-col"
 >
     @php
         $isAnnounceActive = $announcementActive ?? $settings->get('announcement_active', false);
@@ -165,65 +167,81 @@
         </div>
     @endif
 
-    <div class="mx-auto flex w-full max-w-[1400px] items-center justify-between px-6 py-4 lg:px-8">
-        {{-- Logo --}}
-        <a href="{{ route('home') }}" wire:navigate.hover class="transition-opacity hover:opacity-80">
-            <x-logo-trust-badge
-                :business-name="$logoText"
-                :icon-src="$businessLogo ? media_url($businessLogo) : null"
-                font-size="text-lg lg:text-xl font-bold font-headline"
-                :badge-size="10"
-                gap="gap-1.5"
-                :badge-top="-2"
-                :badge-right="-16"
-            />
-        </a>
-
-        {{-- Desktop Navigation --}}
-        <div class="hidden items-center gap-8 md:flex">
+    <div class="px-4 pt-3 sm:px-6 lg:px-8">
+        <div
+            :class="scrolled
+                ? 'border-site-line-strong bg-site-glass/95 shadow-[0_12px_40px_rgba(0,0,0,0.18)] dark:border-white/20 dark:bg-neutral-950/85 dark:shadow-[0_12px_40px_rgba(0,0,0,0.45)]'
+                : 'border-site-line bg-site-glass/75 shadow-lg dark:border-white/15 dark:bg-black/40 dark:shadow-2xl'"
+            class="pointer-events-auto mx-auto flex w-full max-w-6xl items-center justify-between gap-4 rounded-full border px-4 py-2.5 backdrop-blur-xl transition-all duration-300 sm:px-6"
+        >
+            {{-- Logo --}}
             <a
                 href="{{ route('home') }}"
                 wire:navigate.hover
-                class="nav-link {{ request()->routeIs('home') ? 'active' : '' }} font-headline font-semibold text-sm tracking-tight"
+                class="shrink-0 text-site-text transition-opacity hover:opacity-80 dark:text-white"
             >
-                Home
+                <x-logo-trust-badge
+                    :business-name="$logoText"
+                    :icon-src="$businessLogo ? media_url($businessLogo) : null"
+                    font-size="text-base sm:text-lg font-bold font-headline"
+                    :badge-size="10"
+                    gap="gap-1.5"
+                    :badge-top="-2"
+                    :badge-right="-16"
+                />
             </a>
-            <a
-                href="{{ route('about-us') }}"
-                wire:navigate.hover
-                class="nav-link {{ request()->routeIs('about-us') ? 'active' : '' }} font-headline font-semibold text-sm tracking-tight"
-            >
-                About Us
-            </a>
-            <a
-                href="{{ route('services') }}"
-                wire:navigate.hover
-                class="nav-link {{ request()->routeIs('services') ? 'active' : '' }} font-headline font-semibold text-sm tracking-tight"
-            >
-                Services
-            </a>
-            <a
-                href="{{ route('gallery') }}"
-                wire:navigate.hover
-                class="nav-link {{ request()->routeIs('gallery') ? 'active' : '' }} font-headline font-semibold text-sm tracking-tight"
-            >
-                Gallery
-            </a>
-            <a
-                href="{{ route('blog') }}"
-                wire:navigate.hover
-                class="nav-link {{ request()->routeIs('blog') ? 'active' : '' }} font-headline font-semibold text-sm tracking-tight"
-            >
-                Blog
-            </a>
-            {{-- One primary action in the navigation. Booking lives inside the
-                 quote flow, so it never competes with Get a Quote here. --}}
-            <a href="{{ route('quote') }}" wire:navigate.hover class="btn-premium min-h-[44px] px-5 py-2.5 text-sm"> {{ __('site.get_quote') }} </a>
-        </div>
 
-        {{-- Right Side Actions --}}
-        <div class="flex items-center gap-4">
-            <x-site.theme-toggle />
+            {{-- Desktop Navigation --}}
+            <div class="hidden items-center gap-7 md:flex">
+                <a
+                    href="{{ route('home') }}"
+                    wire:navigate.hover
+                    class="nav-link {{ request()->routeIs('home') ? 'active font-bold text-site-text dark:text-white' : 'text-site-muted hover:text-site-text dark:text-white/85 dark:hover:text-white' }} font-headline text-sm font-semibold tracking-tight transition-colors"
+                >
+                    Home
+                </a>
+                <a
+                    href="{{ route('about-us') }}"
+                    wire:navigate.hover
+                    class="nav-link {{ request()->routeIs('about-us') ? 'active font-bold text-site-text dark:text-white' : 'text-site-muted hover:text-site-text dark:text-white/85 dark:hover:text-white' }} font-headline text-sm font-semibold tracking-tight transition-colors"
+                >
+                    About Us
+                </a>
+                <a
+                    href="{{ route('services') }}"
+                    wire:navigate.hover
+                    class="nav-link {{ request()->routeIs('services') ? 'active font-bold text-site-text dark:text-white' : 'text-site-muted hover:text-site-text dark:text-white/85 dark:hover:text-white' }} font-headline text-sm font-semibold tracking-tight transition-colors"
+                >
+                    Services
+                </a>
+                <a
+                    href="{{ route('gallery') }}"
+                    wire:navigate.hover
+                    class="nav-link {{ request()->routeIs('gallery') ? 'active font-bold text-site-text dark:text-white' : 'text-site-muted hover:text-site-text dark:text-white/85 dark:hover:text-white' }} font-headline text-sm font-semibold tracking-tight transition-colors"
+                >
+                    Gallery
+                </a>
+                <a
+                    href="{{ route('blog') }}"
+                    wire:navigate.hover
+                    class="nav-link {{ request()->routeIs('blog') ? 'active font-bold text-site-text dark:text-white' : 'text-site-muted hover:text-site-text dark:text-white/85 dark:hover:text-white' }} font-headline text-sm font-semibold tracking-tight transition-colors"
+                >
+                    Blog
+                </a>
+            </div>
+
+            {{-- Right Side Actions --}}
+            <div class="flex items-center gap-3">
+                {{-- One primary action in the navigation. Booking lives inside the
+                     quote flow, so it never competes with Get a Quote here. --}}
+                <a
+                    href="{{ route('quote') }}"
+                    wire:navigate.hover
+                    class="hidden min-h-[40px] items-center justify-center rounded-full bg-neutral-950 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-white/90 md:inline-flex"
+                >
+                    {{ __('site.get_quote') }}
+                </a>
+                <x-site.theme-toggle />
 
             @if (request()->routeIs('blog', 'blog.show'))
                 {{-- Blog palette trigger, below lg only: on desktop the shortcut and
@@ -336,7 +354,7 @@
             {{-- Mobile Menu Button --}}
             <button
                 id="mobile-menu-btn"
-                class="p-2 text-site-text transition-colors hover:text-site-link md:hidden"
+                class="p-2 text-site-text transition-colors hover:text-site-link dark:text-white dark:hover:text-white/80 md:hidden"
                 aria-label="Toggle menu"
                 aria-expanded="false"
                 aria-controls="mobile-menu"
@@ -346,6 +364,7 @@
                 </svg>
             </button>
         </div>
+    </div>
     </div>
 </nav>
 

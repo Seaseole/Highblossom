@@ -1,71 +1,32 @@
 @php
-    $statuses = ['active' => __('admin-sessions.status_active'), 'ended' => __('admin-sessions.status_ended')];
     $showOwner = $account === null;
 @endphp
 
 <!-- Filters -->
-<form method="GET" action="{{ $showOwner ? route('admin.sessions.index') : route('admin.sessions.user', $account) }}" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-    @if ($showOwner)
-        <div class="space-y-1 lg:col-span-2">
-            <label for="search" class="text-xs font-medium text-gray-500 uppercase dark:text-gray-400">{{ __('admin-sessions.user') }}</label>
-            <input
-                type="text"
-                id="search"
-                name="search"
-                value="{{ request('search') }}"
-                placeholder="{{ __('admin-sessions.search_placeholder') }}"
-                class="w-full rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm outline-none transition-all focus:ring-2 focus:ring-gray-900 dark:border-white/10 dark:bg-[#0A0A0F] dark:focus:ring-white"
-            />
+<x-ui.filter-bar
+    :action="$showOwner ? route('admin.sessions.index') : route('admin.sessions.user', $account)"
+    :filters="$filterDefinitions"
+    :show-search="$showOwner"
+    search-placeholder="{{ __('admin-sessions.search_placeholder') }}"
+    noun="sessions"
+    :result-count="$resultCount"
+    :total-count="$totalCount"
+    :extra-control-names="['from', 'to']"
+>
+    <x-slot:extraControls>
+        <div class="flex flex-wrap items-end gap-3">
+            <div class="space-y-1">
+                <label for="from" class="text-xs font-medium text-gray-500 uppercase dark:text-gray-400">{{ __('admin-sessions.from_label') }}</label>
+                <input type="date" id="from" name="from" value="{{ request('from') }}" @change="submit()" class="w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm outline-none transition-all focus:ring-2 focus:ring-gray-900 dark:border-white/10 dark:bg-[#0A0A0F] dark:focus:ring-white" />
+            </div>
+
+            <div class="space-y-1">
+                <label for="to" class="text-xs font-medium text-gray-500 uppercase dark:text-gray-400">{{ __('admin-sessions.to_label') }}</label>
+                <input type="date" id="to" name="to" value="{{ request('to') }}" @change="submit()" class="w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm outline-none transition-all focus:ring-2 focus:ring-gray-900 dark:border-white/10 dark:bg-[#0A0A0F] dark:focus:ring-white" />
+            </div>
         </div>
-    @endif
-
-    <div class="space-y-1">
-        <label for="status" class="text-xs font-medium text-gray-500 uppercase dark:text-gray-400">{{ __('admin-sessions.status') }}</label>
-        <select id="status" name="status" class="w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm outline-none transition-all focus:ring-2 focus:ring-gray-900 dark:border-white/10 dark:bg-[#0A0A0F] dark:focus:ring-white">
-            <option value="">{{ __('admin-sessions.all_statuses') }}</option>
-            @foreach ($statuses as $value => $label)
-                <option value="{{ $value }}" @selected(request('status') === $value)>{{ $label }}</option>
-            @endforeach
-        </select>
-    </div>
-
-    <div class="space-y-1">
-        <label for="device" class="text-xs font-medium text-gray-500 uppercase dark:text-gray-400">{{ __('admin-sessions.device') }}</label>
-        <select id="device" name="device" class="w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm outline-none transition-all focus:ring-2 focus:ring-gray-900 dark:border-white/10 dark:bg-[#0A0A0F] dark:focus:ring-white">
-            <option value="">{{ __('admin-sessions.all_devices') }}</option>
-            @foreach ($deviceTypes as $type)
-                <option value="{{ $type->value }}" @selected(request('device') === $type->value)>{{ $type->label() }}</option>
-            @endforeach
-        </select>
-    </div>
-
-    <div class="space-y-1">
-        <label for="from" class="text-xs font-medium text-gray-500 uppercase dark:text-gray-400">{{ __('admin-sessions.from_label') }}</label>
-        <input type="date" id="from" name="from" value="{{ request('from') }}" class="w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm outline-none transition-all focus:ring-2 focus:ring-gray-900 dark:border-white/10 dark:bg-[#0A0A0F] dark:focus:ring-white" />
-    </div>
-
-    <div class="space-y-1">
-        <label for="to" class="text-xs font-medium text-gray-500 uppercase dark:text-gray-400">{{ __('admin-sessions.to_label') }}</label>
-        <input type="date" id="to" name="to" value="{{ request('to') }}" class="w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm outline-none transition-all focus:ring-2 focus:ring-gray-900 dark:border-white/10 dark:bg-[#0A0A0F] dark:focus:ring-white" />
-    </div>
-
-    <div class="flex items-end gap-3">
-        <button
-            type="submit"
-            class="w-full rounded-full bg-gray-900 px-5 py-2 text-sm font-medium text-white transition-all hover:bg-gray-800 active:scale-[0.98] dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100"
-        >
-            {{ __('admin-sessions.filter') }}
-        </button>
-        @if ($filters !== [])
-            <a
-                href="{{ $showOwner ? route('admin.sessions.index') : route('admin.sessions.user', $account) }}"
-                class="text-sm font-medium text-gray-500 transition-opacity hover:opacity-75 dark:text-gray-400"
-            >
-                {{ __('admin-sessions.reset') }}
-            </a>
-        @endif
-    </div>
-</form>
+    </x-slot:extraControls>
+</x-ui.filter-bar>
 
 @error('session')
     <p class="rounded-xl bg-red-50 px-4 py-2 text-sm text-red-700 dark:bg-red-500/10 dark:text-red-300">{{ $message }}</p>

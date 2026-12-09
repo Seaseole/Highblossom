@@ -22,6 +22,20 @@ final class SessionFilterRequest extends FormRequest
     }
 
     /**
+     * Normalize legacy scalar selections before applying array validation.
+     */
+    public function prepareForValidation(): void
+    {
+        foreach (['status', 'device'] as $key) {
+            $value = $this->input($key);
+
+            if (is_string($value)) {
+                $this->merge([$key => [$value]]);
+            }
+        }
+    }
+
+    /**
      * Get the validation rules that apply to the request.
      *
      * @return array<string, mixed>
@@ -30,8 +44,10 @@ final class SessionFilterRequest extends FormRequest
     {
         return [
             'search' => ['nullable', 'string', 'max:100'],
-            'status' => ['nullable', Rule::in(['active', 'ended'])],
-            'device' => ['nullable', Rule::in(array_column(DeviceType::cases(), 'value'))],
+            'status' => ['nullable', 'array'],
+            'status.*' => ['required', 'string', Rule::in(['active', 'ended'])],
+            'device' => ['nullable', 'array'],
+            'device.*' => ['required', 'string', Rule::in(array_column(DeviceType::cases(), 'value'))],
             'from' => ['nullable', 'date'],
             'to' => ['nullable', 'date'],
         ];

@@ -20,13 +20,15 @@ final class GalleryCategoryController
     ) {}
 
     /**
-     * Display a paginated list of gallery categories.
+     * Display the gallery-category table.
+     *
+     * The filtering, searching and paging all happen inside the
+     * `admin.record-table` component, so the controller only has to hand it the
+     * page.
      */
     public function index(): View
     {
-        $categories = GalleryCategory::query()->ordered()->paginate(15);
-
-        return view('admin.gallery-categories.index', compact('categories'));
+        return view('admin.gallery-categories.index');
     }
 
     /**

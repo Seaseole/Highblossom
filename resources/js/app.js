@@ -6,6 +6,8 @@ import './echo';
 
 import './passkey-signin';
 import './submit-pending';
+import './ui-suggestions';
+import './ui-pii';
 import './password-rules';
 
 import { Passkeys } from '@laravel/passkeys';

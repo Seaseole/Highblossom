@@ -1,0 +1,249 @@
+- generic [active] [ref=f6e1]:
+  - link "Skip to content" [ref=f6e2] [cursor=pointer]:
+    - /url: "#admin-content"
+  - generic [ref=f6e3]:
+    - generic [ref=f6e6]:
+      - region "Company" [ref=f6e7]:
+        - link "Highblossom Pty Ltd, go to homepage" [ref=f6e8] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f6e12]: Highblossom Pty Ltd
+      - navigation "Admin navigation" [ref=f6e13]:
+        - button "Overview section" [ref=f6e15]:
+          - generic [ref=f6e18]: Overview
+        - generic [ref=f6e21]:
+          - button "Bookings section" [expanded] [ref=f6e22]:
+            - generic [ref=f6e25]: Bookings
+          - generic [ref=f6e29]:
+            - link "Bookings" [ref=f6e30] [cursor=pointer]:
+              - /url: /admin/bookings
+            - link "Booking Closures" [ref=f6e32] [cursor=pointer]:
+              - /url: /admin/bookings/closures
+            - link "Appointments" [ref=f6e34] [cursor=pointer]:
+              - /url: /admin/inspections
+            - link "Absences" [ref=f6e36] [cursor=pointer]:
+              - /url: /admin/absences
+            - link "Quotes" [ref=f6e38] [cursor=pointer]:
+              - /url: /admin/quotes
+        - button "Content section" [ref=f6e41]:
+          - generic [ref=f6e44]: Content
+        - button "Blog section" [ref=f6e48]:
+          - generic [ref=f6e51]: Blog
+        - button "Team & Access section" [ref=f6e55]:
+          - generic [ref=f6e58]: Team & Access
+        - button "Media section" [ref=f6e62]:
+          - generic [ref=f6e65]: Media
+        - button "System section" [ref=f6e69]:
+          - generic [ref=f6e73]: System
+    - generic [ref=f6e76]:
+      - banner [ref=f6e77]:
+        - generic [ref=f6e78]:
+          - button "Collapse navigation" [expanded] [ref=f6e79] [cursor=pointer]
+          - paragraph [ref=f6e83]:
+            - generic [ref=f6e84]: Current page
+            - generic [ref=f6e85]: Highblossom Pty Ltd
+            - generic [ref=f6e88]:
+              - generic [ref=f6e89]: Bookings
+              - generic [aria-hidden] [ref=f6e90]: /
+            - generic [ref=f6e91]: Bookings
+        - generic [ref=f6e93]:
+          - button "Search Ctrl K" [ref=f6e95] [cursor=pointer]:
+            - generic [ref=f6e98]: Search
+            - generic [ref=f6e99]:
+              - generic [ref=f6e100]: Ctrl
+              - text: K
+          - button "Create something new" [ref=f6e102] [cursor=pointer]
+          - button "Waiting queues, 16 waiting" [ref=f6e106] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f6e109]: "16"
+            - generic [ref=f6e110]: 16 waiting
+          - button "Enter full screen" [ref=f6e111] [cursor=pointer]
+          - 'button "Theme: System" [ref=f6e115] [cursor=pointer]'
+          - link "View the public site in a new tab" [ref=f6e118] [cursor=pointer]:
+            - /url: /
+          - button "FQ 2FA Inactive Filter QA , account menu" [ref=f6e122]:
+            - generic [ref=f6e123]:
+              - generic [ref=f6e124]: FQ
+              - generic "2FA Inactive" [ref=f6e126]
+            - generic [ref=f6e128]:
+              - text: Filter QA
+              - generic [ref=f6e129]: ", account menu"
+      - main [ref=f6e133]:
+        - generic [ref=f6e135]:
+          - generic [ref=f6e137]:
+            - heading "Bookings" [level=1] [ref=f6e138]
+            - paragraph [ref=f6e139]: Manage and track customer bookings.
+          - generic [ref=f6e140]:
+            - search [ref=f6e141]:
+              - searchbox "Search client name or email..." [ref=f6e143]
+              - group "Filters" [ref=f6e144]:
+                - button "Status" [ref=f6e146] [cursor=pointer]
+                - button "Filter" [ref=f6e151] [cursor=pointer]
+              - status [ref=f6e156]: 7 bookings
+            - table [ref=f6e158]:
+              - rowgroup [ref=f6e159]:
+                - row [ref=f6e160]:
+                  - columnheader "Client" [ref=f6e161]:
+                    - button "Client" [ref=f6e162]
+                  - columnheader "Scheduled" [ref=f6e164]:
+                    - button "Scheduled" [ref=f6e165]
+                  - columnheader "Contact" [ref=f6e167]
+                  - columnheader "Vehicle" [ref=f6e168]
+                  - columnheader "Price" [ref=f6e169]:
+                    - button "Price" [ref=f6e170]
+                  - columnheader "Status" [ref=f6e172]:
+                    - button "Status" [ref=f6e173]
+                  - columnheader "Actions" [ref=f6e175]
+              - rowgroup [ref=f6e176]:
+                - row [ref=f6e177]:
+                  - cell "Eugene “Genny” Seaseole HB-000048" [ref=f6e178]:
+                    - generic [ref=f6e179]: Eugene “Genny” Seaseole
+                    - generic [ref=f6e180]: HB-000048
+                  - cell "Nov 14, 2026 9:00 AM" [ref=f6e181]
+                  - cell "26775482258 eugeneseasole@gmail.com WhatsApp" [ref=f6e182]:
+                    - generic [ref=f6e183]:
+                      - button "26775482258" [ref=f6e184] [cursor=pointer]:
+                        - generic [aria-hidden] [ref=f6e185]: Phone
+                      - button "eugeneseasole@gmail.com" [ref=f6e189] [cursor=pointer]:
+                        - generic [aria-hidden] [ref=f6e190]: Email
+                    - generic [ref=f6e194]: WhatsApp
+                  - cell "Windscreen 1998 Nissa Sentra Chip or stone strike" [ref=f6e195]:
+                    - generic [ref=f6e196]: Windscreen
+                    - generic [ref=f6e197]: 1998 Nissa Sentra
+                    - generic [ref=f6e198]: Chip or stone strike
+                  - cell "0.00" [ref=f6e199]
+                  - cell "Pending" [ref=f6e200]
+                  - cell [ref=f6e201]:
+                    - generic [ref=f6e202]:
+                      - link "View" [ref=f6e203] [cursor=pointer]:
+                        - /url: http://127.0.0.1:8124/admin/bookings/48
+                      - button "Delete" [ref=f6e208]
+                - row [ref=f6e212]:
+                  - cell "Eugene Seaseole HB-000047 Has Appointment" [ref=f6e213]:
+                    - generic [ref=f6e214]: Eugene Seaseole
+                    - generic [ref=f6e215]: HB-000047
+                    - generic [ref=f6e216]: Has Appointment
+                  - cell "Nov 26, 2026 8:00 AM" [ref=f6e217]
+                  - cell "26775482259 eugeneseasole@gmail.com WhatsApp" [ref=f6e218]:
+                    - generic [ref=f6e219]:
+                      - button "26775482259" [ref=f6e220] [cursor=pointer]:
+                        - generic [aria-hidden] [ref=f6e221]: Phone
+                      - button "eugeneseasole@gmail.com" [ref=f6e225] [cursor=pointer]:
+                        - generic [aria-hidden] [ref=f6e226]: Email
+                    - generic [ref=f6e230]: WhatsApp
+                  - cell "Windscreen 2019 Toyota Hilux D4D Chip or stone strike" [ref=f6e231]:
+                    - generic [ref=f6e232]: Windscreen
+                    - generic [ref=f6e233]: 2019 Toyota Hilux D4D
+                    - generic [ref=f6e234]: Chip or stone strike
+                  - cell "0.00" [ref=f6e235]
+                  - cell "Completed" [ref=f6e236]
+                  - cell [ref=f6e237]:
+                    - generic [ref=f6e238]:
+                      - link "View" [ref=f6e239] [cursor=pointer]:
+                        - /url: http://127.0.0.1:8124/admin/bookings/47
+                      - button "Delete" [ref=f6e244]
+                - row [ref=f6e248]:
+                  - cell "Eugene Seaseole HB-000005" [ref=f6e249]:
+                    - generic [ref=f6e250]: Eugene Seaseole
+                    - generic [ref=f6e251]: HB-000005
+                  - cell "Jul 13, 2026 2:00 PM" [ref=f6e252]
+                  - cell [ref=f6e253]:
+                    - generic [ref=f6e254]:
+                      - button "26775482258" [ref=f6e255] [cursor=pointer]:
+                        - generic [aria-hidden] [ref=f6e256]: Phone
+                      - button "eugeneseasole@gmail.com" [ref=f6e260] [cursor=pointer]:
+                        - generic [aria-hidden] [ref=f6e261]: Email
+                  - cell "— Toyota Hilux 2026 GD6, B 123 ABC" [ref=f6e265]:
+                    - generic [ref=f6e266]: —
+                    - generic [ref=f6e267]: Toyota Hilux 2026 GD6, B 123 ABC
+                  - cell "0.00" [ref=f6e268]
+                  - cell "Pending" [ref=f6e269]
+                  - cell [ref=f6e270]:
+                    - generic [ref=f6e271]:
+                      - link "View" [ref=f6e272] [cursor=pointer]:
+                        - /url: http://127.0.0.1:8124/admin/bookings/5
+                      - button "Delete" [ref=f6e277]
+                - row [ref=f6e281]:
+                  - cell "Eugene Seaseole HB-000004" [ref=f6e282]:
+                    - generic [ref=f6e283]: Eugene Seaseole
+                    - generic [ref=f6e284]: HB-000004
+                  - cell "Jul 13, 2026 10:00 AM" [ref=f6e285]
+                  - cell [ref=f6e286]:
+                    - generic [ref=f6e287]:
+                      - button "26775482258" [ref=f6e288] [cursor=pointer]:
+                        - generic [aria-hidden] [ref=f6e289]: Phone
+                      - button "eugeneseasole@gmail.com" [ref=f6e293] [cursor=pointer]:
+                        - generic [aria-hidden] [ref=f6e294]: Email
+                  - cell "— Toyota Hilux 2026 GD6, B 123 ABC" [ref=f6e298]:
+                    - generic [ref=f6e299]: —
+                    - generic [ref=f6e300]: Toyota Hilux 2026 GD6, B 123 ABC
+                  - cell "0.00" [ref=f6e301]
+                  - cell "Pending" [ref=f6e302]
+                  - cell [ref=f6e303]:
+                    - generic [ref=f6e304]:
+                      - link "View" [ref=f6e305] [cursor=pointer]:
+                        - /url: http://127.0.0.1:8124/admin/bookings/4
+                      - button "Delete" [ref=f6e310]
+                - row [ref=f6e314]:
+                  - cell "Eugene Seaseole HB-000003 Has Appointment" [ref=f6e315]:
+                    - generic [ref=f6e316]: Eugene Seaseole
+                    - generic [ref=f6e317]: HB-000003
+                    - generic [ref=f6e318]: Has Appointment
+                  - cell "Jul 13, 2026 1:00 PM" [ref=f6e319]
+                  - cell [ref=f6e320]:
+                    - generic [ref=f6e321]:
+                      - button "26775482258" [ref=f6e322] [cursor=pointer]:
+                        - generic [aria-hidden] [ref=f6e323]: Phone
+                      - button "eugeneseasole@gmail.com" [ref=f6e327] [cursor=pointer]:
+                        - generic [aria-hidden] [ref=f6e328]: Email
+                  - cell "— Toyota Hilux 2026 GD6, B 123 ABC" [ref=f6e332]:
+                    - generic [ref=f6e333]: —
+                    - generic [ref=f6e334]: Toyota Hilux 2026 GD6, B 123 ABC
+                  - cell "0.00" [ref=f6e335]
+                  - cell "Completed" [ref=f6e336]
+                  - cell [ref=f6e337]:
+                    - generic [ref=f6e338]:
+                      - link "View" [ref=f6e339] [cursor=pointer]:
+                        - /url: http://127.0.0.1:8124/admin/bookings/3
+                      - button "Delete" [ref=f6e344]
+                - row [ref=f6e348]:
+                  - cell "Eugene Seaseole HB-000002 Has Appointment" [ref=f6e349]:
+                    - generic [ref=f6e350]: Eugene Seaseole
+                    - generic [ref=f6e351]: HB-000002
+                    - generic [ref=f6e352]: Has Appointment
+                  - cell "Jul 13, 2026 9:00 AM" [ref=f6e353]
+                  - cell [ref=f6e354]:
+                    - generic [ref=f6e355]:
+                      - button "26775482259" [ref=f6e356] [cursor=pointer]:
+                        - generic [aria-hidden] [ref=f6e357]: Phone
+                      - button "eugeneseasole@gmail.com" [ref=f6e361] [cursor=pointer]:
+                        - generic [aria-hidden] [ref=f6e362]: Email
+                  - cell "— Nissan Sentra 1993, B123ABC" [ref=f6e366]:
+                    - generic [ref=f6e367]: —
+                    - generic [ref=f6e368]: Nissan Sentra 1993, B123ABC
+                  - cell "0.00" [ref=f6e369]
+                  - cell "Completed" [ref=f6e370]
+                  - cell [ref=f6e371]:
+                    - generic [ref=f6e372]:
+                      - link "View" [ref=f6e373] [cursor=pointer]:
+                        - /url: http://127.0.0.1:8124/admin/bookings/2
+                      - button "Delete" [ref=f6e378]
+                - row [ref=f6e382]:
+                  - cell "Eugene Seaseole HB-000001" [ref=f6e383]:
+                    - generic [ref=f6e384]: Eugene Seaseole
+                    - generic [ref=f6e385]: HB-000001
+                  - cell "Jul 13, 2026 8:00 AM" [ref=f6e386]
+                  - cell [ref=f6e387]:
+                    - generic [ref=f6e388]:
+                      - button "26775482258" [ref=f6e389] [cursor=pointer]:
+                        - generic [aria-hidden] [ref=f6e390]: Phone
+                      - button "eugeneseasole@gmail.com" [ref=f6e394] [cursor=pointer]:
+                        - generic [aria-hidden] [ref=f6e395]: Email
+                  - cell "— Toyota Hilux 2026 GD6, B123 ABC" [ref=f6e399]:
+                    - generic [ref=f6e400]: —
+                    - generic [ref=f6e401]: Toyota Hilux 2026 GD6, B123 ABC
+                  - cell "0.00" [ref=f6e402]
+                  - cell "Pending" [ref=f6e403]
+                  - cell [ref=f6e404]:
+                    - generic [ref=f6e405]:
+                      - link "View" [ref=f6e406] [cursor=pointer]:
+                        - /url: http://127.0.0.1:8124/admin/bookings/1
+                      - button "Delete" [ref=f6e411]

@@ -1,0 +1,322 @@
+- generic [active] [ref=f2e1]:
+  - link "Skip to content" [ref=f2e2] [cursor=pointer]:
+    - /url: "#admin-content"
+  - generic [ref=f2e3]:
+    - generic [ref=f2e6]:
+      - region "Company" [ref=f2e7]:
+        - link "Highblossom Pty Ltd, go to homepage" [ref=f2e8] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f2e12]: Highblossom Pty Ltd
+      - navigation "Admin navigation" [ref=f2e13]:
+        - generic [ref=f2e14]:
+          - button "Overview section" [expanded] [ref=f2e15]:
+            - generic [ref=f2e19]: Overview
+          - generic [ref=f2e23]:
+            - link "Dashboard" [ref=f2e24] [cursor=pointer]:
+              - /url: /dashboard
+            - link "Analytics" [ref=f2e26] [cursor=pointer]:
+              - /url: /admin/analytics
+        - button "Bookings section" [ref=f2e29]:
+          - generic [ref=f2e32]: Bookings
+        - button "Content section" [ref=f2e36]:
+          - generic [ref=f2e39]: Content
+        - button "Blog section" [ref=f2e43]:
+          - generic [ref=f2e46]: Blog
+        - button "Team & Access section" [ref=f2e50]:
+          - generic [ref=f2e53]: Team & Access
+        - button "Media section" [ref=f2e57]:
+          - generic [ref=f2e60]: Media
+        - button "System section" [ref=f2e64]:
+          - generic [ref=f2e68]: System
+    - generic [ref=f2e71]:
+      - banner [ref=f2e72]:
+        - generic [ref=f2e73]:
+          - button "Collapse navigation" [expanded] [ref=f2e74] [cursor=pointer]
+          - paragraph [ref=f2e78]:
+            - generic [ref=f2e79]: Current page
+            - generic [ref=f2e80]: Highblossom Pty Ltd
+            - generic [ref=f2e83]:
+              - generic [ref=f2e84]: Overview
+              - generic [aria-hidden] [ref=f2e85]: /
+            - generic [ref=f2e86]: Dashboard
+        - generic [ref=f2e88]:
+          - button "Search Ctrl K" [ref=f2e90] [cursor=pointer]:
+            - generic [ref=f2e93]: Search
+            - generic [ref=f2e94]:
+              - generic [ref=f2e95]: Ctrl
+              - text: K
+          - button "Create something new" [ref=f2e97] [cursor=pointer]
+          - button "Waiting queues, 16 waiting" [ref=f2e101] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f2e104]: "16"
+            - generic [ref=f2e105]: 16 waiting
+          - button "Enter full screen" [ref=f2e106] [cursor=pointer]
+          - 'button "Theme: System" [ref=f2e110] [cursor=pointer]'
+          - link "View the public site in a new tab" [ref=f2e113] [cursor=pointer]:
+            - /url: /
+          - button "FQ 2FA Inactive Filter QA , account menu" [ref=f2e117]:
+            - generic [ref=f2e118]:
+              - generic [ref=f2e119]: FQ
+              - generic "2FA Inactive" [ref=f2e121]
+            - generic [ref=f2e123]:
+              - text: Filter QA
+              - generic [ref=f2e124]: ", account menu"
+      - main [ref=f2e128]:
+        - generic [ref=f2e130]:
+          - generic [ref=f2e131]:
+            - generic [ref=f2e132]:
+              - heading "Dashboard" [level=1] [ref=f2e133]
+              - paragraph [ref=f2e134]:
+                - time [ref=f2e135]: Monday 7 December 2026
+                - text: · In the day
+            - generic [ref=f2e136]:
+              - generic [ref=f2e137]:
+                - term [ref=f2e138]: Local time
+                - definition [ref=f2e139]:
+                  - time [ref=f2e141]: 09:58:49
+              - generic [ref=f2e142]:
+                - term [ref=f2e143]: Opens
+                - definition [ref=f2e144]: 08:00
+              - generic [ref=f2e145]:
+                - term [ref=f2e146]: Closes
+                - definition [ref=f2e147]: 17:00
+              - generic [ref=f2e148]:
+                - term [ref=f2e149]: Left in the day
+                - definition [ref=f2e150]: 421 m
+          - region "Fittings today" [ref=f2e151]:
+            - heading "Fittings today" [level=2] [ref=f2e154]
+            - paragraph [ref=f2e155]: Nothing is booked against today, so there is no scale to draw. The first job booked for today appears here as a span.
+          - region "Waiting on you" [ref=f2e156]:
+            - generic [ref=f2e157]:
+              - generic [ref=f2e158]:
+                - heading "Waiting on you" [level=2] [ref=f2e159]
+                - paragraph [ref=f2e160]: Oldest first. A reply is what moves a row off this list.
+              - paragraph [ref=f2e161]: "16"
+            - list [ref=f2e162]:
+              - listitem [ref=f2e163]:
+                - link "Quote Eugene Cline Coming to the workshop Waiting 23d 18h" [ref=f2e164] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8123/admin/quotes/18
+                  - generic [ref=f2e165]: Quote
+                  - generic [ref=f2e166]: Eugene Cline
+                  - generic [ref=f2e167]: Coming to the workshop
+                  - generic [ref=f2e168]:
+                    - generic [ref=f2e169]: Waiting
+                    - time [ref=f2e170]: 23d 18h
+              - listitem [ref=f2e172]:
+                - link "Quote workbuddy Coming to the workshop Waiting 23d 15h" [ref=f2e173] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8123/admin/quotes/19
+                  - generic [ref=f2e174]: Quote
+                  - generic [ref=f2e175]: workbuddy
+                  - generic [ref=f2e176]: Coming to the workshop
+                  - generic [ref=f2e177]:
+                    - generic [ref=f2e178]: Waiting
+                    - time [ref=f2e179]: 23d 15h
+              - listitem [ref=f2e181]:
+                - link "Quote Eugene Genny Seaseole Wants mobile fitting Waiting 23d 15h" [ref=f2e182] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8123/admin/quotes/20
+                  - generic [ref=f2e183]: Quote
+                  - generic [ref=f2e184]: Eugene Genny Seaseole
+                  - generic [ref=f2e185]: Wants mobile fitting
+                  - generic [ref=f2e186]:
+                    - generic [ref=f2e187]: Waiting
+                    - time [ref=f2e188]: 23d 15h
+              - listitem [ref=f2e190]:
+                - link "Quote workbuddy Coming to the workshop Waiting 23d 15h" [ref=f2e191] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8123/admin/quotes/21
+                  - generic [ref=f2e192]: Quote
+                  - generic [ref=f2e193]: workbuddy
+                  - generic [ref=f2e194]: Coming to the workshop
+                  - generic [ref=f2e195]:
+                    - generic [ref=f2e196]: Waiting
+                    - time [ref=f2e197]: 23d 15h
+              - listitem [ref=f2e199]:
+                - link "Message booking FSG LIMITED Waiting 23d 18h" [ref=f2e200] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8123/admin/contact-messages/7
+                  - generic [ref=f2e201]: Message
+                  - generic [ref=f2e202]: booking
+                  - generic [ref=f2e203]: FSG LIMITED
+                  - generic [ref=f2e204]:
+                    - generic [ref=f2e205]: Waiting
+                    - time [ref=f2e206]: 23d 18h
+              - listitem [ref=f2e208]:
+                - link "Message general Eugene Seaseole Waiting 23d 17h" [ref=f2e209] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8123/admin/contact-messages/8
+                  - generic [ref=f2e210]: Message
+                  - generic [ref=f2e211]: general
+                  - generic [ref=f2e212]: Eugene Seaseole
+                  - generic [ref=f2e213]:
+                    - generic [ref=f2e214]: Waiting
+                    - time [ref=f2e215]: 23d 17h
+              - listitem [ref=f2e217]:
+                - link "Message quote John Doe Waiting 23d 16h" [ref=f2e218] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8123/admin/contact-messages/9
+                  - generic [ref=f2e219]: Message
+                  - generic [ref=f2e220]: quote
+                  - generic [ref=f2e221]: John Doe
+                  - generic [ref=f2e222]:
+                    - generic [ref=f2e223]: Waiting
+                    - time [ref=f2e224]: 23d 16h
+              - listitem [ref=f2e226]:
+                - link "Message E2E-LATE-SYNC Late Sync Waiting 23d 16h" [ref=f2e227] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8123/admin/contact-messages/23
+                  - generic [ref=f2e228]: Message
+                  - generic [ref=f2e229]: E2E-LATE-SYNC
+                  - generic [ref=f2e230]: Late Sync
+                  - generic [ref=f2e231]:
+                    - generic [ref=f2e232]: Waiting
+                    - time [ref=f2e233]: 23d 16h
+              - listitem [ref=f2e235]:
+                - link "Message booking Eugene “Genny” Seaseole Waiting 23d 15h" [ref=f2e236] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8123/admin/contact-messages/33
+                  - generic [ref=f2e237]: Message
+                  - generic [ref=f2e238]: booking
+                  - generic [ref=f2e239]: Eugene “Genny” Seaseole
+                  - generic [ref=f2e240]:
+                    - generic [ref=f2e241]: Waiting
+                    - time [ref=f2e242]: 23d 15h
+              - listitem [ref=f2e244]:
+                - link "Message general Eugene “Genny” Seaseole Waiting 23d 15h" [ref=f2e245] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8123/admin/contact-messages/34
+                  - generic [ref=f2e246]: Message
+                  - generic [ref=f2e247]: general
+                  - generic [ref=f2e248]: Eugene “Genny” Seaseole
+                  - generic [ref=f2e249]:
+                    - generic [ref=f2e250]: Waiting
+                    - time [ref=f2e251]: 23d 15h
+            - list [ref=f2e253]:
+              - listitem [ref=f2e254]:
+                - link "4 Quotes awaiting a reply" [ref=f2e255] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8123/admin/quotes?status=pending
+                  - generic [ref=f2e256]: "4"
+                  - generic [ref=f2e257]: Quotes awaiting a reply
+              - listitem [ref=f2e259]:
+                - link "12 Unread messages" [ref=f2e260] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8123/admin/contact-messages
+                  - generic [ref=f2e261]: "12"
+                  - generic [ref=f2e262]: Unread messages
+          - region "Where the quotes stand" [ref=f2e264]:
+            - generic [ref=f2e266]:
+              - heading "Where the quotes stand" [level=2] [ref=f2e267]
+              - paragraph [ref=f2e268]: 5 Requests received · 4 Still open
+            - generic [ref=f2e269]:
+              - list "Where the quotes stand" [ref=f2e274]:
+                - listitem [ref=f2e275]:
+                  - link "4 Pending" [ref=f2e276] [cursor=pointer]:
+                    - /url: http://127.0.0.1:8123/admin/quotes?status=pending
+                    - generic [ref=f2e277]: "4"
+                    - generic [ref=f2e278]: Pending
+                - listitem [ref=f2e279]:
+                  - link "0 Contacted" [ref=f2e280] [cursor=pointer]:
+                    - /url: http://127.0.0.1:8123/admin/quotes?status=contacted
+                    - generic [ref=f2e281]: "0"
+                    - generic [ref=f2e282]: Contacted
+                - listitem [ref=f2e283]:
+                  - link "1 Completed" [ref=f2e284] [cursor=pointer]:
+                    - /url: http://127.0.0.1:8123/admin/quotes?status=completed
+                    - generic [ref=f2e285]: "1"
+                    - generic [ref=f2e286]: Completed
+                - listitem [ref=f2e287]:
+                  - link "0 Cancelled" [ref=f2e288] [cursor=pointer]:
+                    - /url: http://127.0.0.1:8123/admin/quotes?status=cancelled
+                    - generic [ref=f2e289]: "0"
+                    - generic [ref=f2e290]: Cancelled
+              - generic [ref=f2e291]:
+                - paragraph [ref=f2e292]: Arrivals, last 14 days
+                - paragraph [ref=f2e293]: No request has arrived in the last 14 days. The first one is plotted here the day it comes in.
+          - region "Suggestions" [ref=f2e294]:
+            - generic [ref=f2e295]:
+              - generic [ref=f2e296]:
+                - heading "Suggestions" [level=2] [ref=f2e297]
+                - paragraph [ref=f2e298]: Small things worth a look, measured by the scanner. Dismiss or snooze anything that can wait.
+              - paragraph [ref=f2e299]: "2"
+            - list [ref=f2e300]:
+              - listitem [ref=f2e301]:
+                - generic [ref=f2e302]:
+                  - link "4 quote requests have waited more than two days for a reply. Review quotes" [ref=f2e303] [cursor=pointer]:
+                    - /url: https://highblossom.test/admin/quotes?status=pending
+                    - generic [ref=f2e304]: 4 quote requests have waited more than two days for a reply.
+                    - generic [ref=f2e305]: Review quotes
+                  - generic [ref=f2e307]:
+                    - button "Snooze" [ref=f2e309] [cursor=pointer]
+                    - button "Dismiss" [ref=f2e311] [cursor=pointer]
+              - listitem [ref=f2e312]:
+                - generic [ref=f2e313]:
+                  - link "22 active services have no image. Review services" [ref=f2e314] [cursor=pointer]:
+                    - /url: https://highblossom.test/admin/services
+                    - generic [ref=f2e315]: 22 active services have no image.
+                    - generic [ref=f2e316]: Review services
+                  - generic [ref=f2e318]:
+                    - button "Snooze" [ref=f2e320] [cursor=pointer]
+                    - button "Dismiss" [ref=f2e322] [cursor=pointer]
+          - region "This week" [ref=f2e323]:
+            - generic [ref=f2e325]:
+              - heading "This week" [level=2] [ref=f2e326]
+              - paragraph [ref=f2e327]: "Two windows on the same seven days: what is booked ahead of today, and what the last seven days counted."
+            - generic [ref=f2e328]:
+              - generic [ref=f2e329]:
+                - paragraph [ref=f2e330]: Next seven days
+                - paragraph [ref=f2e331]: 0 jobs
+              - paragraph [ref=f2e332]: Nothing is booked in the next seven days.
+            - generic [ref=f2e333]:
+              - paragraph [ref=f2e334]: Last seven days
+              - generic [ref=f2e335]:
+                - generic [ref=f2e336]:
+                  - term [ref=f2e337]: Bookings
+                  - definition [ref=f2e338]:
+                    - link "0" [ref=f2e339] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8123/admin/bookings
+                    - generic [ref=f2e341]: no change vs previous 7 days
+                    - generic [ref=f2e342]: 7 all time
+                - generic [ref=f2e343]:
+                  - term [ref=f2e344]: Quotes
+                  - definition [ref=f2e345]:
+                    - link "0" [ref=f2e346] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8123/admin/quotes
+                    - generic [ref=f2e348]: no change vs previous 7 days
+                    - generic [ref=f2e349]: 5 all time
+                - generic [ref=f2e350]:
+                  - term [ref=f2e351]: Jobs fitted
+                  - definition [ref=f2e352]:
+                    - link "0" [ref=f2e353] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8123/admin/inspections
+                    - generic [ref=f2e355]: "-1 vs previous 7 days"
+                    - generic [ref=f2e356]: 3 all time
+                - generic [ref=f2e357]:
+                  - term [ref=f2e358]: New accounts
+                  - definition [ref=f2e359]:
+                    - link "1" [ref=f2e360] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8123/admin/users
+                    - generic [ref=f2e362]: +1 vs previous 7 days
+                    - generic [ref=f2e363]: 4 all time
+          - generic [ref=f2e364]:
+            - region "What we fit" [ref=f2e365]:
+              - generic [ref=f2e367]:
+                - heading "What we fit" [level=2] [ref=f2e368]
+                - paragraph [ref=f2e369]: Bookings created in the last 90 days, by service. Each duration is the one the calendar gives that service today.
+              - paragraph [ref=f2e371]:
+                - link "Windscreen" [ref=f2e372] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8123/admin/bookings
+                - generic [ref=f2e373]: 2 100% · 1h 30m
+              - paragraph [ref=f2e374]: 2 bookings created in 90 days · 3h on the glass
+            - region "Who carried the week" [ref=f2e375]:
+              - generic [ref=f2e376]:
+                - generic [ref=f2e377]:
+                  - heading "Who carried the week" [level=2] [ref=f2e378]
+                  - paragraph [ref=f2e379]: Appointments scheduled in the last 7 days. Unassigned work is a job nobody owns yet.
+                - paragraph [ref=f2e380]: 0 jobs · 0 closed
+              - paragraph [ref=f2e381]: No appointments were scheduled in the last 7 days.
+          - region "Milestones, last 24 hours" [ref=f2e382]:
+            - generic [ref=f2e383]:
+              - generic [ref=f2e384]:
+                - heading "Milestones, last 24 hours" [level=2] [ref=f2e385]
+                - paragraph [ref=f2e386]: Customer-visible changes to a booking, newest first. Internal remarks stay on the inspection.
+              - paragraph [ref=f2e387]: Since 09:58
+            - paragraph [ref=f2e388]: No booking changed state in the last 24 hours.
+          - generic [ref=f2e389]:
+            - paragraph [ref=f2e390]:
+              - text: Read at
+              - time [ref=f2e391]: 09:58
+              - text: · Africa/Gaborone · Trading hours 9h
+            - paragraph [ref=f2e392]: Counted from bookings, quote requests, booking milestones.
+            - paragraph [ref=f2e393]: Nothing on this page is cached. Every figure was counted for this visit.
+            - link "System Overview" [ref=f2e394] [cursor=pointer]:
+              - /url: http://127.0.0.1:8123/admin/system-overview

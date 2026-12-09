@@ -53,6 +53,28 @@ return [
         'hero_goto_slide' => 'Go to slide :number',
         'hero_whatsapp_cta' => 'Message us on WhatsApp',
 
+        // Shared by the split, typography, editorial and interactive heroes. Each one is an
+        // arrangement of the same material, so the small print is the same small print.
+        'hero_tag_windscreen' => 'Windscreen repair',
+        'hero_tag_mobile' => 'Mobile fitting',
+        'hero_tag_calibration' => 'ADAS calibration',
+        'hero_fact_years' => 'years on the road',
+        'hero_fact_guarantee_value' => 'Lifetime',
+        'hero_fact_guarantee_label' => 'Workmanship warranty on every fitting',
+        'hero_fact_reply_value' => '24 hours',
+        'hero_fact_reply_label' => 'Longest wait for a reply on a quote',
+        'hero_fact_mobile_value' => 'Same day',
+        'hero_fact_mobile_label' => 'Mobile fitting at your home or workplace',
+        'hero_editorial_kicker' => 'The workshop',
+        'hero_editorial_caption' => 'In the bay',
+        'hero_live_status' => 'Booking today',
+        'hero_watch' => 'See the workshop',
+        'hero_chips' => [
+            'Lifetime workmanship warranty',
+            'Mobile fitting, same day',
+            'ADAS calibration on site',
+        ],
+
         // Audience cards: a separate entry point and proof set for each audience
         'audience_label' => 'Who we fit',
         'audience_title' => 'Choose the route that fits',

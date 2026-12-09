@@ -21,13 +21,15 @@ final class TagController
     ) {}
 
     /**
-     * Display a paginated list of tags.
+     * Display the tag table.
+     *
+     * The filtering, searching and paging all happen inside the
+     * `admin.record-table` component, so the controller only has to hand it the
+     * page.
      */
     public function index(): View
     {
-        $tags = Tag::query()->latest()->paginate(15);
-
-        return view('admin.blog.tags.index', compact('tags'));
+        return view('admin.blog.tags.index');
     }
 
     /**

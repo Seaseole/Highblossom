@@ -1,9 +1,9 @@
 <x-layouts::admin title="{{ __('admin-sessions.title') }}">
-    <div class="mx-auto max-w-6xl space-y-8 py-6 sm:py-10">
+    <div class="mx-auto w-full max-w-[1600px] space-y-8 py-6 sm:py-10">
         <!-- Header -->
         <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div class="space-y-1">
-                <h1 class="font-headline text-3xl font-semibold text-gray-900 dark:text-white">
+                <h1 class="font-headline text-2xl font-semibold tracking-tight text-gray-900 dark:text-[#f7f8f8] sm:text-3xl">
                     {{ __('admin-sessions.heading') }}
                 </h1>
                 <p class="text-gray-500 dark:text-gray-400">

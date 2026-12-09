@@ -486,6 +486,17 @@ body {
     font-weight: 600;
 }
 
+/* The chosen row of a `menuitemradio` group — the theme menu — gets the same treatment the
+   rail gives the current page: a fill, a heavier label, and the tick. Without it the only
+   thing separating the chosen theme from the other two was a small check icon, which is a
+   state carried by an icon alone. `aria-checked` is already on every row, so this reads the
+   state rather than adding a class to keep in step with it. */
+.admin-nav-item[aria-checked='true'] {
+    background-color: var(--admin-nav-active);
+    color: var(--admin-nav-text);
+    font-weight: 600;
+}
+
 .admin-nav-heading {
     display: flex;
     align-items: center;
@@ -1169,6 +1180,17 @@ html.admin-nav-top #desktop-sidebar {
     }
 }
 
+/* The bar's two persisted ends are wrappers, not boxes.
+
+   `@persist` compiles to a `<div x-persist>`, and the bar is a flex row: left alone, that
+   wrapper would become the flex item and the toggle beside the context chip would stack
+   under it. `display: contents` hands the wrapper's own children to the bar's flex line
+   instead, so the three-way split of the old single island — what persists, what talks to
+   the server, what persists — changes nothing about where anything stands. */
+.admin-bar > [x-persist] {
+    display: contents;
+}
+
 /* The menu belongs to the bar, and only where the bar has room for it. Hiding it below `lg` is
    not a compromise: a horizontal strip of thirty labels is the layout this preference explicitly
    refuses to offer on a phone, where the drawer is the answer in both modes. */
@@ -1213,50 +1235,16 @@ html.admin-nav-top .admin-bar-context-page {
     flex-wrap: nowrap;
 }
 
-/* A slot is either in the row or it is in More. `flex: 0 0 auto` is what makes that true: with
-   the default shrink of 1 the browser crushes the slot below its own content, the item inside
-   (which cannot shrink) spills across its neighbour, and — the part that hid this for as long
-   as it lasted — `measure()` reads `getBoundingClientRect()` and records the crushed width as
-   the natural one, so the overflow maths concludes everything fits and More never opens.
+/* A slot is either in the row or it is in More, and that is the server's answer now — so the only
+   thing left for the browser to get right is that a slot is never narrower than what is inside it.
+   `flex: 0 0 auto` is what makes that true: with the default shrink of 1 the browser crushes the
+   slot below its own content and the item inside (which cannot shrink) spills across its neighbour.
    Measured: at a 760px row the slots were 85–148px wide holding 91–158px items, six overlaps, and
-   no overflow pill at any width. Refusing the shrink instead gives the maths its real numbers —
+   no overflow pill at any width. Refusing the shrink instead gives the split its real numbers —
    zero overlaps at every row width, and the pill appearing below the row's 899px natural one. */
 .admin-bar-menu-slot {
     display: flex;
     flex: 0 0 auto;
-}
-
-/* While the row measures itself, the overflow pill has to be laid out in order to have a width at
-   all and must not take up any. Absolutely positioned and invisible is the only pair that does
-   both: a `display:none` pill measures zero, which would make the reserve free, and an in-flow
-   one would change the very width being measured.
-
-   The `!important` is doing real work. Alpine's `x-show` writes an inline `display: none`, and the
-   rule that is supposed to reveal the pill for measuring is itself a class on the ancestor — so
-   without the override, a measure taken before Alpine has re-run that directive records a zero
-   Inline styles beat a plain selector; nothing beats this. The `overflow` on the row is the
-   one-frame insurance for the same reason: with slots no longer willing to shrink, a row that is
-   momentarily too wide spills instead of crushing, and the spill would be visible between paint
-   and the first layout pass. */
-.admin-bar-menu.is-measuring {
-    overflow: hidden;
-}
-
-/* Every slot, not only the pill. `measure()` is written to read the row with everything shown, and
-   it asks Alpine for that by setting `forcing` — but Alpine answers the directive on its own
-   schedule, and a read taken one microtask later sees the slots the last layout hid still carrying
-   an inline `display: none`, which records their width as zero. A row measured that way believes it
-   has room for everything and then prints all seven groups through the tools cluster. This rule
-   makes the measuring state self-contained: while it is on, nothing in the row is hidden, whatever
-   the inline styles say. */
-.admin-bar-menu.is-measuring [data-menu-slot] {
-    display: flex !important;
-}
-
-.admin-bar-menu.is-measuring [data-menu-more] {
-    display: flex !important;
-    position: absolute;
-    visibility: hidden;
 }
 
 /* The branch is the panel's containing block, which is what lets a dropdown hang off its own
@@ -1294,6 +1282,17 @@ html.admin-nav-top .admin-bar-context-page {
     transition:
         background-color 180ms ease,
         color 180ms ease;
+}
+
+/* The overflow pill's floor, and the number the server reserves for it.
+
+   `AdminBarFit::MORE_WIDTH` is the width the split sets aside before it chooses which
+   branches stand in the row, and it is only ever an honest reservation because the pill
+   cannot be drawn narrower than it: a split would otherwise fit one branch too many and
+   leave the way out with nowhere to stand. */
+.admin-bar-menu-slot[data-menu-more] .admin-bar-menu-item {
+    min-width: 84px;
+    justify-content: center;
 }
 
 .admin-bar-menu-item:hover {

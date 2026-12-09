@@ -50,6 +50,12 @@ final class AdminMenu
                         'permission' => null,
                         'keywords' => 'home statistics metrics',
                     ],
+                    [
+                        'label' => 'Analytics',
+                        'route' => 'admin.analytics.index',
+                        'permission' => 'view analytics',
+                        'keywords' => 'traffic visitors pageviews bounce sources referrers utm devices',
+                    ],
                 ],
             ],
             'bookings' => [
@@ -94,6 +100,18 @@ final class AdminMenu
                 'label' => 'Content',
                 'icon' => 'document-text',
                 'items' => [
+                    [
+                        'label' => 'Pages',
+                        'route' => 'admin.pages.index',
+                        'permission' => 'view pages',
+                        'keywords' => 'cms content landing builder blocks drafts revisions',
+                    ],
+                    [
+                        'label' => 'Navigation',
+                        'route' => 'admin.navigation.index',
+                        'permission' => 'manage navigation',
+                        'keywords' => 'menu header footer links nav frontend',
+                    ],
                     [
                         'label' => 'About Us',
                         'route' => 'admin.about-us.edit',

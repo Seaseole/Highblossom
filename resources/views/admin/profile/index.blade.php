@@ -910,7 +910,7 @@
                                         class="hb-btn"
                                     >
                                         <span x-show="! loadingCodes">Show Recovery Codes</span>
-                                        <span x-cloak x-show="loadingCodes">Loading...</span>
+                                        <span x-cloak x-show="loadingCodes">Loading…</span>
                                     </button>
 
                                     <button
@@ -1064,7 +1064,7 @@
                                 class="hb-btn hb-btn--primary"
                             >
                                 <span x-show="! verifyingPassword">Verify</span>
-                                <span x-cloak x-show="verifyingPassword">Verifying...</span>
+                                <span x-cloak x-show="verifyingPassword">Verifying…</span>
                             </button>
                         </div>
                     </form>

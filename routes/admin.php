@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AboutSuggestionController;
 use App\Http\Controllers\Admin\AboutUsController;
+use App\Http\Controllers\Admin\AnalyticsController;
 use App\Http\Controllers\Admin\ApplicationVersionController;
 use App\Http\Controllers\Admin\BlockSuggestionController;
 use App\Http\Controllers\Admin\BookingClosureController;
@@ -19,8 +20,10 @@ use App\Http\Controllers\Admin\GlassTypeController;
 use App\Http\Controllers\Admin\ImageUploadController;
 use App\Http\Controllers\Admin\InspectionController;
 use App\Http\Controllers\Admin\MediaLibraryController;
+use App\Http\Controllers\Admin\NavigationController;
 use App\Http\Controllers\Admin\NavLayoutController;
 use App\Http\Controllers\Admin\NudgeController;
+use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\PartnerController;
 use App\Http\Controllers\Admin\PasswordPolicyController;
 use App\Http\Controllers\Admin\PostController;
@@ -36,6 +39,7 @@ use App\Http\Controllers\Admin\ServiceTypeController;
 use App\Http\Controllers\Admin\SortOrderController;
 use App\Http\Controllers\Admin\StaffAbsenceController;
 use App\Http\Controllers\Admin\StaffController;
+use App\Http\Controllers\Admin\StatusToggleController;
 use App\Http\Controllers\Admin\SystemOverviewController;
 use App\Http\Controllers\Admin\TagController;
 use App\Http\Controllers\Admin\TempMediaController;
@@ -51,6 +55,9 @@ use Lubusin\Decomposer\Controllers\DecomposerController;
 
 // Admin Portal
 Route::middleware(['auth', 'consent.required', 'verified.if_required', 'can:access admin panel'])->prefix('admin')->name('admin.')->group(function () {
+    // Visitor analytics dashboard
+    Route::get('analytics', [AnalyticsController::class, 'index'])->middleware('can:view analytics')->name('analytics.index');
+
     Route::get('bookings', [BookingController::class, 'index'])->middleware('can:view bookings')->name('bookings.index');
 
     // Registered ahead of bookings/{booking} so the literal is not swallowed by the wildcard.
@@ -102,6 +109,32 @@ Route::middleware(['auth', 'consent.required', 'verified.if_required', 'can:acce
     Route::post('about-us/suggestions', AboutSuggestionController::class)
         ->middleware(['can:manage pages', 'ai.throttle'])
         ->name('about-us.suggestions');
+
+    // CMS pages. `pages/create` is registered before the bound routes so the
+    // literal is not swallowed by `{page}`.
+    Route::get('pages', [PageController::class, 'index'])->middleware('can:view pages')->name('pages.index');
+    Route::get('pages/create', [PageController::class, 'create'])->middleware('can:create pages')->name('pages.create');
+    Route::post('pages', [PageController::class, 'store'])->middleware('can:create pages')->name('pages.store');
+    Route::get('pages/{page}/edit', [PageController::class, 'edit'])->middleware('can:update pages')->name('pages.edit');
+    Route::put('pages/{page}', [PageController::class, 'update'])->middleware('can:update pages')->name('pages.update');
+    Route::delete('pages/{page}', [PageController::class, 'destroy'])->middleware('can:delete pages')->name('pages.destroy');
+    Route::post('pages/{page}/publish', [PageController::class, 'publish'])->middleware('can:publish pages')->name('pages.publish');
+    Route::post('pages/{page}/archive', [PageController::class, 'archive'])->middleware('can:publish pages')->name('pages.archive');
+    Route::get('pages/{page}/preview', [PageController::class, 'preview'])->middleware('can:update pages')->name('pages.preview');
+    Route::post('pages/{page}/revisions/{revision}/restore', [PageController::class, 'restoreRevision'])
+        ->middleware('can:update pages')
+        ->name('pages.revisions.restore');
+
+    // Frontend navigation. Literal item routes are registered before the
+    // `{menu}` wildcard so `navigation/items/...` is not read as a menu name.
+    Route::get('navigation', [NavigationController::class, 'index'])->middleware('can:manage navigation')->name('navigation.index');
+    Route::post('navigation', [NavigationController::class, 'storeMenu'])->middleware('can:manage navigation')->name('navigation.store');
+    Route::put('navigation/items/{item}', [NavigationController::class, 'updateItem'])->middleware('can:manage navigation')->name('navigation.items.update');
+    Route::delete('navigation/items/{item}', [NavigationController::class, 'destroyItem'])->middleware('can:manage navigation')->name('navigation.items.destroy');
+    Route::post('navigation/items/{item}/move', [NavigationController::class, 'moveItem'])->middleware('can:manage navigation')->name('navigation.items.move');
+    Route::get('navigation/{menu}/edit', [NavigationController::class, 'edit'])->middleware('can:manage navigation')->name('navigation.edit');
+    Route::delete('navigation/{menu}', [NavigationController::class, 'destroyMenu'])->middleware('can:manage navigation')->name('navigation.destroy');
+    Route::post('navigation/{menu}/items', [NavigationController::class, 'storeItem'])->middleware('can:manage navigation')->name('navigation.items.store');
 
     // Shared by every admin sort-order field. Reports only - the module's own
     // ability is checked in the controller and nothing here writes a row.
@@ -204,7 +237,6 @@ Route::middleware(['auth', 'consent.required', 'verified.if_required', 'can:acce
     Route::get('glass-sub-categories/{glassSubCategory}/edit', [GlassSubCategoryController::class, 'edit'])->middleware('can:manage services')->name('glass-sub-categories.edit');
     Route::put('glass-sub-categories/{glassSubCategory}', [GlassSubCategoryController::class, 'update'])->middleware('can:manage services')->name('glass-sub-categories.update');
     Route::delete('glass-sub-categories/{glassSubCategory}', [GlassSubCategoryController::class, 'destroy'])->middleware('can:manage services')->name('glass-sub-categories.destroy');
-    Route::patch('glass-sub-categories/{glassSubCategory}/toggle-status', [GlassSubCategoryController::class, 'toggleStatus'])->name('glass-sub-categories.toggle-status');
     Route::get('glass-sub-categories/by-glass-type/{glassTypeId}', [GlassSubCategoryController::class, 'getByGlassType'])->name('glass-sub-categories.by-glass-type');
 
     Route::get('service-types', [ServiceTypeController::class, 'index'])->middleware('can:view services')->name('service-types.index');
@@ -213,6 +245,12 @@ Route::middleware(['auth', 'consent.required', 'verified.if_required', 'can:acce
     Route::get('service-types/{serviceType}/edit', [ServiceTypeController::class, 'edit'])->middleware('can:manage services')->name('service-types.edit');
     Route::put('service-types/{serviceType}', [ServiceTypeController::class, 'update'])->middleware('can:manage services')->name('service-types.update');
     Route::delete('service-types/{serviceType}', [ServiceTypeController::class, 'destroy'])->middleware('can:manage services')->name('service-types.destroy');
+
+    // One endpoint for every activation pill in the admin tables; the resource key is
+    // checked against StatusToggleController::RESOURCES, which carries its ability.
+    Route::patch('status/{resource}/{id}', [StatusToggleController::class, 'update'])
+        ->whereNumber('id')
+        ->name('status.toggle');
 
     Route::get('contact-messages', [ContactMessageController::class, 'index'])->middleware('can:view contact messages')->name('contact-messages.index');
     Route::get('contact-messages/{message}', [ContactMessageController::class, 'show'])->middleware('can:view contact messages')->name('contact-messages.show');

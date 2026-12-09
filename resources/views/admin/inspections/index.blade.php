@@ -1,42 +1,51 @@
 <x-layouts::admin title="Appointments">
-    <div class="mx-auto max-w-5xl space-y-8 py-6 sm:py-10">
+    <div class="mx-auto w-full max-w-[1600px] space-y-8 py-6 sm:py-10">
         <!-- Header -->
         <div class="space-y-1">
-            <h1 class="font-headline text-3xl font-semibold text-gray-900 dark:text-white">Appointments</h1>
+            <h1 class="font-headline text-2xl font-semibold tracking-tight text-gray-900 dark:text-[#f7f8f8] sm:text-3xl">Appointments</h1>
             <p class="text-gray-500 dark:text-gray-400">View and manage scheduled appointments.</p>
         </div>
 
+        <x-ui.filter-bar
+            :action="route('admin.inspections.index')"
+            :filters="$filterDefinitions"
+            search-placeholder="Search client, location or type..."
+            noun="appointments"
+            :result-count="$inspections->total()"
+            :total-count="$totalCount"
+        />
+
         <!-- Table -->
-        <div class="overflow-x-auto rounded-3xl border border-gray-200 bg-white shadow-sm dark:border-white/10 dark:bg-[#0A0A0F]">
+        <div class="overflow-x-auto rounded-xl border border-gray-200/80 bg-white shadow-xs dark:border-[#23252a] dark:bg-[#0f1011]">
             <table class="w-full min-w-[800px]">
                 <thead>
-                    <tr class="border-b border-gray-100 dark:border-white/10">
-                        <th class="px-6 py-4 text-left text-xs font-semibold tracking-wider text-gray-500 uppercase">
+                    <tr class="border-b border-gray-200/80 bg-[#f5f6f6]/70 dark:border-[#23252a] dark:bg-[#141516]/80">
+                        <th class="px-6 py-3.5 text-left text-[11px] font-medium tracking-wider text-[#62666d] uppercase dark:text-[#8a8f98]">
                             Scheduled
                         </th>
-                        <th class="px-6 py-4 text-left text-xs font-semibold tracking-wider text-gray-500 uppercase">
+                        <th class="px-6 py-3.5 text-left text-[11px] font-medium tracking-wider text-[#62666d] uppercase dark:text-[#8a8f98]">
                             Client
                         </th>
-                        <th class="px-6 py-4 text-left text-xs font-semibold tracking-wider text-gray-500 uppercase">
+                        <th class="px-6 py-3.5 text-left text-[11px] font-medium tracking-wider text-[#62666d] uppercase dark:text-[#8a8f98]">
                             Location
                         </th>
-                        <th class="px-6 py-4 text-left text-xs font-semibold tracking-wider text-gray-500 uppercase">
+                        <th class="px-6 py-3.5 text-left text-[11px] font-medium tracking-wider text-[#62666d] uppercase dark:text-[#8a8f98]">
                             Type
                         </th>
-                        <th class="px-6 py-4 text-left text-xs font-semibold tracking-wider text-gray-500 uppercase">
+                        <th class="px-6 py-3.5 text-left text-[11px] font-medium tracking-wider text-[#62666d] uppercase dark:text-[#8a8f98]">
                             Staff
                         </th>
-                        <th class="px-6 py-4 text-left text-xs font-semibold tracking-wider text-gray-500 uppercase">
+                        <th class="px-6 py-3.5 text-left text-[11px] font-medium tracking-wider text-[#62666d] uppercase dark:text-[#8a8f98]">
                             Status
                         </th>
-                        <th class="px-6 py-4 text-right text-xs font-semibold tracking-wider text-gray-500 uppercase">
+                        <th class="px-6 py-3.5 text-right text-[11px] font-medium tracking-wider text-[#62666d] uppercase dark:text-[#8a8f98]">
                             Actions
                         </th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-gray-100 dark:divide-white/10">
+                <tbody class="divide-y divide-gray-100 dark:divide-[#23252a]">
                     @forelse ($inspections as $inspection)
-                        <tr class="transition-colors duration-200 hover:bg-gray-50 dark:hover:bg-white/5">
+                        <tr class="transition-colors duration-150 hover:bg-[#f5f6f6]/70 dark:hover:bg-[#18191a]/80">
                             <td class="px-6 py-4 text-sm font-medium text-gray-900 dark:text-white">
                                 {{ $inspection->scheduled_at->format('M j, Y g:i A') }}
                             </td>
@@ -66,16 +75,20 @@
                                     {{ $inspection->ended_at ? 'Completed' : 'Scheduled' }}
                                 </span>
                             </td>
-                            <td class="px-6 py-4 text-right">
-                                <a
-                                    href="{{ route('admin.inspections.show', $inspection) }}"
-                                    class="text-sm font-medium text-gray-900 transition-opacity hover:opacity-75 dark:text-white"
-                                >View</a>
+                            <td class="whitespace-nowrap px-6 py-4 text-right">
+                                <x-admin.row-actions
+                                    :view="route('admin.inspections.show', $inspection)"
+                                    :delete="route('admin.inspections.destroy', $inspection)"
+                                    :delete-ability="'update inspections'"
+                                    :id="'inspection-'.$inspection->id"
+                                    :confirm-title="'Delete the appointment on '.$inspection->scheduled_at->format('M j, Y g:i A').'?'"
+                                    :confirm-note="'The appointment and the notes attached to it are removed. This cannot be undone.'"
+                                />
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="px-6 py-12 text-center text-gray-500 dark:text-gray-400">
+                            <td colspan="7" class="px-6 py-12 text-center text-gray-500 dark:text-gray-400">
                                 No appointments found.
                             </td>
                         </tr>

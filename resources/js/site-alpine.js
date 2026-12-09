@@ -1,5 +1,6 @@
 import collapse from '@alpinejs/collapse';
 import './video-player';
+import { registerFilterBar } from './filter-bar';
 
 // Livewire 4 ships and boots the one Alpine instance the public site runs on. Importing
 // alpinejs here as well started a second copy, and components registered on either one
@@ -9,6 +10,7 @@ const registrations = [];
 
 document.addEventListener('alpine:init', () => {
     window.Alpine.plugin(collapse);
+    registerFilterBar(window.Alpine);
 
     registrations.forEach((register) => register());
 });
@@ -728,7 +730,12 @@ siteAlpine.data('heroCinematic', () => ({
     },
 
     node(index) {
-        return this.$el.querySelectorAll('[data-hero-slide]')[index];
+        // `$root`, never `$el`. Inside a handler, Alpine's `$el` is the element the handler is
+        // bound to, so from the autoplay tick (`@animationend` on the progress bar) `$el` was the
+        // bar — which contains no slides — and this returned nothing. Every `?.` downstream then
+        // swallowed it: the index advanced, the bar restarted, and the photograph never changed.
+        // The swipe and arrow controls happened to work only because they are bound on the card.
+        return this.$root.querySelectorAll('[data-hero-slide]')[index];
     },
 
     go(index, announce = false) {
@@ -916,5 +923,82 @@ siteAlpine.data('heroCinematic', () => ({
 
     padded(value) {
         return String(value).padStart(2, '0');
+    },
+}));
+
+// The interactive hero answers the pointer: a spotlight follows it, the panel tilts a degree or
+// two toward it, and the chips drift against the tilt. Every one of those is decoration, so the
+// component switches itself off — rather than down — whenever decoration would be a lie: a touch
+// screen has no pointer to follow, and reduced motion means nothing may move at all. In both
+// cases the markup already carries the finished panel and nothing here runs.
+siteAlpine.data('heroInteractive', () => ({
+    live: false,
+    tilting: false,
+    frame: null,
+    x: 0.5,
+    y: 0.3,
+
+    init() {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+        this.tilting = fine && !reduce;
+        this.live = fine && !reduce;
+    },
+
+    destroy() {
+        if (this.frame !== null) {
+            window.cancelAnimationFrame(this.frame);
+        }
+    },
+
+    // One rAF for the whole gesture: pointermove fires far faster than the compositor can paint,
+    // and writing two custom properties per event is the shortest path to a janky tilt.
+    move(event) {
+        if (!this.live || !this.$refs.panel) {
+            return;
+        }
+
+        const rect = this.$refs.panel.getBoundingClientRect();
+
+        if (rect.width === 0 || rect.height === 0) {
+            return;
+        }
+
+        this.x = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+        this.y = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
+
+        if (this.frame !== null) {
+            return;
+        }
+
+        this.frame = window.requestAnimationFrame(() => {
+            this.frame = null;
+
+            const panel = this.$refs.panel;
+
+            if (!panel) {
+                return;
+            }
+
+            panel.style.setProperty('--live-mx', `${(this.x * 100).toFixed(2)}%`);
+            panel.style.setProperty('--live-my', `${(this.y * 100).toFixed(2)}%`);
+
+            if (this.tilting) {
+                // 2.4deg is the ceiling. More than that and the copy starts to look like it is
+                // falling over, which is the failure mode of every tilt card on the web.
+                panel.style.setProperty('--live-ry', `${((this.x - 0.5) * 4.8).toFixed(2)}deg`);
+                panel.style.setProperty('--live-rx', `${((0.5 - this.y) * 4.8).toFixed(2)}deg`);
+            }
+        });
+    },
+
+    reset() {
+        if (!this.$refs.panel) {
+            return;
+        }
+
+        this.$refs.panel.style.setProperty('--live-rx', '0deg');
+        this.$refs.panel.style.setProperty('--live-ry', '0deg');
     },
 }));

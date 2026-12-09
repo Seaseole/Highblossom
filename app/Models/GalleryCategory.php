@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\CanBeActivated;
 use App\Models\Concerns\HasSortOrder;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -17,24 +18,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 final class GalleryCategory extends Model
 {
+    use CanBeActivated;
     use HasSortOrder;
 
     protected $casts = [
         'is_active' => 'boolean',
         'sort_order' => 'integer',
     ];
-
-    /**
-     * Scope query to only include active categories.
-     *
-     * @param Builder $query
-     *
-     * @return Builder
-     */
-    public function scopeActive($query)
-    {
-        return $query->where('is_active', true);
-    }
 
     /**
      * Scope query to order by sort order, with an id tie-break for rows outside the

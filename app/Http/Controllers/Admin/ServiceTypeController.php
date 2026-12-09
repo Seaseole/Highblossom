@@ -20,13 +20,15 @@ final class ServiceTypeController
     ) {}
 
     /**
-     * Display a paginated list of service types.
+     * Display the service-type table.
+     *
+     * The filtering, searching and paging all happen inside the
+     * `admin.record-table` component, so the controller only has to hand it the
+     * page.
      */
     public function index(): View
     {
-        $serviceTypes = ServiceType::query()->ordered()->paginate(15);
-
-        return view('admin.service-types.index', compact('serviceTypes'));
+        return view('admin.service-types.index');
     }
 
     /**

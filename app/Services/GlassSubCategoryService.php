@@ -122,16 +122,6 @@ final class GlassSubCategoryService
     }
 
     /**
-     * Toggle sub-category active status.
-     */
-    public function toggleStatus(GlassSubCategory $glassSubCategory): GlassSubCategory
-    {
-        $glassSubCategory->update(['is_active' => ! $glassSubCategory->is_active]);
-
-        return $glassSubCategory->fresh();
-    }
-
-    /**
      * Get sub-categories grouped by glass type for dropdowns.
      */
     public function getGroupedByGlassType(): array

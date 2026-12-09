@@ -21,17 +21,15 @@ final class GalleryController
     ) {}
 
     /**
-     * Display a paginated list of gallery images.
+     * Display the gallery table.
+     *
+     * The filtering, searching and paging all happen inside the
+     * `admin.record-table` component, which is also what keeps this listing to
+     * gallery rows (`scope="inGallery"`) rather than the media library's.
      */
     public function index(): View
     {
-        $items = GalleryImage::query()
-            ->inGallery()
-            ->with('category')
-            ->ordered()
-            ->paginate(15);
-
-        return view('admin.gallery.index', compact('items'));
+        return view('admin.gallery.index');
     }
 
     /**

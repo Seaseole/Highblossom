@@ -114,9 +114,14 @@ trait CompanyValidationRules
             // A slide is its photograph: everything painted over it is optional and hides when
             // blank, but a slide with no image is a frame that cannot render, so it is refused
             // here rather than dropped at save where nobody would be told why.
+            //
+            // The photograph and cutout come from the media picker, which writes every upload to
+            // `gallery/` and lists images from the app's other upload folders too. So the allow-list
+            // is the rule's canonical set of app-managed folders, not the narrower IMAGE_PATH_DIRS
+            // used by the hero-image field: with that subset every picked photo was refused.
             'home_hero_slides' => ['nullable', 'array', 'max:'.HeroSlides::MAX_SLIDES],
-            'home_hero_slides.*.background' => ['required', 'string', new SafeStoredUploadPath(self::IMAGE_PATH_DIRS)],
-            'home_hero_slides.*.cutout' => ['nullable', 'string', new SafeStoredUploadPath(self::IMAGE_PATH_DIRS)],
+            'home_hero_slides.*.background' => ['required', 'string', new SafeStoredUploadPath(SafeStoredUploadPath::APP_UPLOAD_DIRS)],
+            'home_hero_slides.*.cutout' => ['nullable', 'string', new SafeStoredUploadPath(SafeStoredUploadPath::APP_UPLOAD_DIRS)],
             'home_hero_slides.*.alt' => ['required', 'string', 'max:160'],
             'home_hero_slides.*.word' => ['nullable', 'string', 'max:24'],
             'home_hero_slides.*.headline' => ['nullable', 'string', 'max:80'],

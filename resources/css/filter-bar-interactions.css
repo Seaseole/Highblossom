@@ -1,0 +1,48 @@
+.filter-bar button:not(:disabled):active,
+.filter-bar .fb-search-clear:not(:disabled):active {
+    scale: 0.96;
+}
+
+@media (hover: hover) {
+    .filter-bar .fb-search-clear:hover,
+    .filter-bar .fb-text-button:hover,
+    .filter-bar .fb-more-option:hover {
+        background: var(--fb-raised);
+        color: var(--fb-text);
+    }
+
+    .filter-bar .fb-chip:hover {
+        border-color: var(--fb-muted);
+    }
+
+    .filter-bar .fb-option:hover {
+        background: var(--fb-raised);
+    }
+
+    .filter-bar .fb-apply-button:hover {
+        background: var(--color-ui-accent-hover);
+    }
+
+    .filter-bar .fb-summary button:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .filter-bar button,
+    .filter-bar input,
+    .filter-bar .fb-chip,
+    .filter-bar .fb-chip-remove,
+    .filter-bar .fb-option,
+    .filter-bar .fb-more-option,
+    .filter-bar .fb-apply-button,
+    .filter-bar .fb-text-button {
+        transition-property: opacity, background-color, color, border-color;
+    }
+
+    .filter-bar button:not(:disabled):active,
+    .filter-bar .fb-search-clear:not(:disabled):active {
+        scale: 1;
+    }
+}

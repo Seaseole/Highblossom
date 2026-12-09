@@ -27,11 +27,11 @@
         ];
     @endphp
 
-    <div class="mx-auto max-w-5xl space-y-8 py-6 sm:py-10">
+    <div class="mx-auto w-full max-w-[1600px] space-y-8 py-6 sm:py-10">
         <!-- Header -->
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="space-y-1">
-                <h1 class="font-headline text-3xl font-semibold text-gray-900 dark:text-white">Blog Posts</h1>
+                <h1 class="font-headline text-2xl font-semibold tracking-tight text-gray-900 dark:text-[#f7f8f8] sm:text-3xl">Blog Posts</h1>
                 <p class="text-gray-500 dark:text-gray-400">Manage your blog content. Right-click a row, or click its status, to publish.</p>
             </div>
             @can('create blog')
@@ -44,29 +44,28 @@
             @endcan
         </div>
 
-        @if ($authorFilter)
-            @php $filteredAuthor = \App\Models\User::find($authorFilter); @endphp
-            <div class="flex flex-wrap items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 shadow-sm dark:border-white/10 dark:bg-[#0A0A0F] dark:text-gray-300">
-                <span>
-                    Filtered by author: <span class="font-medium text-gray-900 dark:text-white">{{ $filteredAuthor?->name ?? 'User #' . $authorFilter }}</span>
-                </span>
-                <a href="{{ route('admin.posts.index') }}" class="font-medium text-gray-500 underline-offset-2 hover:underline dark:text-gray-400">Clear filter</a>
-            </div>
-        @endif
+        <x-ui.filter-bar
+            :action="route('admin.posts.index')"
+            :filters="$filterDefinitions"
+            search-placeholder="Search post title or slug..."
+            noun="posts"
+            :result-count="$posts->total()"
+            :total-count="$totalCount"
+        />
 
         <div x-data="postsTable('{{ route('admin.posts.bulk-status') }}')">
             <!-- Bulk action bar -->
             <div
                 x-show="selected.length"
                 x-cloak
-                x-transition:enter="transition duration-300 ease-out"
+                x-transition:enter="transition duration-200 ease-out"
                 x-transition:enter-start="-translate-y-1 opacity-0"
                 x-transition:enter-end="translate-y-0 opacity-100"
-                class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3 shadow-sm dark:border-white/10 dark:bg-[#0A0A0F]"
+                class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-200/80 bg-white px-4 py-2.5 shadow-xs dark:border-[#23252a] dark:bg-[#0f1011]"
                 role="region"
                 aria-label="Bulk actions"
             >
-                <p class="text-sm font-medium text-gray-700 dark:text-gray-300">
+                <p class="text-sm font-medium tabular-nums text-gray-700 dark:text-[#d0d6e0]">
                     <span x-text="selected.length"></span> selected
                 </p>
 
@@ -76,7 +75,7 @@
                             type="button"
                             x-on:click="bulkSetStatus('{{ $value }}')"
                             :disabled="busy"
-                            class="rounded-full border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 transition-all hover:border-gray-900 disabled:opacity-50 dark:border-white/10 dark:text-gray-300 dark:hover:border-white"
+                            class="rounded-full border border-gray-200/80 bg-[#f5f6f6] px-3.5 py-1.5 text-xs font-medium text-gray-800 transition-colors hover:border-gray-300 hover:bg-white disabled:opacity-50 dark:border-[#34343a] dark:bg-[#141516] dark:text-[#f7f8f8] dark:hover:border-[#3e3e44] dark:hover:bg-[#18191a]"
                         >
                             {{ $action['label'] }}
                         </button>
@@ -85,7 +84,7 @@
                     <button
                         type="button"
                         x-on:click="selected = []"
-                        class="px-2 py-2 text-sm font-medium text-gray-500 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+                        class="px-2 py-1.5 text-xs font-medium text-[#62666d] transition-colors hover:text-gray-900 dark:text-[#8a8f98] dark:hover:text-[#f7f8f8]"
                     >
                         Clear
                     </button>
@@ -93,39 +92,40 @@
             </div>
 
             <!-- Table -->
-            <div class="overflow-x-auto rounded-3xl border border-gray-200 bg-white shadow-sm dark:border-white/10 dark:bg-[#0A0A0F]">
+            <div class="overflow-x-auto rounded-xl border border-gray-200/80 bg-white shadow-xs dark:border-[#23252a] dark:bg-[#0f1011]">
                 <table class="w-full min-w-[900px]">
                     <thead>
-                        <tr class="border-b border-gray-100 dark:border-white/10">
+                        <tr class="border-b border-gray-200/80 bg-[#f5f6f6]/70 dark:border-[#23252a] dark:bg-[#141516]/80">
                             @if ($canUpdate)
-                                <th class="w-10 px-6 py-4">
+                                <th class="w-10 px-6 py-3.5">
                                     <span class="sr-only">Select all</span>
                                     <input
                                         type="checkbox"
                                         x-on:change="toggleAll($event)"
                                         :checked="allSelected"
-                                        class="h-4 w-4 cursor-pointer rounded border-gray-300 accent-gray-900 dark:border-white/20"
+                                        x-effect="$el.indeterminate = someSelected"
+                                        class="h-4 w-4 cursor-pointer rounded-[5px] border border-gray-300 accent-[#5e6ad2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5e6ad2] dark:border-[#34343a] dark:bg-[#141516] dark:accent-[#828fff] dark:focus-visible:outline-[#828fff]"
                                     />
                                 </th>
                             @endif
-                            <th class="px-6 py-4 text-left text-xs font-semibold tracking-wider text-gray-500 uppercase">
+                            <th class="px-6 py-3.5 text-left text-[11px] font-medium tracking-wider text-[#62666d] uppercase dark:text-[#8a8f98]">
                                 Title
                             </th>
-                            <th class="px-6 py-4 text-left text-xs font-semibold tracking-wider text-gray-500 uppercase">
+                            <th class="px-6 py-3.5 text-left text-[11px] font-medium tracking-wider text-[#62666d] uppercase dark:text-[#8a8f98]">
                                 Status
                             </th>
-                            <th class="px-6 py-4 text-left text-xs font-semibold tracking-wider text-gray-500 uppercase">
+                            <th class="px-6 py-3.5 text-left text-[11px] font-medium tracking-wider text-[#62666d] uppercase dark:text-[#8a8f98]">
                                 Published by
                             </th>
-                            <th class="px-6 py-4 text-left text-xs font-semibold tracking-wider text-gray-500 uppercase">
+                            <th class="px-6 py-3.5 text-left text-[11px] font-medium tracking-wider text-[#62666d] uppercase dark:text-[#8a8f98]">
                                 Published
                             </th>
-                            <th class="px-6 py-4 text-right text-xs font-semibold tracking-wider text-gray-500 uppercase">
+                            <th class="px-6 py-3.5 text-right text-[11px] font-medium tracking-wider text-[#62666d] uppercase dark:text-[#8a8f98]">
                                 Actions
                             </th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100 dark:divide-white/10">
+                    <tbody class="divide-y divide-gray-100 dark:divide-[#23252a]">
                         @forelse ($posts as $post)
                             <tr
                                 data-post-row
@@ -134,7 +134,7 @@
                                 @if ($canUpdate)
                                     x-on:contextmenu.prevent="openMenu($event, {{ $post->id }}, '{{ route('admin.posts.status', $post) }}')"
                                 @endif
-                                class="transition-colors duration-200 hover:bg-gray-50 dark:hover:bg-white/5"
+                                class="transition-colors duration-150 hover:bg-[#f5f6f6]/70 dark:hover:bg-[#18191a]/80"
                             >
                                 @if ($canUpdate)
                                     <td class="w-10 px-6 py-4">
@@ -142,8 +142,9 @@
                                         <input
                                             type="checkbox"
                                             value="{{ $post->id }}"
-                                            x-model="selected"
-                                            class="h-4 w-4 cursor-pointer rounded border-gray-300 accent-gray-900 dark:border-white/20"
+                                            :checked="selected.includes('{{ $post->id }}')"
+                                            x-on:change="toggleOne('{{ $post->id }}')"
+                                            class="h-4 w-4 cursor-pointer rounded-[5px] border border-gray-300 accent-[#5e6ad2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5e6ad2] dark:border-[#34343a] dark:bg-[#141516] dark:accent-[#828fff] dark:focus-visible:outline-[#828fff]"
                                         />
                                     </td>
                                 @endif
@@ -197,26 +198,15 @@
                                 <td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-300">
                                     {{ $post->published_at?->format('M j, Y') ?? '-' }}
                                 </td>
-                                <td class="flex items-center justify-end gap-3 px-6 py-4 text-right">
-                                    @can('update blog')
-                                        <a
-                                            href="{{ route('admin.posts.edit', $post) }}"
-                                            class="text-sm font-medium text-gray-900 transition-opacity hover:opacity-75 dark:text-white"
-                                        >Edit</a>
-                                    @endcan
-                                    @can('delete blog')
-                                        <form
-                                            action="{{ route('admin.posts.destroy', $post) }}"
-                                            method="POST"
-                                            onsubmit="return confirm('Are you sure you want to delete this post?');"
-                                        >
-                                            @csrf
-                                            @method('DELETE')
-                                            <button class="text-sm font-medium text-red-600 transition-opacity hover:opacity-75 dark:text-red-400">
-                                                Delete
-                                            </button>
-                                        </form>
-                                    @endcan
+                                <td class="px-6 py-4 text-right">
+                                    <x-admin.row-actions
+                                        :edit="route('admin.posts.edit', $post)"
+                                        :edit-ability="'update blog'"
+                                        :delete="route('admin.posts.destroy', $post)"
+                                        :delete-ability="'delete blog'"
+                                        :id="$post->id"
+                                        :confirm-title="'Delete '.$post->title.'?'"
+                                    />
                                 </td>
                             </tr>
                         @empty

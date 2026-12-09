@@ -5,7 +5,7 @@
         $metaImageUrl = media_url($storedImage) ?: null;
     @endphp
 
-    <div class="mx-auto w-full max-w-6xl space-y-6 py-6 sm:space-y-8 sm:py-10">
+    <div class="mx-auto w-full max-w-[1600px] space-y-6 py-6 sm:space-y-8 sm:py-10">
         {{-- Header --}}
         <div class="flex flex-wrap items-start justify-between gap-4">
             <div class="min-w-0 space-y-1">

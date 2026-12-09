@@ -10,6 +10,7 @@ return [
     'user' => 'User',
     'email' => 'Email',
     'roles' => 'Roles',
+    'delete_note' => 'The account, its roles and its open sessions are removed. Bookings and quotes it created are kept.',
     'actions' => 'Actions',
 
     // Form labels

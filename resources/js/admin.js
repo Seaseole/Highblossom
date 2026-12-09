@@ -5,6 +5,7 @@ import { bootReverbAdmin } from './reverb-admin';
 import './password-rules';
 import './admin-sheet';
 import './video-player';
+import './ui-pii';
 
 console.log('Admin JS: Script loaded');
 
@@ -1109,7 +1110,8 @@ document.addEventListener('alpine:init', () => {
         },
 
         rows() {
-            return Array.from(this.$el.querySelectorAll('[data-post-row]'));
+            const root = this.$root || this.$el || document;
+            return Array.from(root.querySelectorAll('[data-post-row]'));
         },
 
         label(postId) {
@@ -1143,14 +1145,29 @@ document.addEventListener('alpine:init', () => {
 
         toggleAll(event) {
             // Checkbox values arrive as strings, so select-all must too or the
-            // x-model comparison leaves every box visually unchecked.
+            // comparison leaves every box visually unchecked.
             this.selected = event.target.checked
-                ? this.rows().map((row) => row.dataset.postId)
+                ? this.rows().map((row) => String(row.dataset.postId))
                 : [];
         },
 
+        toggleOne(postId) {
+            const id = String(postId);
+            if (this.selected.includes(id)) {
+                this.selected = this.selected.filter((item) => item !== id);
+            } else {
+                this.selected = [...this.selected, id];
+            }
+        },
+
         get allSelected() {
-            return this.selected.length > 0 && this.selected.length === this.rows().length;
+            const total = this.rows().length;
+            return total > 0 && this.selected.length === total;
+        },
+
+        get someSelected() {
+            const total = this.rows().length;
+            return this.selected.length > 0 && this.selected.length < total;
         },
 
         openMenu(event, postId, url) {
@@ -2553,13 +2570,15 @@ document.addEventListener('alpine:init', () => {
     /* ---------------------------------------------------------------------
        Top navigation.
 
-       One Alpine root for the whole menu row, because both of its questions belong to
-       the row rather than to a branch: which panel is open, and how many branches the
-       measured width can actually hold. Keys follow the ARIA menu bar pattern — Left and
-       Right between triggers, Down into the panel, Escape back out to the trigger that
-       opened it, Home and End at the ends — and the rows inside the panels are the same
-       row component the rail and the drawer print, so "which row is the current page"
-       stays one computation shared by all three.
+       One Alpine root for the whole menu row, because its question belongs to the row
+       rather than to a branch: which panel is open. Which branches fit, and which wait
+       in the overflow panel, is the server's answer — this root reports the width it was
+       given and draws whatever came back.
+
+       Keys follow the ARIA menu bar pattern — Left and Right between triggers, Down into
+       the panel, Escape back out to the trigger that opened it, Home and End at the ends
+       — and the rows inside the panels are the same row component the rail and the drawer
+       print, so "which row is the current page" stays one computation shared by all three.
 
        Hover opens with intent and closes with a delay. Both halves matter: a pointer
        crossing the bar on its way somewhere else must not throw every panel open in
@@ -2568,161 +2587,99 @@ document.addEventListener('alpine:init', () => {
        --------------------------------------------------------------------- */
     window.Alpine.data('adminMenuBar', () => ({
         open: null,
-        fit: null,
-        forcing: false,
-        slots: [],
-        widths: [],
-        moreWidth: 0,
-        gap: 0,
-        measured: false,
-        measuring: false,
-        remeasure: false,
+        hoverTimer: null,
+        reportTimer: null,
         observer: null,
-        timer: null,
+        onNavigated: null,
+        reported: 0,
 
         HOVER_OPEN_MS: 120,
         HOVER_CLOSE_MS: 250,
+        /* One round trip per breakpoint change, not one per event: a window drag is a
+           dozen size changes and one answer. */
+        REPORT_MS: 150,
+        /* A room change smaller than this almost never moves a whole branch. Skipping it
+           is what keeps a sub-pixel resize from spending a request. */
+        REPORT_EPSILON: 16,
 
-        init() {
-            this.slots = Array.from(this.$el.querySelectorAll('[data-menu-slot]'));
-            this.gap = parseFloat(window.getComputedStyle(this.$el).columnGap) || 0;
-
-            /* The row's own width is the budget, and a ResizeObserver is the only honest way to
-               watch it: this bar can lose room to the window, to the context chip taking a longer
-               page name, or to a language that spells a section name wider — and only one of those
-               is a window resize. Until a measurement exists, a size change is the measurement
-               request: the row below `lg` is `display: none`, so the tick that makes it visible is
-               the first one that can answer anything. */
-            this.observer = new ResizeObserver(() => {
-                this.measured ? this.layout() : this.measure();
-                this.$nextTick(() => this.positionPanel(this.open));
-            });
+init() {
+            /* The row's width is the budget, and it is the one fact the server cannot have: it
+               moves with the window, with the context chip taking a longer page name, and with a
+               language that spells a section name wider — and only one of those is a window
+               resize. A ResizeObserver is the only honest way to watch it; the row below `lg` is
+               `display: none`, so the tick that makes it visible is the first one that can answer
+               anything. */
+            this.observer = new ResizeObserver(() => this.reportRoom());
             this.observer.observe(this.$el);
 
-            this.measure();
+            this.reportRoom();
 
             /* `display=swap` means the first measurement is taken in the fallback face, which is
                not the same width as Geist. Re-measuring when the real one lands is what stops a
                row that fitted at first paint from spilling past the search box a moment later. */
-            document.fonts?.ready.then(() => this.measure());
+            document.fonts?.ready.then(() => this.reportRoom());
+
+            /* The island is re-rendered with the page, and Alpine can re-initialise it mid-swap —
+               the window where a subtree query sees nothing. Asking again after every navigation
+               costs nothing when nothing changed, and is the only recovery if it did. */
+            this.onNavigated = () => {
+                window.setTimeout(() => this.reportRoom(), 0);
+            };
+            document.addEventListener('livewire:navigated', this.onNavigated);
         },
 
         destroy() {
             this.observer?.disconnect();
-            window.clearTimeout(this.timer);
+            window.clearTimeout(this.hoverTimer);
+            window.clearTimeout(this.reportTimer);
+
+            if (this.onNavigated) {
+                document.removeEventListener('livewire:navigated', this.onNavigated);
+                this.onNavigated = null;
+            }
         },
 
-        /* Measure with everything visible, then decide what to hide. A width read off a hidden
-           slot answers zero, which is how an overflow menu ends up holding the entire navigation
-           after a window drag. */
-        async measure() {
-            /* Zeroes are not a small measurement, they are no measurement: a row that recorded
-               them concludes that all seven groups fit in anything, and then prints them at their
-               natural width straight through the search field and the tools cluster. Declining here
-               is safe because whatever makes the row laid out also fires the observer, which asks
-               again. */
+        /* Say how wide the row is, and let the server decide what stands in it.
+
+           Nothing here works out which branches fit: the row is drawn the way the server painted
+           it, and this is the report that keeps the painting honest. Debounced, because a window
+           drag is a dozen size changes and one answer. */
+        reportRoom() {
             if (this.$el.clientWidth === 0) {
-                this.measured = false;
-
+                // Below `lg` the row is `display: none`, and a zero budget is no budget.
                 return;
             }
 
-            /* The observer and the font promise can both ask at once, and two runs interleaved over
-               one `await` hand the second one a row the first has already un-hidden — which is a
-               fresh set of zeroes written over good numbers. The later ask is remembered, not
-               dropped, because it is the one that saw the newest size. */
-            if (this.measuring) {
-                this.remeasure = true;
+            window.clearTimeout(this.reportTimer);
 
-                return;
-            }
+            this.reportTimer = window.setTimeout(() => {
+                const room = this.$el.clientWidth;
 
-            this.measuring = true;
-            this.forcing = true;
-            this.$el.classList.add('is-measuring');
-
-            await this.$nextTick();
-
-            this.widths = this.slots.map((slot) => slot.getBoundingClientRect().width);
-            this.moreWidth = this.$el.querySelector('[data-menu-more]')?.getBoundingClientRect().width || 0;
-
-            this.$el.classList.remove('is-measuring');
-            this.forcing = false;
-            this.measuring = false;
-
-            this.measured = this.widths.some((width) => width > 0);
-
-            this.layout();
-
-            if (this.remeasure) {
-                this.remeasure = false;
-
-                await this.measure();
-            }
-        },
-
-        layout() {
-            if (this.forcing || this.widths.length === 0) {
-                return;
-            }
-
-            const room = Math.floor(this.$el.clientWidth);
-
-            if (room <= 0) {
-                return;
-            }
-
-            const natural = this.widths.reduce((sum, width) => sum + width, 0) + this.gap * (this.widths.length - 1);
-
-            if (natural <= room) {
-                this.fit = this.widths.length;
-
-                return;
-            }
-
-            /* Something has to move, so More has to be affordable before it is chosen: reserve its
-               own width plus the gap that would sit in front of it. Fitting first and discovering
-               afterwards that there was no room left for the pill is the one way this row can hide
-               navigation entirely. */
-            const budget = room - this.moreWidth - this.gap;
-            let used = 0;
-            let fit = 0;
-
-            for (const width of this.widths) {
-                const step = used + width + (used > 0 ? this.gap : 0);
-
-                if (step > budget) {
-                    break;
+                if (room === 0 || Math.abs(room - this.reported) < this.REPORT_EPSILON) {
+                    return;
                 }
 
-                used = step;
-                fit += 1;
+                this.reported = room;
+                this.$wire.report(room, this.branchWidths());
+            }, this.REPORT_MS);
+        },
+
+        /* Every branch's natural width, but only while every branch is in the row. A branch the
+            server has already moved into the overflow panel is not in the document, so its width
+            cannot be read — and an estimate would be a second, worse answer to the same question.
+            Empty is this saying so, and the server keeps the measurement it already has. */
+        branchWidths() {
+            const slots = Array.from(this.$el.querySelectorAll('[data-menu-slot]'));
+            const total = Number(this.$el.dataset.barGroups || 0);
+
+            if (total === 0 || slots.length !== total) {
+                return [];
             }
 
-            this.fit = fit;
+            return slots.map((slot) => Math.round(slot.getBoundingClientRect().width));
         },
 
-        /* Which slots stay in the row. Nothing is hidden before the first measurement, so a
-           browser without script — or one that threw on the way here — still shows the whole
-           navigation instead of quietly dropping the tail. */
-        shows(index) {
-            return this.forcing || this.fit === null || index < this.fit;
-        },
-
-        hasOverflow() {
-            if (this.forcing) {
-                // Laid out but invisible while measured: see `.is-measuring` in admin.css.
-                return true;
-            }
-
-            return this.fit !== null && this.fit < this.slots.length;
-        },
-
-        overflows(index) {
-            return this.hasOverflow() && this.fit !== null && index >= this.fit;
-        },
-
-        isOpen(key) {
+isOpen(key) {
             return this.open === key;
         },
 
@@ -2731,7 +2688,7 @@ document.addEventListener('alpine:init', () => {
         },
 
         openBranch(key) {
-            window.clearTimeout(this.timer);
+            window.clearTimeout(this.hoverTimer);
             this.open = key;
             this.$nextTick(() => this.positionPanel(key));
         },
@@ -2775,8 +2732,8 @@ document.addEventListener('alpine:init', () => {
                 return;
             }
 
-            window.clearTimeout(this.timer);
-            this.timer = window.setTimeout(() => this.openBranch(key), this.HOVER_OPEN_MS);
+            window.clearTimeout(this.hoverTimer);
+            this.hoverTimer = window.setTimeout(() => this.openBranch(key), this.HOVER_OPEN_MS);
         },
 
         hoverOut(event) {
@@ -2784,11 +2741,11 @@ document.addEventListener('alpine:init', () => {
                 return;
             }
 
-            window.clearTimeout(this.timer);
+            window.clearTimeout(this.hoverTimer);
             // Longer leaving than arriving: sliding sideways to the next section passes through the
             // page behind the bar for a frame, and a menu that shuts mid-crossing is a menu nobody
             // can click.
-            this.timer = window.setTimeout(() => this.close(false), this.HOVER_CLOSE_MS);
+            this.hoverTimer = window.setTimeout(() => this.close(false), this.HOVER_CLOSE_MS);
         },
 
         /* There is no pointer-type modifier in Alpine — unrecognised modifiers are dropped unless

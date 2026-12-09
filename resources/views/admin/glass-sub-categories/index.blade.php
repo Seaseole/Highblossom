@@ -1,9 +1,9 @@
 <x-layouts::admin title="Glass Sub-Categories">
-    <div class="mx-auto max-w-5xl space-y-8 py-6 sm:py-10">
+    <div class="mx-auto w-full max-w-[1600px] space-y-8 py-6 sm:py-10">
         <!-- Header -->
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="space-y-1">
-                <h1 class="font-headline text-3xl font-semibold text-gray-900 dark:text-white">Glass Sub-Categories</h1>
+                <h1 class="font-headline text-2xl font-semibold tracking-tight text-gray-900 dark:text-[#f7f8f8] sm:text-3xl">Glass Sub-Categories</h1>
                 <p class="text-gray-500 dark:text-gray-400">Manage detailed sub-categories for glass types.</p>
             </div>
             <a
@@ -14,73 +14,31 @@
             </a>
         </div>
 
-        <!-- Table -->
-        <div class="overflow-x-auto rounded-3xl border border-gray-200 bg-white shadow-sm dark:border-white/10 dark:bg-[#0A0A0F]">
-            <table class="w-full min-w-[800px]">
-                <thead>
-                    <tr class="border-b border-gray-100 dark:border-white/10">
-                        <th class="px-6 py-4 text-left text-xs font-semibold tracking-wider text-gray-500 uppercase">
-                            Name
-                        </th>
-                        <th class="px-6 py-4 text-left text-xs font-semibold tracking-wider text-gray-500 uppercase">
-                            Glass Type
-                        </th>
-                        <th class="px-6 py-4 text-left text-xs font-semibold tracking-wider text-gray-500 uppercase">
-                            Slug
-                        </th>
-                        <th class="px-6 py-4 text-left text-xs font-semibold tracking-wider text-gray-500 uppercase">
-                            Order
-                        </th>
-                        <th class="px-6 py-4 text-left text-xs font-semibold tracking-wider text-gray-500 uppercase">
-                            Status
-                        </th>
-                        <th class="px-6 py-4 text-right text-xs font-semibold tracking-wider text-gray-500 uppercase">
-                            Actions
-                        </th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-gray-100 dark:divide-white/10">
-                    @forelse ($glassSubCategories as $sub)
-                        <tr class="transition-colors duration-200 hover:bg-gray-50 dark:hover:bg-white/5">
-                            <td class="px-6 py-4 text-sm font-medium text-gray-900 dark:text-white">
-                                {{ $sub->name }}
-                            </td>
-                            <td class="px-6 py-4">
-                                <span class="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-800 dark:bg-white/10 dark:text-gray-300">
-                                    {{ $sub->glassType->name }}
-                                </span>
-                            </td>
-                            <td class="px-6 py-4 font-mono text-xs text-gray-500 dark:text-gray-400">
-                                {{ $sub->slug }}
-                            </td>
-                            <td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-300">
-                                {{ $sub->sort_order ?? 0 }}
-                            </td>
-                            <td class="px-6 py-4">
-                                <span class="px-2.5 py-0.5 rounded-full text-xs font-medium {{ $sub->is_active ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400' : 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-400' }}">
-                                    {{ $sub->is_active ? 'Active' : 'Inactive' }}
-                                </span>
-                            </td>
-                            <td class="px-6 py-4 text-right">
-                                <a
-                                    href="{{ route('admin.glass-sub-categories.edit', $sub) }}"
-                                    class="text-sm font-medium text-gray-900 transition-opacity hover:opacity-75 dark:text-white"
-                                >Edit</a>
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="6" class="px-6 py-12 text-center text-gray-500 dark:text-gray-400">
-                                No glass sub-categories found.
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
-
-        @if ($glassSubCategories->hasPages())
-            <div class="mt-4">{{ $glassSubCategories->links() }}</div>
-        @endif
+        {{-- `glass_type_id` needs no declaration: the column ends in `_id` and
+             the model names a `glassType` relation, so the schema resolves it to
+             a picker on its own. It starts behind "Filter" because the glass-type
+             table's "View" link is the usual way in. --}}
+        <livewire:admin.record-table
+            model="App\Models\GlassSubCategory"
+            view="admin.glass-sub-categories.table"
+            ability="manage services"
+            noun="glass sub-categories"
+            search-placeholder="Search glass sub-categories..."
+            default-sort="sort_order"
+            default-direction="asc"
+            :per-page="15"
+            :searchable="['name', 'slug']"
+            :labels="[
+                'is_active' => 'Status',
+                'glass_type_id' => 'Glass type',
+                'sort_order' => 'Order',
+            ]"
+            :selects="[
+                'is_active' => ['1' => 'Active', '0' => 'Inactive'],
+                'glass_type_id' => 'glassType',
+            ]"
+            :optional="['glass_type_id']"
+            :eager-load="['glassType']"
+        />
     </div>
 </x-layouts::admin>

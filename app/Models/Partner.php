@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\CanBeActivated;
 use App\Models\Concerns\HasSortOrder;
 use Database\Factories\PartnerFactory;
 use Highblossom\ContentBlocks\Support\MediaUrl;
@@ -18,6 +19,8 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Partner extends Model
 {
+    use CanBeActivated;
+
     /** @use HasFactory<PartnerFactory> */
     use HasFactory;
 

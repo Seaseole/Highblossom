@@ -1,0 +1,38 @@
+- generic [ref=f1e2]:
+  - complementary [ref=f1e3]:
+    - link "Highblossom Pty Ltd" [ref=f1e6] [cursor=pointer]:
+      - /url: http://127.0.0.1:8123
+    - paragraph [ref=f1e10]: One quick step before you can access your account.
+    - paragraph [ref=f1e11]: © 2026 Highblossom Pty Ltd
+  - main [ref=f1e12]:
+    - generic [ref=f1e13]:
+      - generic [ref=f1e14]:
+        - generic [ref=f1e15]:
+          - heading "Terms & Privacy" [level=1] [ref=f1e16]
+          - paragraph [ref=f1e17]: We haven't recorded your consent yet. Review and accept to continue.
+        - generic [ref=f1e18]:
+          - generic [ref=f1e19]:
+            - generic [ref=f1e20] [cursor=pointer]:
+              - checkbox "I agree to the terms"
+              - generic [ref=f1e25]:
+                - text: I agree to the
+                - link "terms" [ref=f1e26]:
+                  - /url: http://127.0.0.1:8123/terms
+            - generic [ref=f1e27] [cursor=pointer]:
+              - checkbox "I agree to the privacy policy"
+              - generic [ref=f1e32]:
+                - text: I agree to the
+                - link "privacy policy" [ref=f1e33]:
+                  - /url: http://127.0.0.1:8123/privacy
+          - button "Accept & continue" [ref=f1e34] [cursor=pointer]
+        - paragraph [ref=f1e35]: Don't want to accept?
+        - button "Log out" [ref=f1e37] [cursor=pointer]
+        - paragraph
+      - generic [ref=f1e38]:
+        - link "Back to site" [ref=f1e39] [cursor=pointer]:
+          - /url: http://127.0.0.1:8123
+        - navigation "Legal" [ref=f1e42]:
+          - link "Privacy" [ref=f1e43] [cursor=pointer]:
+            - /url: http://127.0.0.1:8123/privacy
+          - link "Terms" [ref=f1e44] [cursor=pointer]:
+            - /url: http://127.0.0.1:8123/terms

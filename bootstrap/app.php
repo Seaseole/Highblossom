@@ -29,6 +29,12 @@ return Application::configure(basePath: dirname(__DIR__))
         then: function () {
             Route::middleware('web')
                 ->group(base_path('routes/admin.php'));
+
+            // Loaded after the admin routes on purpose: the CMS page route is a
+            // single-segment catch-all, and registering it earlier would swallow
+            // `/dashboard` and any other top-level path declared in admin.php.
+            Route::middleware('web')
+                ->group(base_path('routes/pages.php'));
         },
     )
     ->withBroadcasting(

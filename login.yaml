@@ -1,7 +1,7 @@
 - generic [ref=e2]:
   - complementary [ref=e3]:
     - link "Highblossom Pty Ltd" [ref=e6] [cursor=pointer]:
-      - /url: https://highblossom.test
+      - /url: http://127.0.0.1:8123
     - paragraph [ref=e10]: Welcome back. Sign in to access your account and continue where you left off.
     - paragraph [ref=e11]: © 2026 Highblossom Pty Ltd
   - main [ref=e12]:
@@ -19,7 +19,7 @@
             - generic [ref=e25]:
               - generic [ref=e26]: Password
               - link "Forgot password?" [ref=e28] [cursor=pointer]:
-                - /url: https://highblossom.test/forgot-password
+                - /url: http://127.0.0.1:8123/forgot-password
             - generic [ref=e29]:
               - textbox "Password" [ref=e30]:
                 - /placeholder: ••••••••
@@ -33,9 +33,9 @@
             - button "Sign in with Passkey" [ref=e47] [cursor=pointer]
       - generic [ref=e52]:
         - link "Back to site" [ref=e53] [cursor=pointer]:
-          - /url: https://highblossom.test
+          - /url: http://127.0.0.1:8123
         - navigation "Legal" [ref=e56]:
           - link "Privacy" [ref=e57] [cursor=pointer]:
-            - /url: https://highblossom.test/privacy
+            - /url: http://127.0.0.1:8123/privacy
           - link "Terms" [ref=e58] [cursor=pointer]:
-            - /url: https://highblossom.test/terms
+            - /url: http://127.0.0.1:8123/terms

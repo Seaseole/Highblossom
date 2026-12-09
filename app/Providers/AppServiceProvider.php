@@ -31,9 +31,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->app->singleton(SettingsManager::class, SettingsManager::class);
+            $this->app->singleton(SettingsManager::class, SettingsManager::class);
 
-        $this->app->singleton(AvailabilityServiceInterface::class, AvailabilityService::class);
+            $this->app->singleton(AvailabilityServiceInterface::class, AvailabilityService::class);
 
         // Shared for the request so one section is measured at most once, however
         // many times the page, an export, or a card asks for it.
@@ -65,8 +65,6 @@ class AppServiceProvider extends ServiceProvider
     {
         Date::use(CarbonImmutable::class);
 
-        DB::prohibitDestructiveCommands(
-            app()->isProduction(),
-        );
+        DB::prohibitDestructiveCommands(app()->isProduction());
     }
 }

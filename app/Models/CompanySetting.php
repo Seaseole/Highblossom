@@ -5,11 +5,13 @@ declare(strict_types=1);
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Touches;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 use Throwable;
 
 #[Fillable(['key', 'value', 'type'])]
+#[Touches]
 /**
  * Key-value company settings with caching and type casting.
  * Maps to the `company_settings` database table.

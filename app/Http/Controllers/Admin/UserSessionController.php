@@ -109,18 +109,42 @@ final class UserSessionController extends Controller
      */
     private function listing(string $view, array $filters, ?User $user = null): View
     {
+        $scope = $user !== null ? ['user' => $user] : [];
+
         if ($user !== null) {
             $filters['user'] = $user;
         }
 
+        $totalCount = $this->sessions->filtered($scope)->count();
+        $sessions = $this->sessions->filtered($filters)
+            ->paginate((int) config('user-sessions.per_page'))
+            ->withQueryString();
+
         return view($view, [
             'account' => $user,
             'activeCount' => $this->sessions->filtered(array_merge($filters, ['status' => 'active']))->count(),
-            'deviceTypes' => DeviceType::cases(),
+            'filterDefinitions' => [
+                [
+                    'id' => 'status',
+                    'label' => __('admin-sessions.status'),
+                    'options' => [
+                        ['value' => 'active', 'label' => __('admin-sessions.status_active')],
+                        ['value' => 'ended', 'label' => __('admin-sessions.status_ended')],
+                    ],
+                ],
+                [
+                    'id' => 'device',
+                    'label' => __('admin-sessions.device'),
+                    'options' => array_map(fn (DeviceType $type): array => [
+                        'value' => $type->value,
+                        'label' => $type->label(),
+                    ], DeviceType::cases()),
+                ],
+            ],
             'filters' => $filters,
-            'sessions' => $this->sessions->filtered($filters)
-                ->paginate((int) config('user-sessions.per_page'))
-                ->withQueryString(),
+            'resultCount' => $sessions->total(),
+            'sessions' => $sessions,
+            'totalCount' => $totalCount,
         ]);
     }
 }

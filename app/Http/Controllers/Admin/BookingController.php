@@ -18,20 +18,15 @@ use Illuminate\View\View;
 final class BookingController
 {
     /**
-     * Display a paginated list of bookings.
+     * Display the booking list.
+     *
+     * Filtering, sorting and pagination are the RecordTable component's job —
+     * it reads the columns from the schema, so this action only has to hand
+     * the page over.
      */
     public function index(): View
     {
-        $bookings = Booking::with(['inspection', 'user'])
-            ->when(request('status'), fn ($q, $s) => $q->where('status', $s))
-            ->when(request('search'), fn ($q, $s) => $q->where(function ($q) use ($s) {
-                $q->where('client_name', 'like', "%{$s}%")
-                    ->orWhere('client_email', 'like', "%{$s}%");
-            }))
-            ->latest()
-            ->paginate(15);
-
-        return view('admin.bookings.index', compact('bookings'));
+        return view('admin.bookings.index');
     }
 
     /**

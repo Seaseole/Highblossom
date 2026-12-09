@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\CanBeActivated;
 use App\Models\Concerns\HasSortOrder;
 use App\Observers\SitemapObserver;
 use Highblossom\ContentBlocks\Support\MediaUrl;
@@ -26,6 +27,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 #[ObservedBy(SitemapObserver::class)]
 final class GalleryImage extends Model
 {
+    use CanBeActivated;
     use HasSortOrder;
 
     /**
@@ -71,18 +73,6 @@ final class GalleryImage extends Model
     public function sortOrderLabelColumn(): string
     {
         return 'title';
-    }
-
-    /**
-     * Scope query to only include active images.
-     *
-     * @param Builder $query
-     *
-     * @return Builder
-     */
-    public function scopeActive($query)
-    {
-        return $query->where('is_active', true);
     }
 
     /**

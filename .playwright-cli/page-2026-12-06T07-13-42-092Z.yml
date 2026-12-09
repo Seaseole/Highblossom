@@ -1,0 +1,41 @@
+- generic [ref=f6e2]:
+  - complementary [ref=f6e3]:
+    - link "Highblossom Pty Ltd" [ref=f6e6] [cursor=pointer]:
+      - /url: https://highblossom.test
+    - paragraph [ref=f6e10]: Welcome back. Sign in to access your account and continue where you left off.
+    - paragraph [ref=f6e11]: © 2026 Highblossom Pty Ltd
+  - main [ref=f6e12]:
+    - generic [ref=f6e13]:
+      - generic [ref=f6e14]:
+        - generic [ref=f6e15]:
+          - heading "Sign in" [level=1] [ref=f6e16]
+          - paragraph [ref=f6e17]: Enter your credentials to access your account
+        - generic [ref=f6e18]:
+          - generic [ref=f6e19]:
+            - generic [ref=f6e20]: Username or email
+            - textbox "Username or email" [active] [ref=f6e23]:
+              - /placeholder: Username, or you@example.com
+          - generic [ref=f6e24]:
+            - generic [ref=f6e25]:
+              - generic [ref=f6e26]: Password
+              - link "Forgot password?" [ref=f6e28] [cursor=pointer]:
+                - /url: https://highblossom.test/forgot-password
+            - generic [ref=f6e29]:
+              - textbox "Password" [ref=f6e30]:
+                - /placeholder: ••••••••
+              - button "Show password" [ref=f6e31]
+          - generic [ref=f6e35] [cursor=pointer]:
+            - checkbox "Remember me"
+            - generic [ref=f6e40]: Remember me
+          - generic [ref=f6e41]:
+            - button "Sign in" [ref=f6e42] [cursor=pointer]
+            - generic [ref=f6e45]: or
+            - button "Sign in with Passkey" [ref=f6e47] [cursor=pointer]
+      - generic [ref=f6e52]:
+        - link "Back to site" [ref=f6e53] [cursor=pointer]:
+          - /url: https://highblossom.test
+        - navigation "Legal" [ref=f6e56]:
+          - link "Privacy" [ref=f6e57] [cursor=pointer]:
+            - /url: https://highblossom.test/privacy
+          - link "Terms" [ref=f6e58] [cursor=pointer]:
+            - /url: https://highblossom.test/terms

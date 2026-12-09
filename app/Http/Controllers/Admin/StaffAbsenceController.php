@@ -13,13 +13,15 @@ use Illuminate\View\View;
 final class StaffAbsenceController
 {
     /**
-     * Display a paginated list of staff absences.
+     * Display the staff-absence table.
+     *
+     * The filtering, searching and paging all happen inside the
+     * `admin.record-table` component, so the controller only has to hand it the
+     * page.
      */
     public function index(): View
     {
-        $absences = StaffAbsence::query()->latest()->paginate(15);
-
-        return view('admin.absences.index', compact('absences'));
+        return view('admin.absences.index');
     }
 
     /**

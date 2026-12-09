@@ -1,5 +1,5 @@
 <x-layouts::admin title="Booking Details">
-    <div class="mx-auto max-w-5xl space-y-8 py-6 sm:py-10">
+    <div class="mx-auto w-full max-w-[1600px] space-y-8 py-6 sm:py-10">
         <!-- Header -->
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="space-y-1">
@@ -22,50 +22,30 @@
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
             <div class="space-y-8 lg:col-span-2">
                 <!-- Client Information -->
-                <div class="rounded-3xl border border-gray-200 bg-white p-4 sm:p-6 md:p-8 shadow-sm dark:border-white/10 dark:bg-[#0A0A0F]">
+                <div class="rounded-xl border border-gray-200 bg-white p-5 sm:p-6 dark:border-white/10 dark:bg-[#0A0A0F]">
                     <h2 class="mb-6 text-lg font-semibold text-gray-900 dark:text-white">Client Information</h2>
+
+                    {{-- Personal data is masked until asked for: each chip reveals itself for a few
+                         seconds (the bar is the text, so nothing reflows), and the group counts what
+                         is still hidden. Non-personal scheduling rows stay plain. --}}
+                    <x-ui.pii-group label="Client personal data" class="mb-6 space-y-4">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <x-ui.pii-field type="name" :value="$booking->client_name" label="Client name" />
+                            <x-ui.pii-field type="email" :value="$booking->client_email" label="Client email address" />
+                            <x-ui.pii-field type="phone" :value="$booking->client_phone" label="Client phone number" />
+                            @if ($booking->location === 'mobile' && $booking->client_address)
+                                <x-ui.pii-field type="address" :value="$booking->client_address" label="Client address" :seconds="8" />
+                            @endif
+                            @if ($booking->user)
+                                <x-ui.pii-field type="email" :value="$booking->user->email" label="User account email" />
+                            @endif
+                            @if ($booking->prefers_whatsapp)
+                                <span class="rounded bg-emerald-100 px-2 py-0.5 text-[10px] font-medium text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400">Prefers WhatsApp</span>
+                            @endif
+                        </div>
+                    </x-ui.pii-group>
+
                     <dl class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                        <div class="space-y-1">
-                            <dt class="text-xs font-semibold tracking-wider text-gray-500 uppercase">Name</dt>
-                            <dd class="text-sm font-medium text-gray-900 dark:text-white">
-                                {{ $booking->client_name }}
-                            </dd>
-                        </div>
-                        <div class="space-y-1">
-                            <dt class="text-xs font-semibold tracking-wider text-gray-500 uppercase">Email</dt>
-                            <dd class="text-sm font-medium text-gray-900 dark:text-white">
-                                {{ $booking->client_email ?? '—' }}
-                            </dd>
-                        </div>
-                        <div class="space-y-1">
-                            <dt class="text-xs font-semibold tracking-wider text-gray-500 uppercase">Phone</dt>
-                            <dd class="text-sm font-medium text-gray-900 dark:text-white">
-                                {{ $booking->client_phone ?? '—' }}
-                                @if ($booking->prefers_whatsapp)
-                                    <span class="ml-2 rounded bg-emerald-100 px-2 py-0.5 text-[10px] font-medium text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400">Prefers WhatsApp</span>
-                                @endif
-                            </dd>
-                        </div>
-                        @if ($booking->location === 'mobile' && $booking->client_address)
-                            <div class="space-y-1">
-                                <dt class="text-xs font-semibold tracking-wider text-gray-500 uppercase">
-                                    Client Address
-                                </dt>
-                                <dd class="text-sm font-medium text-gray-900 dark:text-white">
-                                    {{ $booking->client_address }}
-                                </dd>
-                            </div>
-                        @endif
-                        @if ($booking->user)
-                            <div class="space-y-1">
-                                <dt class="text-xs font-semibold tracking-wider text-gray-500 uppercase">
-                                    User Account
-                                </dt>
-                                <dd class="text-sm font-medium text-gray-900 dark:text-white">
-                                    {{ $booking->user->email }}
-                                </dd>
-                            </div>
-                        @endif
                         <div class="space-y-1">
                             <dt class="text-xs font-semibold tracking-wider text-gray-500 uppercase">Scheduled At</dt>
                             <dd class="text-sm font-medium text-gray-900 dark:text-white">
@@ -81,16 +61,13 @@
                             <dt class="text-xs font-semibold tracking-wider text-gray-500 uppercase">Location</dt>
                             <dd class="text-sm font-medium text-gray-900 dark:text-white">
                                 {{ $booking->location === 'mobile' ? 'Mobile Service' : ($booking->location ? 'Workshop' : 'TBC') }}
-                                @if ($booking->location === 'mobile' && $booking->client_address)
-                                    <span class="mt-0.5 block text-xs text-gray-500 dark:text-gray-400">{{ $booking->client_address }}</span>
-                                @endif
                             </dd>
                         </div>
                     </dl>
                 </div>
 
                 <!-- Vehicle Details -->
-                <div class="rounded-3xl border border-gray-200 bg-white p-4 sm:p-6 md:p-8 shadow-sm dark:border-white/10 dark:bg-[#0A0A0F]">
+                <div class="rounded-xl border border-gray-200 bg-white p-5 sm:p-6 dark:border-white/10 dark:bg-[#0A0A0F]">
                     <h2 class="mb-6 text-lg font-semibold text-gray-900 dark:text-white">Vehicle Details</h2>
                     <dl class="mb-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
                         <div class="space-y-1">
@@ -132,7 +109,7 @@
                 </div>
 
                 <!-- Inspection Panel -->
-                <div class="space-y-6 rounded-3xl border border-gray-200 bg-white p-4 sm:p-6 md:p-8 shadow-sm dark:border-white/10 dark:bg-[#0A0A0F]">
+                <div class="space-y-6 rounded-xl border border-gray-200 bg-white p-5 sm:p-6 dark:border-white/10 dark:bg-[#0A0A0F]">
                     <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Appointment</h2>
                     @if ($booking->inspection)
                         <div class="space-y-4">
@@ -194,7 +171,7 @@
 
             <div class="space-y-8">
                 <!-- Status Card -->
-                <div class="space-y-6 rounded-3xl border border-gray-200 bg-white p-4 sm:p-6 md:p-8 shadow-sm dark:border-white/10 dark:bg-[#0A0A0F]">
+                <div class="space-y-6 rounded-xl border border-gray-200 bg-white p-5 sm:p-6 dark:border-white/10 dark:bg-[#0A0A0F]">
                     <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Status</h2>
                     @php
                         $statusColors = [
@@ -237,7 +214,7 @@
                         @endif
                         <button
                             type="submit"
-                            class="w-full rounded-full bg-gray-900 px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:bg-gray-800 active:scale-[0.98] dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100"
+                            class="w-full rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:bg-[var(--accent-hover)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/50"
                         >
                             Update Status
                         </button>
@@ -245,7 +222,7 @@
                 </div>
 
                 <!-- Pricing Card -->
-                <div class="space-y-6 rounded-3xl border border-gray-200 bg-white p-4 sm:p-6 md:p-8 shadow-sm dark:border-white/10 dark:bg-[#0A0A0F]">
+                <div class="space-y-6 rounded-xl border border-gray-200 bg-white p-5 sm:p-6 dark:border-white/10 dark:bg-[#0A0A0F]">
                     <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Pricing</h2>
                     <form action="{{ route('admin.bookings.update', $booking) }}" method="POST" class="space-y-4">
                         @csrf
@@ -272,7 +249,7 @@
                 </div>
 
                 <!-- Activity Card -->
-                <div class="space-y-6 rounded-3xl border border-gray-200 bg-white p-4 sm:p-6 md:p-8 shadow-sm dark:border-white/10 dark:bg-[#0A0A0F]">
+                <div class="space-y-6 rounded-xl border border-gray-200 bg-white p-5 sm:p-6 dark:border-white/10 dark:bg-[#0A0A0F]">
                     <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
                         {{ __('admin-bookings.activity') }}
                     </h2>

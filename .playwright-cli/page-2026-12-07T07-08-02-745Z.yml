@@ -1,0 +1,119 @@
+- generic [active] [ref=f19e1]:
+  - link "Skip to content" [ref=f19e2] [cursor=pointer]:
+    - /url: "#admin-content"
+  - generic [ref=f19e3]:
+    - generic [ref=f19e6]:
+      - region "Company" [ref=f19e7]:
+        - link "Highblossom Pty Ltd, go to homepage" [ref=f19e8] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f19e12]: Highblossom Pty Ltd
+      - navigation "Admin navigation" [ref=f19e13]:
+        - button "Overview section" [ref=f19e15]:
+          - generic [ref=f19e18]: Overview
+        - button "Bookings section" [ref=f19e22]:
+          - generic [ref=f19e25]: Bookings
+        - generic [ref=f19e28]:
+          - button "Content section" [expanded] [ref=f19e29]:
+            - generic [ref=f19e33]: Content
+          - generic [ref=f19e37]:
+            - link "Pages" [ref=f19e38] [cursor=pointer]:
+              - /url: /admin/pages
+            - link "Navigation" [ref=f19e40] [cursor=pointer]:
+              - /url: /admin/navigation
+            - link "About Us" [ref=f19e42] [cursor=pointer]:
+              - /url: /admin/about-us
+            - link "Testimonials" [ref=f19e44] [cursor=pointer]:
+              - /url: /admin/testimonials
+            - link "Services" [ref=f19e46] [cursor=pointer]:
+              - /url: /admin/services
+            - link "Service Types" [ref=f19e48] [cursor=pointer]:
+              - /url: /admin/service-types
+            - link "Glass Types" [ref=f19e50] [cursor=pointer]:
+              - /url: /admin/glass-types
+            - link "Glass Sub-Categories" [ref=f19e52] [cursor=pointer]:
+              - /url: /admin/glass-sub-categories
+            - link "Gallery" [ref=f19e54] [cursor=pointer]:
+              - /url: /admin/gallery
+            - link "Gallery Categories" [ref=f19e56] [cursor=pointer]:
+              - /url: /admin/gallery-categories
+            - link "Gallery Settings" [ref=f19e58] [cursor=pointer]:
+              - /url: /admin/gallery/settings
+            - link "Partners" [ref=f19e60] [cursor=pointer]:
+              - /url: /admin/partners
+            - link "Staff" [ref=f19e62] [cursor=pointer]:
+              - /url: /admin/staff
+            - link "Messages" [ref=f19e64] [cursor=pointer]:
+              - /url: /admin/contact-messages
+        - button "Blog section" [ref=f19e67]:
+          - generic [ref=f19e70]: Blog
+        - button "Team & Access section" [ref=f19e74]:
+          - generic [ref=f19e77]: Team & Access
+        - button "Media section" [ref=f19e81]:
+          - generic [ref=f19e84]: Media
+        - button "System section" [ref=f19e88]:
+          - generic [ref=f19e92]: System
+    - generic [ref=f19e95]:
+      - banner [ref=f19e96]:
+        - generic [ref=f19e97]:
+          - button "Collapse navigation" [expanded] [ref=f19e98] [cursor=pointer]
+          - paragraph [ref=f19e102]:
+            - generic [ref=f19e103]: Current page
+            - generic [ref=f19e104]: Highblossom Pty Ltd
+            - generic [ref=f19e107]:
+              - generic [ref=f19e108]: Content
+              - generic [aria-hidden] [ref=f19e109]: /
+            - generic [ref=f19e110]: Glass Types
+        - generic [ref=f19e112]:
+          - button "Search Ctrl K" [ref=f19e114] [cursor=pointer]:
+            - generic [ref=f19e117]: Search
+            - generic [ref=f19e118]:
+              - generic [ref=f19e119]: Ctrl
+              - text: K
+          - button "Create something new" [ref=f19e121] [cursor=pointer]
+          - button "Waiting queues, 16 waiting" [ref=f19e125] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f19e128]: "16"
+            - generic [ref=f19e129]: 16 waiting
+          - button "Enter full screen" [ref=f19e130] [cursor=pointer]
+          - 'button "Theme: System" [ref=f19e134] [cursor=pointer]'
+          - link "View the public site in a new tab" [ref=f19e137] [cursor=pointer]:
+            - /url: /
+          - button "PQ 2FA Inactive Pill QA , account menu" [ref=f19e141]:
+            - generic [ref=f19e142]:
+              - generic [ref=f19e143]: PQ
+              - generic "2FA Inactive" [ref=f19e145]
+            - generic [ref=f19e147]:
+              - text: Pill QA
+              - generic [ref=f19e148]: ", account menu"
+      - main [ref=f19e152]:
+        - generic [ref=f19e154]:
+          - generic [ref=f19e155]:
+            - generic [ref=f19e156]:
+              - heading "Edit Glass Type" [level=1] [ref=f19e157]
+              - paragraph [ref=f19e158]: Modify the glass variant details.
+            - link "Back to Glass Types" [ref=f19e159] [cursor=pointer]:
+              - /url: http://127.0.0.1:8123/admin/glass-types
+          - generic [ref=f19e160]:
+            - generic [ref=f19e161]:
+              - generic [ref=f19e163]:
+                - generic [ref=f19e164]: Name
+                - textbox [ref=f19e165]: Rear Window
+              - generic [ref=f19e166]:
+                - generic [ref=f19e167]:
+                  - heading "Sub-Categories" [level=3] [ref=f19e168]
+                  - button "+ Add Sub-Category" [ref=f19e169]
+                - generic [ref=f19e171]:
+                  - generic [ref=f19e172]:
+                    - generic [ref=f19e173]: Passenger Rear Door
+                    - generic [ref=f19e174]: passenger-rear-door
+                  - generic [ref=f19e175]:
+                    - button "Edit" [ref=f19e176]
+                    - button "Delete" [ref=f19e180]
+            - generic [ref=f19e185]:
+              - generic [ref=f19e187]:
+                - generic [ref=f19e188]: Sort Order
+                - spinbutton "Sort Order" [ref=f19e189]: "1"
+                - paragraph [ref=f19e190]: Next free number is 3. Leave the field blank to take it automatically; deactivating a record never frees its number.
+              - generic [ref=f19e191] [cursor=pointer]:
+                - checkbox "Visible" [checked]
+                - generic [ref=f19e196]: Visible
+              - button "Update Glass Type" [ref=f19e197]

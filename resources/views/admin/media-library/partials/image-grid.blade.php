@@ -1,7 +1,7 @@
 <input
     type="text"
     name="search"
-    placeholder="{{ __('Search images...') }}"
+    placeholder="{{ __('Search images…') }}"
     hx-get="{{ route('admin.media-library.index') }}"
     hx-trigger="keyup changed delay:300ms"
     hx-target="#image-grid"
@@ -9,7 +9,7 @@
     class="admin-form-input w-full"
     value="{{ request()->search }}"
 />
-<div id="search-loading" class="text-admin-text-muted mt-2 hidden text-sm">Searching...</div>
+<div id="search-loading" class="text-admin-text-muted mt-2 hidden text-sm">Searching…</div>
 
 <div id="image-grid" class="grid grid-cols-2 gap-6 p-2 md:grid-cols-4">
     @foreach ($images as $image)

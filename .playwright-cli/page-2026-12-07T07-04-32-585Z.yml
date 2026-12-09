@@ -1,0 +1,137 @@
+- generic [active] [ref=f8e1]:
+  - link "Skip to content" [ref=f8e2] [cursor=pointer]:
+    - /url: "#admin-content"
+  - generic [ref=f8e3]:
+    - generic [ref=f8e6]:
+      - region "Company" [ref=f8e7]:
+        - link "Highblossom Pty Ltd, go to homepage" [ref=f8e8] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f8e12]: Highblossom Pty Ltd
+      - navigation "Admin navigation" [ref=f8e13]:
+        - button "Overview section" [ref=f8e15]:
+          - generic [ref=f8e18]: Overview
+        - button "Bookings section" [ref=f8e22]:
+          - generic [ref=f8e25]: Bookings
+        - generic [ref=f8e28]:
+          - button "Content section" [expanded] [ref=f8e29]:
+            - generic [ref=f8e33]: Content
+          - generic [ref=f8e37]:
+            - link "Pages" [ref=f8e38] [cursor=pointer]:
+              - /url: /admin/pages
+            - link "Navigation" [ref=f8e40] [cursor=pointer]:
+              - /url: /admin/navigation
+            - link "About Us" [ref=f8e42] [cursor=pointer]:
+              - /url: /admin/about-us
+            - link "Testimonials" [ref=f8e44] [cursor=pointer]:
+              - /url: /admin/testimonials
+            - link "Services" [ref=f8e46] [cursor=pointer]:
+              - /url: /admin/services
+            - link "Service Types" [ref=f8e48] [cursor=pointer]:
+              - /url: /admin/service-types
+            - link "Glass Types" [ref=f8e50] [cursor=pointer]:
+              - /url: /admin/glass-types
+            - link "Glass Sub-Categories" [ref=f8e52] [cursor=pointer]:
+              - /url: /admin/glass-sub-categories
+            - link "Gallery" [ref=f8e54] [cursor=pointer]:
+              - /url: /admin/gallery
+            - link "Gallery Categories" [ref=f8e56] [cursor=pointer]:
+              - /url: /admin/gallery-categories
+            - link "Gallery Settings" [ref=f8e58] [cursor=pointer]:
+              - /url: /admin/gallery/settings
+            - link "Partners" [ref=f8e60] [cursor=pointer]:
+              - /url: /admin/partners
+            - link "Staff" [ref=f8e62] [cursor=pointer]:
+              - /url: /admin/staff
+            - link "Messages" [ref=f8e64] [cursor=pointer]:
+              - /url: /admin/contact-messages
+        - button "Blog section" [ref=f8e67]:
+          - generic [ref=f8e70]: Blog
+        - button "Team & Access section" [ref=f8e74]:
+          - generic [ref=f8e77]: Team & Access
+        - button "Media section" [ref=f8e81]:
+          - generic [ref=f8e84]: Media
+        - button "System section" [ref=f8e88]:
+          - generic [ref=f8e92]: System
+    - generic [ref=f8e95]:
+      - banner [ref=f8e96]:
+        - generic [ref=f8e97]:
+          - button "Collapse navigation" [expanded] [ref=f8e98] [cursor=pointer]
+          - paragraph [ref=f8e102]:
+            - generic [ref=f8e103]: Current page
+            - generic [ref=f8e104]: Highblossom Pty Ltd
+            - generic [ref=f8e107]:
+              - generic [ref=f8e108]: Content
+              - generic [aria-hidden] [ref=f8e109]: /
+            - generic [ref=f8e110]: Glass Types
+        - generic [ref=f8e112]:
+          - button "Search Ctrl K" [ref=f8e114] [cursor=pointer]:
+            - generic [ref=f8e117]: Search
+            - generic [ref=f8e118]:
+              - generic [ref=f8e119]: Ctrl
+              - text: K
+          - button "Create something new" [ref=f8e121] [cursor=pointer]
+          - button "Waiting queues, 16 waiting" [ref=f8e125] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f8e128]: "16"
+            - generic [ref=f8e129]: 16 waiting
+          - button "Enter full screen" [ref=f8e130] [cursor=pointer]
+          - 'button "Theme: System" [ref=f8e134] [cursor=pointer]'
+          - link "View the public site in a new tab" [ref=f8e137] [cursor=pointer]:
+            - /url: /
+          - button "PQ 2FA Inactive Pill QA , account menu" [ref=f8e141]:
+            - generic [ref=f8e142]:
+              - generic [ref=f8e143]: PQ
+              - generic "2FA Inactive" [ref=f8e145]
+            - generic [ref=f8e147]:
+              - text: Pill QA
+              - generic [ref=f8e148]: ", account menu"
+      - main [ref=f8e152]:
+        - generic [ref=f8e154]:
+          - generic [ref=f8e155]:
+            - generic [ref=f8e156]:
+              - heading "Glass Types" [level=1] [ref=f8e157]
+              - paragraph [ref=f8e158]: Manage the glass variants used in automotive work.
+            - link "Create Glass Type" [ref=f8e159] [cursor=pointer]:
+              - /url: http://127.0.0.1:8123/admin/glass-types/create
+          - search [ref=f8e160]:
+            - searchbox "Search glass types..." [ref=f8e162]
+            - group "Filters"
+            - generic:
+              - status
+          - table [ref=f8e164]:
+            - rowgroup [ref=f8e165]:
+              - row [ref=f8e166]:
+                - columnheader "Name" [ref=f8e167]
+                - columnheader "Slug" [ref=f8e168]
+                - columnheader "Sub-Categories" [ref=f8e169]
+                - columnheader "Order" [ref=f8e170]
+                - columnheader "Status" [ref=f8e171]
+                - columnheader "Actions" [ref=f8e172]
+            - rowgroup [ref=f8e173]:
+              - row [ref=f8e174]:
+                - cell "Rear Window" [ref=f8e175]
+                - cell "rear-window" [ref=f8e176]
+                - cell "1 View" [ref=f8e177]:
+                  - generic [ref=f8e178]:
+                    - generic [ref=f8e179]: "1"
+                    - link "View" [ref=f8e180] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8123/admin/glass-sub-categories?glass_type_id=3
+                - cell "1" [ref=f8e181]
+                - cell [ref=f8e182]:
+                  - button "Active" [ref=f8e183] [cursor=pointer]
+                - cell [ref=f8e184]:
+                  - generic [ref=f8e185]:
+                    - link "Edit" [ref=f8e186] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8123/admin/glass-types/3/edit
+                    - button "Delete" [ref=f8e190]
+              - row [ref=f8e194]:
+                - cell "Windscreen" [ref=f8e195]
+                - cell "windscreen" [ref=f8e196]
+                - cell "0" [ref=f8e197]
+                - cell "2" [ref=f8e200]
+                - cell [ref=f8e201]:
+                  - button "Active" [ref=f8e202] [cursor=pointer]
+                - cell [ref=f8e203]:
+                  - generic [ref=f8e204]:
+                    - link "Edit" [ref=f8e205] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8123/admin/glass-types/4/edit
+                    - button "Delete" [ref=f8e209]

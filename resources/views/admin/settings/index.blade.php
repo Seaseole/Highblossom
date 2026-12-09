@@ -8,8 +8,12 @@
         // Only the fields a person edits go into a slide. The derived widths, the dimensions and
         // the placeholder colour are the server's to recompute from the photograph on every save,
         // so echoing them into the form would only invite them to be posted back.
+        // A closure, not the 'is_array' string: Collection::filter() hands its callback
+        // ($value, $key), and the bare is_array() takes exactly one argument, so the string form
+        // throws ArgumentCountError the moment there is a slide to filter. An empty deck never
+        // invokes the callback, which is why this only surfaced once Cinematic had a photograph.
         $heroSlidesState = collect(old('home_hero_slides', $settings['home_hero_slides'] ?? []))
-            ->filter('is_array')
+            ->filter(fn (mixed $slide): bool => is_array($slide))
             ->map(fn (array $slide, int $index): array => [
                 'key' => 'hero-slide-'.$index,
                 'word' => (string) ($slide['word'] ?? ''),
@@ -28,7 +32,7 @@
             ->all();
 
         $heroStatsState = collect(old('home_hero_stats', $settings['home_hero_stats'] ?? []))
-            ->filter('is_array')
+            ->filter(fn (mixed $stat): bool => is_array($stat))
             ->map(fn (array $stat, int $index): array => [
                 'key' => 'hero-stat-'.$index,
                 'label' => (string) ($stat['label'] ?? ''),
@@ -998,7 +1002,7 @@
                         }
                     @endphp
 
-                    <x-sheet.block title="Hero Layout" note="Which hero the homepage opens with. Cinematic only takes effect once at least one slide has a photograph.">
+                    <x-sheet.block title="Hero Layout" note="Which hero the homepage opens with. All six are drawn from the same tagline, hero photograph and button; a layout whose material is missing falls back to Classic.">
                         {{-- The marker that tells the server this screen owns the hero. Removing
                              the last slide leaves no inputs behind, and "no inputs" would
                              otherwise read as "this form never mentioned slides". --}}
@@ -1007,12 +1011,13 @@
                         <x-sheet.field
                             label="Hero style"
                             key="home_hero_style"
-                            hint="Classic draws the hero the site has always had. Cinematic replaces the contents of the page header only, and only while a slide holds a photograph."
+                            hint="The reference for each layout is printed on its tile. Only the contents of the page header change — every section below it stays where it is."
                             stack="true"
                         >
-                            <div class="hb-samples">
+                            <div class="hb-samples hb-samples--hero">
                                 @foreach (\App\Enums\HeroStyle::options() as $style)
-                                    <label class="hb-sample">
+                                    @php($reference = $style->reference())
+                                    <label @class(['hb-sample', 'hb-sample--shot' => filled($reference)])>
                                         <input
                                             type="radio"
                                             name="home_hero_style"
@@ -1020,34 +1025,49 @@
                                             x-model="heroStyle"
                                         />
                                         <span class="hb-sample__face">
-                                            <span class="block w-full text-gray-300 dark:text-white/20" aria-hidden="true">
-                                                @if ($style === \App\Enums\HeroStyle::Cinematic)
-                                                    {{-- A card with a word behind a subject and a bar
-                                                         of counters under it. --}}
-                                                    <svg class="h-16 w-full" fill="none" viewBox="0 0 120 56" preserveAspectRatio="none">
-                                                        <rect class="stroke-current" x="0.75" y="0.75" width="118.5" height="54.5" rx="8" stroke-width="1.5" />
-                                                        <text class="fill-current" x="60" y="34" font-size="22" font-weight="800" text-anchor="middle" fill-opacity=".55">Aa</text>
-                                                        <circle class="fill-current" cx="78" cy="30" r="14" fill-opacity=".8" />
-                                                        <rect class="fill-current" x="10" y="42" width="22" height="4" rx="2" fill-opacity=".7" />
-                                                        <rect class="fill-current" x="38" y="42" width="22" height="4" rx="2" fill-opacity=".7" />
-                                                        <rect class="fill-current" x="92" y="42" width="18" height="6" rx="3" fill-opacity=".7" />
-                                                    </svg>
-                                                @else
-                                                    {{-- One band of text over one photograph. --}}
-                                                    <svg class="h-16 w-full" fill="none" viewBox="0 0 120 56" preserveAspectRatio="none">
-                                                        <rect class="stroke-current" x="0.75" y="0.75" width="118.5" height="54.5" rx="8" stroke-width="1.5" />
-                                                        <rect class="fill-current" x="26" y="18" width="68" height="6" rx="3" fill-opacity=".8" />
-                                                        <rect class="fill-current" x="36" y="28" width="48" height="4" rx="2" fill-opacity=".5" />
-                                                        <rect class="fill-current" x="44" y="38" width="32" height="8" rx="4" fill-opacity=".8" />
-                                                    </svg>
-                                                @endif
-                                            </span>
-                                            <span class="hb-sample__word">{{ $style->label() }}</span>
-                                            <span class="hb-sample__sub">{{ $style->description() }}</span>
+                                            @if (filled($reference))
+                                                {{-- The supplied reference for this layout, scaled
+                                                     down. A drawn approximation would only be a
+                                                     second thing to keep in step. --}}
+                                                <img
+                                                    src="{{ asset($reference) }}"
+                                                    alt=""
+                                                    aria-hidden="true"
+                                                    class="hb-sample__shot"
+                                                    width="480"
+                                                    height="480"
+                                                    loading="lazy"
+                                                    decoding="async"
+                                                />
+                                            @else
+                                                {{-- Classic has no reference sheet: one band of text
+                                                     over one photograph, centred. --}}
+                                                <svg class="hb-sample__art" fill="none" viewBox="0 0 120 120" aria-hidden="true">
+                                                    <rect class="stroke-current" x="0.75" y="0.75" width="118.5" height="118.5" rx="10" stroke-width="1.5" />
+                                                    {{-- A photograph with the copy centred on it: the one thing
+                                                         this layout does that the other five do not. --}}
+                                                    <rect class="fill-current" x="10" y="10" width="100" height="100" rx="7" fill-opacity=".1" />
+                                                    <circle class="fill-current" cx="60" cy="36" r="15" fill-opacity=".16" />
+                                                    <rect class="fill-current" x="26" y="62" width="68" height="7" rx="3.5" fill-opacity=".8" />
+                                                    <rect class="fill-current" x="36" y="74" width="48" height="4" rx="2" fill-opacity=".45" />
+                                                    <rect class="fill-current" x="44" y="86" width="32" height="9" rx="4.5" fill-opacity=".75" />
+                                                </svg>
+                                            @endif
                                         </span>
+                                        <span class="hb-sample__word">{{ $style->label() }}</span>
+                                        <span class="hb-sample__sub">{{ $style->description() }}</span>
                                     </label>
                                 @endforeach
                             </div>
+
+                            {{-- What the chosen layout still needs. Printed only for the style that
+                                 needs it, so the note never becomes a wall of conditionals. --}}
+                            <p class="hb-sample__sub hb-hero-note" x-show="heroStyle === 'cinematic'">
+                                Cinematic needs at least one slide with a photograph. With none, the homepage quietly uses Classic.
+                            </p>
+                            <p class="hb-sample__sub hb-hero-note" x-show="heroStyle === 'split' || heroStyle === 'editorial'">
+                                This layout is built around a photograph. Set a Hero Image below — or give Cinematic a slide — or the homepage quietly uses Classic.
+                            </p>
 
                             @error('home_hero_style')
                                 <p class="hb-error">{{ $message }}</p>
@@ -1250,8 +1270,8 @@
 
                     <x-sheet.block
                         title="Hero Counters"
-                        note="Up to three, bottom-left of the card. A number counts up from zero on the first view; anything else is shown exactly as typed."
-                        x-show="heroStyle === 'cinematic'"
+                        note="Up to three. A number counts up from zero on the first view; anything else is shown exactly as typed. Classic ignores them."
+                        x-show="['split', 'typography', 'editorial', 'cinematic'].includes(heroStyle)"
                     >
                         <x-sheet.field label="Counters" stack="true">
                             <div class="hb-repeat">
@@ -1313,8 +1333,7 @@
 
                     <x-sheet.block
                         title="Hero Defaults"
-                        note="The button a slide falls back to, and whether the deck advances by itself."
-                        x-show="heroStyle === 'cinematic'"
+                        note="The button every hero falls back to, and — for the card only — whether its slides advance by themselves."
                     >
                         <x-sheet.input
                             label="Default Button Label"
@@ -1335,6 +1354,7 @@
                             label="Advance slides automatically"
                             for="home_hero_autoplay"
                             key="home_hero_autoplay"
+                            x-show="heroStyle === 'cinematic'"
                             hint="Every seven seconds, pausing on hover, on focus and on a hidden tab. Switched off, the visitor drives — and anyone who has reduced motion set in their system never sees it move at all."
                         >
                             <label class="hb-switch">

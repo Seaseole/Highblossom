@@ -10,10 +10,12 @@ use App\Http\Requests\Content\StoreBlockContentRequest;
 use App\Models\Category;
 use App\Models\Post;
 use App\Models\Tag;
+use App\Models\User;
 use App\Services\PostService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 /**
@@ -26,20 +28,68 @@ final class PostController
     ) {}
 
     /**
-     * Display a paginated list of blog posts, optionally filtered by author.
+     * Display a paginated, filterable list of blog posts.
      */
     public function index(Request $request): View
     {
+        foreach (['status', 'user'] as $filter) {
+            if ($request->filled($filter) && ! is_array($request->input($filter))) {
+                $request->merge([$filter => [$request->input($filter)]]);
+            }
+        }
+
+        $authors = User::query()->orderBy('name')->get(['id', 'name']);
+
+        $filters = $request->validate([
+            'search' => ['nullable', 'string', 'max:100'],
+            'status' => ['nullable', 'array'],
+            'status.*' => ['required', 'string', Rule::in(Post::STATUSES)],
+            'user' => ['nullable', 'array'],
+            'user.*' => ['required', 'integer', Rule::in($authors->pluck('id'))],
+        ]);
+
+        $search = trim($filters['search'] ?? '');
+        $statuses = $filters['status'] ?? [];
+        $authorIds = $filters['user'] ?? [];
+
         $posts = Post::with(['author', 'categories', 'tags'])
-            ->when($request->integer('user'), fn ($query, int $userId) => $query->where('user_id', $userId))
+            ->when($statuses, fn ($query, array $values) => $query->whereIn('status', $values))
+            ->when($authorIds, fn ($query, array $values) => $query->whereIn('user_id', $values))
+            ->when($search, fn ($query, string $value) => $query->where(function ($query) use ($value): void {
+                $query->where('title', 'like', "%{$value}%")
+                    ->orWhere('slug', 'like', "%{$value}%");
+            }))
             ->latest()
             ->paginate(15)
             ->withQueryString();
 
-        return view('admin.blog.posts.index', [
-            'posts' => $posts,
-            'authorFilter' => $request->integer('user') ?: null,
-        ]);
+        $statusCounts = Post::query()->selectRaw('status, COUNT(*) as aggregate')->groupBy('status')->pluck('aggregate', 'status');
+        $authorCounts = Post::query()->selectRaw('user_id, COUNT(*) as aggregate')->groupBy('user_id')->pluck('aggregate', 'user_id');
+        $totalCount = (int) $statusCounts->sum();
+
+        $filterDefinitions = [
+            [
+                'id' => 'status',
+                'label' => 'Status',
+                'options' => array_map(fn (string $status): array => [
+                    'value' => $status,
+                    'label' => ucfirst($status),
+                    'count' => (int) ($statusCounts[$status] ?? 0),
+                ], Post::STATUSES),
+            ],
+            [
+                'id' => 'user',
+                'label' => 'Author',
+                'optional' => true,
+                'options' => $authors->map(fn (User $author): array => [
+                    'value' => $author->id,
+                    'label' => $author->name,
+                    'count' => (int) ($authorCounts[$author->id] ?? 0),
+                ])->all(),
+            ],
+        ];
+
+        return view('admin.blog.posts.index', compact('posts', 'filterDefinitions', 'totalCount'));
     }
 
     /**

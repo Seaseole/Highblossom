@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\CanBeActivated;
 use App\Models\Concerns\HasSortOrder;
 use Highblossom\ContentBlocks\Support\MediaUrl;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -17,6 +18,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 final class Service extends Model
 {
+    use CanBeActivated;
     use HasSortOrder;
 
     protected $casts = [
@@ -31,18 +33,6 @@ final class Service extends Model
     public function sortOrderLabelColumn(): string
     {
         return 'title';
-    }
-
-    /**
-     * Scope query to only include active services.
-     *
-     * @param Builder $query
-     *
-     * @return Builder
-     */
-    public function scopeActive($query)
-    {
-        return $query->where('is_active', true);
     }
 
     /**

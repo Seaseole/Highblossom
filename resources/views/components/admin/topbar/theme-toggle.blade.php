@@ -23,6 +23,8 @@
         type="button"
         x-ref="trigger"
         @click="toggle()"
+        @keydown.down.prevent="show()"
+        @keydown.up.prevent="show(true)"
         :aria-expanded="open.toString()"
         aria-haspopup="menu"
         aria-controls="theme-menu"
@@ -30,8 +32,11 @@
         title="Theme"
         class="admin-bar-btn inline-flex"
     >
+        {{-- Icon mirrors the chosen mode: sun = light, moon = dark, monitor = system. `x-cloak`
+             is what keeps all three out of the frame before Alpine boots, the same as the
+             public site's own toggle. --}}
         @foreach ($options as $value => $option)
-            <x-ui.icon :name="$option['icon']" size="sm" x-show="$store.adminNav.theme === '{{ $value }}'" />
+            <x-ui.icon :name="$option['icon']" size="sm" x-cloak x-show="$store.adminNav.theme === '{{ $value }}'" />
         @endforeach
     </button>
 
@@ -39,9 +44,9 @@
         id="theme-menu"
         x-cloak
         x-show="open"
-        x-transition:enter="transition ease-out duration-150"
-        x-transition:enter-start="opacity-0 translate-y-1"
-        x-transition:leave="transition ease-in duration-100"
+        x-transition:enter="transition ease-out duration-150 motion-reduce:transition-opacity"
+        x-transition:enter-start="opacity-0 translate-y-1 motion-reduce:translate-y-0"
+        x-transition:leave="transition ease-in duration-100 motion-reduce:transition-opacity"
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
         @click.outside="close(false)"

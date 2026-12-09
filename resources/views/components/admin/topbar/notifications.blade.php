@@ -15,6 +15,8 @@
         type="button"
         x-ref="trigger"
         @click="toggle()"
+        @keydown.down.prevent="show()"
+        @keydown.up.prevent="show(true)"
         :aria-expanded="open.toString()"
         aria-haspopup="menu"
         aria-controls="notifications-menu"

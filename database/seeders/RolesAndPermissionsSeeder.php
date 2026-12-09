@@ -81,6 +81,17 @@ class RolesAndPermissionsSeeder extends Seeder
             'view system overview',
             'export system overview',
 
+            // Analytics
+            'view analytics',
+
+            // Pages (CMS)
+            'view pages',
+            'create pages',
+            'update pages',
+            'delete pages',
+            'publish pages',
+            'manage navigation',
+
             // dashboard
             'view dashboard',
 
@@ -118,6 +129,13 @@ class RolesAndPermissionsSeeder extends Seeder
             'view settings',
             'manage settings',
             'manage pages',
+            'view pages',
+            'create pages',
+            'update pages',
+            'delete pages',
+            'publish pages',
+            'manage navigation',
+            'view analytics',
             'manage categories',
             'manage tags',
             'manage testimonials',

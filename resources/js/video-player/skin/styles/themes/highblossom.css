@@ -72,21 +72,19 @@
    * extra [data-preset] outranks the base preset's gradient tokens.
    */
   .media-skin[data-theme="highblossom"][data-preset="video"] {
-    --media-controls-bottom-gradient-height: max(38%, calc(var(--media-spacing) * 46));
+    --media-controls-bottom-gradient-height: max(22%, calc(var(--media-spacing) * 28));
     --media-controls-gradient: linear-gradient(
       to top,
-      rgb(10 10 15 / 0.68),
-      rgb(10 10 15 / 0.4) 25%,
-      rgb(10 10 15 / 0.18) 50%,
-      rgb(10 10 15 / 0.05) 75%,
+      rgb(10 10 15 / 0.44),
+      rgb(10 10 15 / 0.22) 35%,
+      rgb(10 10 15 / 0.08) 65%,
       transparent
     );
-    --media-controls-gradient-height: max(30%, calc(var(--media-spacing) * 30));
+    --media-controls-gradient-height: max(16%, calc(var(--media-spacing) * 20));
     --media-controls-top-gradient: linear-gradient(
       to bottom,
-      rgb(10 10 15 / 0.5),
-      rgb(10 10 15 / 0.28) 40%,
-      rgb(10 10 15 / 0.08) 70%,
+      rgb(10 10 15 / 0.32),
+      rgb(10 10 15 / 0.14) 45%,
       transparent
     );
   }

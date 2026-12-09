@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\CanBeActivated;
 use App\Models\Concerns\HasSortOrder;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
@@ -17,6 +18,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 final class GlassSubCategory extends Model
 {
+    use CanBeActivated;
     use HasSortOrder;
 
     protected $casts = [
@@ -49,14 +51,6 @@ final class GlassSubCategory extends Model
     public function quotes(): HasMany
     {
         return $this->hasMany(Quote::class, 'glass_sub_category_id');
-    }
-
-    /**
-     * Scope for active sub-categories.
-     */
-    public function scopeActive($query)
-    {
-        return $query->where('is_active', true);
     }
 
     /**

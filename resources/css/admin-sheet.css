@@ -566,6 +566,13 @@
 /* --- a switch and a radio sample ---------------------------------------- */
 
 .hb-switch {
+    /* The containing block for the invisible input below. Without it the input is
+       positioned against the initial containing block, so it sits at its unscrolled
+       document position while the track scrolls inside `main.admin-main` — about 900px
+       apart. Clicking the track focuses that input and the browser scrolls the root
+       element to reach it, which drags the whole `h-dvh` shell upward and reveals the
+       body's white ground below it. */
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
@@ -740,6 +747,54 @@
     font-size: 0.875rem;
     font-weight: 600;
     color: var(--dash-ink);
+}
+
+/* --- the hero chooser ----------------------------------------------------
+   Six layouts is enough that the tile has to carry a picture: a line drawing
+   of "a split" and a line drawing of "an editorial spread" are the same three
+   rectangles to anyone who has not seen both. The reference for each layout is
+   printed instead, scaled to a square, and the face is only a frame around it. */
+.hb-samples--hero {
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+}
+
+/* Six is a 3 × 2 block, not a 4 + 2 row with a hole in it. */
+@media (min-width: 900px) {
+    .hb-samples--hero {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.hb-sample--shot .hb-sample__face {
+    padding: 0.3rem;
+    min-height: 0;
+    border-radius: 12px;
+}
+
+.hb-sample__shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 9px;
+    object-fit: cover;
+    background: #0a0a0f;
+}
+
+.hb-sample__art {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: var(--dash-muted);
+}
+
+/* The note under the chooser is prose, not a field hint: it only appears for the
+   style that still needs something, and it is read after the tiles, not instead. */
+.hb-hero-note {
+    margin: 0.35rem 0 0;
+    max-width: 46rem;
+    padding-left: 0.65rem;
+    border-left: 2px solid var(--dash-line-strong);
 }
 
 .hb-sample__sub {
@@ -918,8 +973,15 @@
 /* --- a state, not a value ------------------------------------------------ */
 
 /* Two-factor, email verification and "this device" are conditions the shop is
-   in, not fields you can mark. They get the dot and the word, and never red. */
-.hb-state {
+   in, not fields you can mark. They get the dot and the word, and never red.
+
+   Scoped to `.hb-sheet` on purpose. `hb-state` is also the day desk's inline
+   state word in the dashboard masthead ("In the day"), where it is a span inside
+   a paragraph and must stay one — a card with a border and 16px of padding laid
+   over that word is a full-width empty box under the page title. The two layers
+   are loaded together (admin.css imports both), so an unscoped rule here is a
+   rule on the dashboard. */
+.hb-sheet .hb-state {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -999,6 +1061,11 @@
 }
 
 .hb-foot__actions {
+    /* The containing block for `.hb-foot__live`. `.hb-foot` itself goes `position: static`
+       under the narrow-sheet container query, so without this the live region is positioned
+       against the initial containing block and adds its own document depth to the root
+       element's scroll height. */
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -1814,8 +1881,11 @@
 /* Four children in a flex-wrap row across a 60rem field put the dot and the
    word on one line, the QR somewhere near the middle, and the sentence under
    whichever of them happened to wrap. As a column each one gets its own line,
-   and the dot and the word stay together because they are one fact. */
-.hb-state {
+   and the dot and the word stay together because they are one fact.
+
+   Scoped for the same reason as the rule above it: `.hb-state` is the desk's
+   inline word as well as this layer's card. */
+.hb-sheet .hb-state {
     display: grid;
     gap: 0.5rem;
     align-content: start;

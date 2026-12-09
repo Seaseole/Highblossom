@@ -2,7 +2,6 @@
 
 return [
     'title' => 'Dashboard',
-    'welcome' => 'Welcome back, :name! Today, measured against the hours the shop actually keeps.',
 
     // Masthead: the day as a measured block
     'day_in_progress' => 'In the day',
@@ -24,13 +23,14 @@ return [
     'lane_mobile' => 'On site',
     'lane_mobile_hint' => 'Fitted at the customer by a mobile team',
     'capacity' => 'pools',
-    'utilisation' => 'held',
+    'utilisation' => 'of the day',
     'busy' => 'on the glass',
     'queued' => 'queued',
     'late' => 'late',
     'rail_empty_bay' => 'No job is holding the bay today. The last slot still starts early enough to finish before closing.',
     'rail_empty_mobile' => 'No team is on the road today. Mobile slots are still open.',
-    'rail_closed' => 'The shop is closed today, so there is no scale to lay jobs on. These are recorded against this date anyway.',
+    'rail_empty' => 'Nothing is booked against today, so there is no scale to draw. The first job booked for today appears here as a span.',
+    'rail_closed' => 'The shop is closed today, and nothing is recorded against this date.',
     'next_job' => 'Next on the rail',
     'nothing_next' => 'Nothing left to start',
     'cancelled_today' => 'cancelled today',
@@ -75,21 +75,26 @@ return [
     'still_open' => 'Still open',
     'arrivals' => 'Arrivals, last :days days',
     'arrivals_hint' => ':total requests over :days days, :peak on the busiest day.',
+    'arrivals_empty' => 'No request has arrived in the last :days days. The first one is plotted here the day it comes in.',
     'average_per_day' => 'a day',
     'quiet_days' => 'days with nothing',
     'busiest_day' => 'Busiest',
 
     // Ledger figures
     'total_bookings' => 'Bookings',
-    'active_users' => 'Accounts',
+    'active_users' => 'New accounts',
     'fitted' => 'Jobs fitted',
     'no_change' => 'no change',
     'per_week' => 'vs previous 7 days',
     'this_week' => 'last 7 days',
+    'all_time' => 'all time',
 
-    // Seven days ahead
-    'seven_days' => 'Seven days ahead',
-    'week_hint' => 'Scheduled fittings, including today. A closed day is one the shop has marked in its own calendar.',
+    // The week, both sides of today
+    'seven_days' => 'This week',
+    'week_hint' => 'Two windows on the same seven days: what is booked ahead of today, and what the last seven days counted.',
+    'week_ahead' => 'Next seven days',
+    'week_behind' => 'Last seven days',
+    'week_empty' => 'Nothing is booked in the next seven days.',
     'closed_day' => 'Closed',
     'jobs' => 'jobs',
     'job' => 'job',

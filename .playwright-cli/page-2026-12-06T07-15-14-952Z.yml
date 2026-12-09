@@ -1,0 +1,386 @@
+- generic [active] [ref=f9e1]:
+  - link "Skip to content" [ref=f9e2] [cursor=pointer]:
+    - /url: "#admin-content"
+  - generic [ref=f9e4]:
+    - banner [ref=f9e6]:
+      - paragraph [ref=f9e7]:
+        - generic [ref=f9e8]: Current page
+        - generic [ref=f9e9]: Highblossom Pty Ltd
+        - generic [ref=f9e12]: Dashboard
+      - menubar "Admin navigation" [ref=f9e13]:
+        - menuitem "Overview" [ref=f9e16] [cursor=pointer]
+        - menuitem "Bookings" [ref=f9e25] [cursor=pointer]
+        - menuitem "More" [ref=f9e34] [cursor=pointer]
+      - generic [ref=f9e39]:
+        - button "Search Ctrl K" [ref=f9e41] [cursor=pointer]:
+          - generic [ref=f9e44]: Search
+          - generic [ref=f9e45]:
+            - generic [ref=f9e46]: Ctrl
+            - text: K
+        - button "Create something new" [ref=f9e48] [cursor=pointer]
+        - button "Waiting queues, 16 waiting" [ref=f9e52] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f9e55]: "16"
+          - generic [ref=f9e56]: 16 waiting
+        - button "Enter full screen" [ref=f9e57] [cursor=pointer]
+        - 'button "Theme: Light" [ref=f9e61] [cursor=pointer]'
+        - link "View the public site in a new tab" [ref=f9e64] [cursor=pointer]:
+          - /url: /
+        - button "Avatar of Eugene Seaseole 2FA Inactive Eugene Seaseole , account menu" [ref=f9e68]:
+          - generic [ref=f9e69]:
+            - generic [ref=f9e70]:
+              - generic [aria-hidden] [ref=f9e71]: ES
+              - img "Avatar of Eugene Seaseole" [ref=f9e72]
+            - generic "2FA Inactive" [ref=f9e73]
+          - generic [ref=f9e75]:
+            - text: Eugene Seaseole
+            - generic [ref=f9e76]: ", account menu"
+    - main [ref=f9e80]:
+      - generic [ref=f9e82]:
+        - generic [ref=f9e83]:
+          - generic [ref=f9e84]:
+            - heading "Dashboard" [level=1] [ref=f9e85]
+            - paragraph [ref=f9e86]:
+              - time [ref=f9e87]: Sunday 6 December 2026
+              - text: · Closed today
+            - paragraph [ref=f9e88]: Welcome back, Eugene! Today, measured against the hours the shop actually keeps.
+          - generic [ref=f9e89]:
+            - generic [ref=f9e90]:
+              - term [ref=f9e91]: Local time
+              - definition [ref=f9e92]:
+                - time [ref=f9e93]: 09:15
+            - generic [ref=f9e94]:
+              - term [ref=f9e95]: Opens
+              - definition [ref=f9e96]: Closed
+            - generic [ref=f9e97]:
+              - term [ref=f9e98]: Closes
+              - definition [ref=f9e99]: —
+            - generic [ref=f9e100]:
+              - term [ref=f9e101]: Left in the day
+              - definition [ref=f9e102]: —
+        - region "Fittings today" [ref=f9e103]:
+          - generic [ref=f9e104]:
+            - generic [ref=f9e105]:
+              - heading "Fittings today" [level=2] [ref=f9e106]
+              - paragraph [ref=f9e107]: The shop is closed today, so there is no scale to lay jobs on. These are recorded against this date anyway.
+            - list "What a span can be" [ref=f9e108]:
+              - listitem [ref=f9e109]: Fitting now
+              - listitem [ref=f9e111]: Not confirmed
+              - listitem [ref=f9e113]: Confirmed
+              - listitem [ref=f9e115]: Overdue
+              - listitem [ref=f9e117]: Fitted
+          - list [ref=f9e122]:
+            - listitem [ref=f9e123]:
+              - generic [ref=f9e124]:
+                - paragraph [ref=f9e125]: Bay
+                - paragraph [ref=f9e126]: Fitted at the Gaborone West workshop
+                - paragraph [ref=f9e127]: 0 jobs · 0m on the glass · 0% held
+              - paragraph [ref=f9e129]: No job is holding the bay today. The last slot still starts early enough to finish before closing.
+            - listitem [ref=f9e130]:
+              - generic [ref=f9e131]:
+                - paragraph [ref=f9e132]: On site
+                - paragraph [ref=f9e133]: Fitted at the customer by a mobile team
+                - paragraph [ref=f9e134]: 0 jobs · 0m on the glass · 0% held
+              - paragraph [ref=f9e136]: No team is on the road today. Mobile slots are still open.
+          - generic [ref=f9e137]:
+            - paragraph [ref=f9e138]:
+              - generic [ref=f9e139]: Next on the rail
+              - generic [ref=f9e140]: Nothing left to start
+            - paragraph [ref=f9e141]: 0 jobs
+        - generic [ref=f9e142]:
+          - region "Waiting on you" [ref=f9e143]:
+            - generic [ref=f9e144]:
+              - generic [ref=f9e145]:
+                - heading "Waiting on you" [level=2] [ref=f9e146]
+                - paragraph [ref=f9e147]: Oldest first. A reply is what moves a row off this list.
+              - paragraph [ref=f9e148]: "16"
+            - list [ref=f9e149]:
+              - listitem [ref=f9e150]:
+                - link "Quote Eugene Cline Coming to the workshop Waiting 22d 17h" [ref=f9e151] [cursor=pointer]:
+                  - /url: https://highblossom.test/admin/quotes/18
+                  - generic [ref=f9e152]: Quote
+                  - generic [ref=f9e153]: Eugene Cline
+                  - generic [ref=f9e154]: Coming to the workshop
+                  - generic [ref=f9e155]:
+                    - generic [ref=f9e156]: Waiting
+                    - time [ref=f9e157]: 22d 17h
+              - listitem [ref=f9e159]:
+                - link "Quote workbuddy Coming to the workshop Waiting 22d 15h" [ref=f9e160] [cursor=pointer]:
+                  - /url: https://highblossom.test/admin/quotes/19
+                  - generic [ref=f9e161]: Quote
+                  - generic [ref=f9e162]: workbuddy
+                  - generic [ref=f9e163]: Coming to the workshop
+                  - generic [ref=f9e164]:
+                    - generic [ref=f9e165]: Waiting
+                    - time [ref=f9e166]: 22d 15h
+              - listitem [ref=f9e168]:
+                - link "Quote Eugene Genny Seaseole Wants mobile fitting Waiting 22d 14h" [ref=f9e169] [cursor=pointer]:
+                  - /url: https://highblossom.test/admin/quotes/20
+                  - generic [ref=f9e170]: Quote
+                  - generic [ref=f9e171]: Eugene Genny Seaseole
+                  - generic [ref=f9e172]: Wants mobile fitting
+                  - generic [ref=f9e173]:
+                    - generic [ref=f9e174]: Waiting
+                    - time [ref=f9e175]: 22d 14h
+              - listitem [ref=f9e177]:
+                - link "Quote workbuddy Coming to the workshop Waiting 22d 14h" [ref=f9e178] [cursor=pointer]:
+                  - /url: https://highblossom.test/admin/quotes/21
+                  - generic [ref=f9e179]: Quote
+                  - generic [ref=f9e180]: workbuddy
+                  - generic [ref=f9e181]: Coming to the workshop
+                  - generic [ref=f9e182]:
+                    - generic [ref=f9e183]: Waiting
+                    - time [ref=f9e184]: 22d 14h
+              - listitem [ref=f9e186]:
+                - link "Message booking FSG LIMITED Waiting 22d 17h" [ref=f9e187] [cursor=pointer]:
+                  - /url: https://highblossom.test/admin/contact-messages/7
+                  - generic [ref=f9e188]: Message
+                  - generic [ref=f9e189]: booking
+                  - generic [ref=f9e190]: FSG LIMITED
+                  - generic [ref=f9e191]:
+                    - generic [ref=f9e192]: Waiting
+                    - time [ref=f9e193]: 22d 17h
+              - listitem [ref=f9e195]:
+                - link "Message general Eugene Seaseole Waiting 22d 16h" [ref=f9e196] [cursor=pointer]:
+                  - /url: https://highblossom.test/admin/contact-messages/8
+                  - generic [ref=f9e197]: Message
+                  - generic [ref=f9e198]: general
+                  - generic [ref=f9e199]: Eugene Seaseole
+                  - generic [ref=f9e200]:
+                    - generic [ref=f9e201]: Waiting
+                    - time [ref=f9e202]: 22d 16h
+              - listitem [ref=f9e204]:
+                - link "Message quote John Doe Waiting 22d 16h" [ref=f9e205] [cursor=pointer]:
+                  - /url: https://highblossom.test/admin/contact-messages/9
+                  - generic [ref=f9e206]: Message
+                  - generic [ref=f9e207]: quote
+                  - generic [ref=f9e208]: John Doe
+                  - generic [ref=f9e209]:
+                    - generic [ref=f9e210]: Waiting
+                    - time [ref=f9e211]: 22d 16h
+              - listitem [ref=f9e213]:
+                - link "Message E2E-LATE-SYNC Late Sync Waiting 22d 15h" [ref=f9e214] [cursor=pointer]:
+                  - /url: https://highblossom.test/admin/contact-messages/23
+                  - generic [ref=f9e215]: Message
+                  - generic [ref=f9e216]: E2E-LATE-SYNC
+                  - generic [ref=f9e217]: Late Sync
+                  - generic [ref=f9e218]:
+                    - generic [ref=f9e219]: Waiting
+                    - time [ref=f9e220]: 22d 15h
+              - listitem [ref=f9e222]:
+                - link "Message booking Eugene “Genny” Seaseole Waiting 22d 14h" [ref=f9e223] [cursor=pointer]:
+                  - /url: https://highblossom.test/admin/contact-messages/33
+                  - generic [ref=f9e224]: Message
+                  - generic [ref=f9e225]: booking
+                  - generic [ref=f9e226]: Eugene “Genny” Seaseole
+                  - generic [ref=f9e227]:
+                    - generic [ref=f9e228]: Waiting
+                    - time [ref=f9e229]: 22d 14h
+              - listitem [ref=f9e231]:
+                - link "Message general Eugene “Genny” Seaseole Waiting 22d 14h" [ref=f9e232] [cursor=pointer]:
+                  - /url: https://highblossom.test/admin/contact-messages/34
+                  - generic [ref=f9e233]: Message
+                  - generic [ref=f9e234]: general
+                  - generic [ref=f9e235]: Eugene “Genny” Seaseole
+                  - generic [ref=f9e236]:
+                    - generic [ref=f9e237]: Waiting
+                    - time [ref=f9e238]: 22d 14h
+            - list [ref=f9e240]:
+              - listitem [ref=f9e241]:
+                - link "4 Quotes awaiting a reply" [ref=f9e242] [cursor=pointer]:
+                  - /url: https://highblossom.test/admin/quotes?status=pending
+                  - generic [ref=f9e243]: "4"
+                  - generic [ref=f9e244]: Quotes awaiting a reply
+              - listitem [ref=f9e246]:
+                - link "12 Unread messages" [ref=f9e247] [cursor=pointer]:
+                  - /url: https://highblossom.test/admin/contact-messages
+                  - generic [ref=f9e248]: "12"
+                  - generic [ref=f9e249]: Unread messages
+          - region "Where the quotes stand" [ref=f9e251]:
+            - generic [ref=f9e253]:
+              - heading "Where the quotes stand" [level=2] [ref=f9e254]
+              - paragraph [ref=f9e255]: 5 Requests received · 4 Still open
+            - list "Where the quotes stand" [ref=f9e259]:
+              - listitem [ref=f9e260]:
+                - link "4 Pending" [ref=f9e261] [cursor=pointer]:
+                  - /url: https://highblossom.test/admin/quotes?status=pending
+                  - generic [ref=f9e262]: "4"
+                  - generic [ref=f9e263]: Pending
+              - listitem [ref=f9e264]:
+                - link "0 Contacted" [ref=f9e265] [cursor=pointer]:
+                  - /url: https://highblossom.test/admin/quotes?status=contacted
+                  - generic [ref=f9e266]: "0"
+                  - generic [ref=f9e267]: Contacted
+              - listitem [ref=f9e268]:
+                - link "1 Completed" [ref=f9e269] [cursor=pointer]:
+                  - /url: https://highblossom.test/admin/quotes?status=completed
+                  - generic [ref=f9e270]: "1"
+                  - generic [ref=f9e271]: Completed
+              - listitem [ref=f9e272]:
+                - link "0 Cancelled" [ref=f9e273] [cursor=pointer]:
+                  - /url: https://highblossom.test/admin/quotes?status=cancelled
+                  - generic [ref=f9e274]: "0"
+                  - generic [ref=f9e275]: Cancelled
+            - generic [ref=f9e276]:
+              - paragraph [ref=f9e277]: Arrivals, last 14 days
+              - paragraph [ref=f9e278]: 0 requests over 14 days, 0 on the busiest day.
+              - list [aria-hidden] [ref=f9e279]:
+                - listitem [ref=f9e280]:
+                  - generic [ref=f9e281]: "23"
+                - listitem [ref=f9e282]:
+                  - generic [ref=f9e283]: "24"
+                - listitem [ref=f9e284]:
+                  - generic [ref=f9e285]: "25"
+                - listitem [ref=f9e286]:
+                  - generic [ref=f9e287]: "26"
+                - listitem [ref=f9e288]:
+                  - generic [ref=f9e289]: "27"
+                - listitem [ref=f9e290]:
+                  - generic [ref=f9e291]: "28"
+                - listitem [ref=f9e292]:
+                  - generic [ref=f9e293]: "29"
+                - listitem [ref=f9e294]:
+                  - generic [ref=f9e295]: "30"
+                - listitem [ref=f9e296]:
+                  - generic [ref=f9e297]: "1"
+                - listitem [ref=f9e298]:
+                  - generic [ref=f9e299]: "2"
+                - listitem [ref=f9e300]:
+                  - generic [ref=f9e301]: "3"
+                - listitem [ref=f9e302]:
+                  - generic [ref=f9e303]: "4"
+                - listitem [ref=f9e304]:
+                  - generic [ref=f9e305]: "5"
+                - listitem [ref=f9e306]:
+                  - generic [ref=f9e307]: "6"
+              - paragraph [ref=f9e308]: 0 a day · 14 days with nothing
+        - region "Suggestions" [ref=f9e309]:
+          - generic [ref=f9e310]:
+            - generic [ref=f9e311]:
+              - heading "Suggestions" [level=2] [ref=f9e312]
+              - paragraph [ref=f9e313]: Small things worth a look, measured by the scanner. Dismiss or snooze anything that can wait.
+            - paragraph [ref=f9e314]: "2"
+          - list [ref=f9e315]:
+            - listitem [ref=f9e316]:
+              - generic [ref=f9e317]:
+                - link "4 quote requests have waited more than two days for a reply. Review quotes" [ref=f9e318] [cursor=pointer]:
+                  - /url: https://highblossom.test/admin/quotes?status=pending
+                  - generic [ref=f9e319]: 4 quote requests have waited more than two days for a reply.
+                  - generic [ref=f9e320]: Review quotes
+                - generic [ref=f9e322]:
+                  - button "Snooze" [ref=f9e324] [cursor=pointer]
+                  - button "Dismiss" [ref=f9e326] [cursor=pointer]
+            - listitem [ref=f9e327]:
+              - generic [ref=f9e328]:
+                - link "22 active services have no image. Review services" [ref=f9e329] [cursor=pointer]:
+                  - /url: https://highblossom.test/admin/services
+                  - generic [ref=f9e330]: 22 active services have no image.
+                  - generic [ref=f9e331]: Review services
+                - generic [ref=f9e333]:
+                  - button "Snooze" [ref=f9e335] [cursor=pointer]
+                  - button "Dismiss" [ref=f9e337] [cursor=pointer]
+        - region "Seven days ahead" [ref=f9e338]:
+          - generic [ref=f9e339]:
+            - generic [ref=f9e340]:
+              - heading "Seven days ahead" [level=2] [ref=f9e341]
+              - paragraph [ref=f9e342]: Scheduled fittings, including today. A closed day is one the shop has marked in its own calendar.
+            - paragraph [ref=f9e343]: 0 jobs
+          - list [ref=f9e344]:
+            - listitem [ref=f9e345]:
+              - 'link "Sun 6 Dec: 0 jobs, today , the shop is closed" [ref=f9e346] [cursor=pointer]':
+                - /url: https://highblossom.test/admin/bookings
+                - generic [ref=f9e347]: "0"
+                - generic [ref=f9e348]:
+                  - text: Sun 6
+                  - generic [ref=f9e349]: Today
+            - listitem [ref=f9e350]:
+              - 'link "Mon 7 Dec: 0 jobs" [ref=f9e351] [cursor=pointer]':
+                - /url: https://highblossom.test/admin/bookings
+                - generic [ref=f9e352]: "0"
+                - generic [ref=f9e353]: Mon 7
+            - listitem [ref=f9e354]:
+              - 'link "Tue 8 Dec: 0 jobs" [ref=f9e355] [cursor=pointer]':
+                - /url: https://highblossom.test/admin/bookings
+                - generic [ref=f9e356]: "0"
+                - generic [ref=f9e357]: Tue 8
+            - listitem [ref=f9e358]:
+              - 'link "Wed 9 Dec: 0 jobs" [ref=f9e359] [cursor=pointer]':
+                - /url: https://highblossom.test/admin/bookings
+                - generic [ref=f9e360]: "0"
+                - generic [ref=f9e361]: Wed 9
+            - listitem [ref=f9e362]:
+              - 'link "Thu 10 Dec: 0 jobs" [ref=f9e363] [cursor=pointer]':
+                - /url: https://highblossom.test/admin/bookings
+                - generic [ref=f9e364]: "0"
+                - generic [ref=f9e365]: Thu 10
+            - listitem [ref=f9e366]:
+              - 'link "Fri 11 Dec: 0 jobs" [ref=f9e367] [cursor=pointer]':
+                - /url: https://highblossom.test/admin/bookings
+                - generic [ref=f9e368]: "0"
+                - generic [ref=f9e369]: Fri 11
+            - listitem [ref=f9e370]:
+              - 'link "Sat 12 Dec: 0 jobs" [ref=f9e371] [cursor=pointer]':
+                - /url: https://highblossom.test/admin/bookings
+                - generic [ref=f9e372]: "0"
+                - generic [ref=f9e373]: Sat 12
+          - generic [ref=f9e374]:
+            - generic [ref=f9e375]:
+              - term [ref=f9e376]: Bookings
+              - definition [ref=f9e377]:
+                - link "7" [ref=f9e378] [cursor=pointer]:
+                  - /url: https://highblossom.test/admin/bookings
+                - generic [ref=f9e380]: no change vs previous 7 days
+                - generic [ref=f9e381]: 0 last 7 days
+            - generic [ref=f9e382]:
+              - term [ref=f9e383]: Quotes
+              - definition [ref=f9e384]:
+                - link "5" [ref=f9e385] [cursor=pointer]:
+                  - /url: https://highblossom.test/admin/quotes
+                - generic [ref=f9e387]: no change vs previous 7 days
+                - generic [ref=f9e388]: 0 last 7 days
+            - generic [ref=f9e389]:
+              - term [ref=f9e390]: Jobs fitted
+              - definition [ref=f9e391]:
+                - link "3" [ref=f9e392] [cursor=pointer]:
+                  - /url: https://highblossom.test/admin/inspections
+                - generic [ref=f9e394]: "-1 vs previous 7 days"
+                - generic [ref=f9e395]: 0 last 7 days
+            - generic [ref=f9e396]:
+              - term [ref=f9e397]: Accounts
+              - definition [ref=f9e398]:
+                - link "3" [ref=f9e399] [cursor=pointer]:
+                  - /url: https://highblossom.test/admin/users
+                - generic [ref=f9e401]: no change vs previous 7 days
+                - generic [ref=f9e402]: 0 last 7 days
+        - generic [ref=f9e403]:
+          - region "What we fit" [ref=f9e404]:
+            - generic [ref=f9e406]:
+              - heading "What we fit" [level=2] [ref=f9e407]
+              - paragraph [ref=f9e408]: Bookings created in the last 90 days, by service. Each duration is the one the calendar gives that service today.
+            - paragraph [ref=f9e410]:
+              - link "Windscreen" [ref=f9e411] [cursor=pointer]:
+                - /url: https://highblossom.test/admin/bookings
+              - generic [ref=f9e412]: 2 100% · 1h 30m
+            - paragraph [ref=f9e415]: 2 bookings created in 90 days · 3h on the glass
+          - region "Who carried the week" [ref=f9e416]:
+            - generic [ref=f9e417]:
+              - generic [ref=f9e418]:
+                - heading "Who carried the week" [level=2] [ref=f9e419]
+                - paragraph [ref=f9e420]: Appointments scheduled in the last 7 days. Unassigned work is a job nobody owns yet.
+              - paragraph [ref=f9e421]: 0 jobs · 0 closed
+            - paragraph [ref=f9e422]: No appointments were scheduled in the last 7 days.
+        - region "Milestones, last 24 hours" [ref=f9e423]:
+          - generic [ref=f9e424]:
+            - generic [ref=f9e425]:
+              - heading "Milestones, last 24 hours" [level=2] [ref=f9e426]
+              - paragraph [ref=f9e427]: Customer-visible changes to a booking, newest first. Internal remarks stay on the inspection.
+            - paragraph [ref=f9e428]: Since 09:15
+          - paragraph [ref=f9e429]: No booking changed state in the last 24 hours.
+        - generic [ref=f9e430]:
+          - paragraph [ref=f9e431]:
+            - text: Read at
+            - time [ref=f9e432]: 09:15
+            - text: · Africa/Gaborone
+          - paragraph [ref=f9e433]: Counted from bookings, quote requests, booking milestones.
+          - paragraph [ref=f9e434]: Nothing on this page is cached. Every figure was counted for this visit.
+          - link "System Overview" [ref=f9e435] [cursor=pointer]:
+            - /url: https://highblossom.test/admin/system-overview

@@ -21,13 +21,15 @@ use Illuminate\View\View;
 final class PartnerController extends Controller
 {
     /**
-     * Display a list of all partners ordered by position.
+     * Display the partner table.
+     *
+     * The filtering, searching and paging all happen inside the
+     * `admin.record-table` component, so the controller only has to hand it the
+     * page.
      */
     public function index(): View
     {
-        $partners = Partner::orderBy('order')->get();
-
-        return view('admin.partners.index', compact('partners'));
+        return view('admin.partners.index');
     }
 
     /**

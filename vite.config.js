@@ -13,6 +13,8 @@ export default defineConfig({
                 'resources/js/app.js',
                 'resources/js/site-booking.js',
                 'resources/js/site-alpine.js',
+                // Visitor analytics beacon — public layout only
+                'resources/js/analytics.js',
                 // Design language v1 — scoped to layouts that opt in
                 'resources/css/auth.css',
                 'resources/js/auth-alpine.js',

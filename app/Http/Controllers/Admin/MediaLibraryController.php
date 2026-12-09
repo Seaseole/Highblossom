@@ -18,6 +18,12 @@ use Illuminate\View\View;
  */
 final class MediaLibraryController
 {
+    /**
+     * The sentinel a gallery item carries while it has no photograph. Same value the gallery
+     * and service pipelines write and skip around; it is a marker, not a file in the library.
+     */
+    private const PLACEHOLDER = 'placeholder.gif';
+
     public function __construct(
         private readonly MediaLibraryService $mediaLibraryService,
     ) {}
@@ -67,10 +73,20 @@ final class MediaLibraryController
      *
      * The id tie-breaker keeps the pages the picker walks through stable when
      * several images share a created_at second.
+     *
+     * Rows without a real file are left out. A gallery item created without a photograph is
+     * stored with the internal placeholder sentinel rather than a path, so it has nothing to
+     * pick: offering it in the picker produced an item that looked like a choice and was then
+     * refused at save with a message about storage folders. The item itself is still managed
+     * from the gallery admin; the library only lists files that exist.
      */
     private function search(Request $request): Builder
     {
         return GalleryImage::query()
+            ->whereNotNull('image_path')
+            ->whereNot('image_path', '')
+            ->whereNot('image_path', self::PLACEHOLDER)
+
             ->when($request->search, fn ($q) => $q->where('title', 'like', '%'.$request->search.'%'))
             ->orderBy('created_at', 'desc')
             ->orderByDesc('id');

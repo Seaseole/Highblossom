@@ -1,5 +1,5 @@
 <x-layouts::admin title="Create Glass Sub-Category">
-    <div class="mx-auto max-w-5xl space-y-8 py-6 sm:py-10">
+    <div class="mx-auto max-w-xl space-y-8 py-6 sm:py-10">
         <!-- Header -->
         <div class="flex items-center justify-between">
             <div class="space-y-1">
@@ -28,7 +28,7 @@
                     required
                     class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm transition-all outline-none focus:ring-1 focus:ring-gray-900 dark:border-white/10 dark:bg-white/5 dark:focus:ring-[var(--color-admin-accent)]"
                 >
-                    <option value="">Select a glass type...</option>
+                    <option value="">Select a glass type…</option>
                     @foreach ($glassTypes as $glassType)
                         <option
                             value="{{ $glassType->id }}"
