@@ -55,6 +55,9 @@ yarn-error.log
 /.playwright-cli/
 /.qoder/
 /.workbuddy-ai/memory/
+/.xkcode/plans/
+/.tmp-shots/
+/graphify-out/
 /.kilo
 /PRD.md
 /GEMINI.md
@@ -65,6 +68,7 @@ yarn-error.log
 /DESIGN.md
 /PLAN-ai-assisted-authoring.md
 /PRODUCT.md
+/GLASS_CUTTING_OPTIMIZER_PLAN.md
 /.bench-audit.txt
 /.tmp_gallery.html
 /CHANGELOG-*.md
